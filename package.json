@@ -1,0 +1,47 @@
+{
+  "name": "safaigiri",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "demo": "cross-env DEMO_MODE=1 next dev",
+    "test": "vitest run",
+    "validate": "tsx scripts/validate.mts 20 10",
+    "report": "tsx scripts/report.mts",
+    "record:tokens": "tsx scripts/record.mts tokens",
+    "typecheck": "tsc --noEmit --incremental false"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/wallet-adapter-base": "^0.9.28",
+    "@solana/wallet-adapter-react": "^0.15.40",
+    "@solana/wallet-adapter-react-ui": "^0.9.40",
+    "@solana/web3.js": "^1.99.0",
+    "d3-scale": "^4.0.3",
+    "d3-shape": "^3.2.1",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/d3-scale": "^4.0.9",
+    "@types/d3-shape": "^3.2.0",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.187.0",
+    "cross-env": "^10.1.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "license": "MIT"
+}
