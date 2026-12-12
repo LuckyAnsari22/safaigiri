@@ -1,0 +1,734 @@
+{
+  "token": {
+    "mint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+    "symbol": "ANT",
+    "decimals": 6,
+    "program": "token-2022",
+    "extensions": [
+      "metadataPointer",
+      "permanentDelegate",
+      "defaultAccountState",
+      "pausableConfig",
+      "confidentialTransferMint",
+      "transferHook",
+      "scaledUiAmountConfig",
+      "tokenMetadata"
+    ],
+    "freezeAuthority": "yes",
+    "mintAuthority": "yes",
+    "priceUsd": 119.91017655564426,
+    "asOf": "2026-12-11T15:52:18.132Z"
+  },
+  "pools": [
+    {
+      "address": "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1",
+      "dexId": "raydium-clmm",
+      "dexKind": "clmm",
+      "quoteSymbol": "USDC",
+      "isExitGrade": true,
+      "reserveUsd": 3103116.2051,
+      "priceUsd": 119.9115875695,
+      "feeBps": null,
+      "volume24hUsd": 5547433.3621863,
+      "tx24h": 24396,
+      "createdAt": "2026-11-19T17:21:55Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt",
+      "dexId": "meteora",
+      "dexKind": "dlmm",
+      "quoteSymbol": "USDC",
+      "isExitGrade": true,
+      "reserveUsd": 598030.3989,
+      "priceUsd": 119.8269304913,
+      "feeBps": null,
+      "volume24hUsd": 18500367.7776098,
+      "tx24h": 56487,
+      "createdAt": "2026-11-19T19:25:09Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "8Md1op47WS2gUbddVMHF4HnoRcenjWGqQCc2uocVKpqR",
+      "dexId": "meteora",
+      "dexKind": "dlmm",
+      "quoteSymbol": "SPCX",
+      "isExitGrade": false,
+      "reserveUsd": 449022.7293,
+      "priceUsd": 119.7256189607761,
+      "feeBps": null,
+      "volume24hUsd": 1187135.34688973,
+      "tx24h": 2110,
+      "createdAt": "2026-11-30T18:27:54Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "XcATqTyxC2JCT8mUqC1buEEiBWEpaBUPXg81ErnBvWD",
+      "dexId": "meteora",
+      "dexKind": "dlmm",
+      "quoteSymbol": "SOL",
+      "isExitGrade": true,
+      "reserveUsd": 309368.3196,
+      "priceUsd": 120.0757551998,
+      "feeBps": null,
+      "volume24hUsd": 965036.890617264,
+      "tx24h": 8439,
+      "createdAt": "2026-11-19T14:33:33Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "QAuuVfhgscPGHmC2RegqEkV1ZCjfDatvmDbdyBtYbUA",
+      "dexId": "zerofi",
+      "dexKind": "unknown",
+      "quoteSymbol": "USDC",
+      "isExitGrade": true,
+      "reserveUsd": 275543.776,
+      "priceUsd": 119.6867199603,
+      "feeBps": null,
+      "volume24hUsd": 818294.100952539,
+      "tx24h": 2686,
+      "createdAt": "2026-11-19T17:23:24Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "7VwJchiKpGR1W3AiDiwDWwV5V2eLjaxeCBGH6cA5Ax9d",
+      "dexId": "meteora",
+      "dexKind": "dlmm",
+      "quoteSymbol": "USDC",
+      "isExitGrade": true,
+      "reserveUsd": 467365.9325,
+      "priceUsd": 119.5038334092,
+      "feeBps": null,
+      "volume24hUsd": 282416.889460993,
+      "tx24h": 338,
+      "createdAt": "2026-12-04T00:36:16Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "GkyKguT5rtT2dX5qZVj3hX5yrgGVpraeutu9bnzhEUyw",
+      "dexId": "meteora",
+      "dexKind": "dlmm",
+      "quoteSymbol": "USDC",
+      "isExitGrade": true,
+      "reserveUsd": 76867.0788,
+      "priceUsd": 120.0759512105,
+      "feeBps": null,
+      "volume24hUsd": 696243.750051844,
+      "tx24h": 3454,
+      "createdAt": "2026-11-19T19:22:05Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "J7mEHdBtAKGUsfiGnk3bL9cRVxqqcqx4HTxXb4wNnrsk",
+      "dexId": "orca",
+      "dexKind": "clmm",
+      "quoteSymbol": "USDC",
+      "isExitGrade": true,
+      "reserveUsd": 95417.8759,
+      "priceUsd": 119.5366853332,
+      "feeBps": null,
+      "volume24hUsd": 459914.082322553,
+      "tx24h": 13067,
+      "createdAt": "2026-11-19T16:01:38Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "8GTCUyGQsVNq7cdWEszyNb6w9uiUo727BdGu6v7UmpdX",
+      "dexId": "meteora",
+      "dexKind": "dlmm",
+      "quoteSymbol": "USDC",
+      "isExitGrade": true,
+      "reserveUsd": 75264.9762,
+      "priceUsd": 119.7978069928,
+      "feeBps": null,
+      "volume24hUsd": 300044.332675023,
+      "tx24h": 1125,
+      "createdAt": "2026-11-19T08:22:33Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "AzFmLSSVabxCpcZBL94KDr6EUcCNhS2KYHtwFbWHi3f8",
+      "dexId": "raydium-clmm",
+      "dexKind": "clmm",
+      "quoteSymbol": "USDC",
+      "isExitGrade": true,
+      "reserveUsd": 106658.6883,
+      "priceUsd": 119.5743011768,
+      "feeBps": null,
+      "volume24hUsd": 205765.435326256,
+      "tx24h": 2788,
+      "createdAt": "2026-11-19T17:05:08Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "2HmUEB8WXgoC797RPh97the6tnJcpp7kHxpQjZRFTdkv",
+      "dexId": "raydium-clmm",
+      "dexKind": "clmm",
+      "quoteSymbol": "Pren",
+      "isExitGrade": false,
+      "reserveUsd": 215245.5286,
+      "priceUsd": 119.7046449972,
+      "feeBps": null,
+      "volume24hUsd": 85859.164312222,
+      "tx24h": 1169,
+      "createdAt": "2026-11-20T03:23:43Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "HgiatshpJkewViwgvQU5GJ1Sh8TRhJczoHrrN8XMk67T",
+      "dexId": "humidifi",
+      "dexKind": "unknown",
+      "quoteSymbol": "USDC",
+      "isExitGrade": true,
+      "reserveUsd": 56671.2773,
+      "priceUsd": 120.9003428767,
+      "feeBps": null,
+      "volume24hUsd": 177496.85962862,
+      "tx24h": 342,
+      "createdAt": "2026-11-20T02:29:56Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "9AbygmHotU7Q929vqCcUrsoXwRDSxzJB2eEzCGzwyyBe",
+      "dexId": "meteora",
+      "dexKind": "dlmm",
+      "quoteSymbol": "SOL",
+      "isExitGrade": true,
+      "reserveUsd": 25840.5287,
+      "priceUsd": 119.8720479954,
+      "feeBps": null,
+      "volume24hUsd": 156047.782401892,
+      "tx24h": 1315,
+      "createdAt": "2026-11-18T22:21:26Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "CBsZkb8EZVV7QfiVJrrQuvTm6nvrX3M9cAWUk9DFdKsv",
+      "dexId": "pumpswap",
+      "dexKind": "cpmm",
+      "quoteSymbol": "GdgA",
+      "isExitGrade": false,
+      "reserveUsd": 14545.6387,
+      "priceUsd": 119.67583346133644,
+      "feeBps": null,
+      "volume24hUsd": 229210.421976938,
+      "tx24h": 4591,
+      "createdAt": "2026-12-10T20:00:05Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "4p4egG6wPq7E2eUmAcHmCSWZBt5gtF8WccpAg2TFmtf6",
+      "dexId": "raydium-clmm",
+      "dexKind": "clmm",
+      "quoteSymbol": "SPCX",
+      "isExitGrade": false,
+      "reserveUsd": 77385.9227,
+      "priceUsd": 119.55340240804986,
+      "feeBps": null,
+      "volume24hUsd": 38366.7668601337,
+      "tx24h": 876,
+      "createdAt": "2026-12-10T15:13:51Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "4ucRRukotNEH4egVhR3xyQ7biLs5YWzNuCJwbas2TCpr",
+      "dexId": "raydium-clmm",
+      "dexKind": "clmm",
+      "quoteSymbol": "XsYz",
+      "isExitGrade": false,
+      "reserveUsd": 27229.604,
+      "priceUsd": 119.91017655564426,
+      "feeBps": null,
+      "volume24hUsd": 81184.0645604513,
+      "tx24h": 1466,
+      "createdAt": "2026-11-19T18:26:17Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "Yaj4b98vnNecRZWiKj31TmTtR7iTdvpafVq3i7BRZrA",
+      "dexId": "pump-fun",
+      "dexKind": "unknown",
+      "quoteSymbol": "258A",
+      "isExitGrade": false,
+      "reserveUsd": 9061.1555,
+      "priceUsd": 118.02310961941706,
+      "feeBps": null,
+      "volume24hUsd": 142181.603691787,
+      "tx24h": 4288,
+      "createdAt": "2026-12-11T11:54:48Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "76t7w2knk99jJxqctugaHuGhSLbZHJH9Xycep3wSebvy",
+      "dexId": "pumpswap",
+      "dexKind": "cpmm",
+      "quoteSymbol": "8hDK",
+      "isExitGrade": false,
+      "reserveUsd": 6323.6504,
+      "priceUsd": 119.82671004499826,
+      "feeBps": null,
+      "volume24hUsd": 171176.589879247,
+      "tx24h": 5258,
+      "createdAt": "2026-12-11T05:28:52Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "4aiTAfjFvG1SwVBvkC9WaMbXYETLjtRX8mv3LUagtzH4",
+      "dexId": "raydium-clmm",
+      "dexKind": "clmm",
+      "quoteSymbol": "SOL",
+      "isExitGrade": true,
+      "reserveUsd": 60550.3371,
+      "priceUsd": 119.0150159155,
+      "feeBps": null,
+      "volume24hUsd": 15047.9354591101,
+      "tx24h": 1290,
+      "createdAt": "2026-11-19T16:56:15Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "4HvgxTMc8JDdTnPY3qBEEBoVbsuuQSaxDfxp1EbyFhYK",
+      "dexId": "pumpswap",
+      "dexKind": "cpmm",
+      "quoteSymbol": "258A",
+      "isExitGrade": false,
+      "reserveUsd": 15507.2386,
+      "priceUsd": 119.76675297969857,
+      "feeBps": null,
+      "volume24hUsd": 54946.9298989535,
+      "tx24h": 1849,
+      "createdAt": "2026-12-11T15:06:40Z",
+      "anomalousShare": null
+    }
+  ],
+  "curve": {
+    "mint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+    "points": [
+      {
+        "sizeUsd": 1,
+        "est": {
+          "sizeUsd": 1,
+          "method": "R3_interval",
+          "confidence": "low",
+          "exitValueUsd": 0.9969996213801988,
+          "exitLowUsd": 0.9670896327387928,
+          "exitHighUsd": 1,
+          "haircut": 0.0030003786198011806,
+          "refusal": null,
+          "refusalText": null,
+          "modelPriceUsd": 119.8504267181627,
+          "spotGapPct": 0.0004982882954378322,
+          "poolsUsed": [
+            "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1",
+            "FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt",
+            "XcATqTyxC2JCT8mUqC1buEEiBWEpaBUPXg81ErnBvWD",
+            "QAuuVfhgscPGHmC2RegqEkV1ZCjfDatvmDbdyBtYbUA",
+            "7VwJchiKpGR1W3AiDiwDWwV5V2eLjaxeCBGH6cA5Ax9d",
+            "GkyKguT5rtT2dX5qZVj3hX5yrgGVpraeutu9bnzhEUyw",
+            "J7mEHdBtAKGUsfiGnk3bL9cRVxqqcqx4HTxXb4wNnrsk",
+            "8GTCUyGQsVNq7cdWEszyNb6w9uiUo727BdGu6v7UmpdX",
+            "AzFmLSSVabxCpcZBL94KDr6EUcCNhS2KYHtwFbWHi3f8",
+            "HgiatshpJkewViwgvQU5GJ1Sh8TRhJczoHrrN8XMk67T",
+            "9AbygmHotU7Q929vqCcUrsoXwRDSxzJB2eEzCGzwyyBe",
+            "4aiTAfjFvG1SwVBvkC9WaMbXYETLjtRX8mv3LUagtzH4"
+          ],
+          "assumptions": [
+            "the issuer can freeze token accounts: the pool may price this fairly, but your own balance could be frozen",
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      },
+      {
+        "sizeUsd": 2.85,
+        "est": {
+          "sizeUsd": 2.85,
+          "method": "R3_interval",
+          "confidence": "low",
+          "exitValueUsd": 2.8414469246628276,
+          "exitLowUsd": 2.756203516922943,
+          "exitHighUsd": 2.85,
+          "haircut": 0.0030010790656745945,
+          "refusal": null,
+          "refusalText": null,
+          "modelPriceUsd": 119.8504267181627,
+          "spotGapPct": 0.0004982882954378322,
+          "poolsUsed": [
+            "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1",
+            "FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt",
+            "XcATqTyxC2JCT8mUqC1buEEiBWEpaBUPXg81ErnBvWD",
+            "QAuuVfhgscPGHmC2RegqEkV1ZCjfDatvmDbdyBtYbUA",
+            "7VwJchiKpGR1W3AiDiwDWwV5V2eLjaxeCBGH6cA5Ax9d",
+            "GkyKguT5rtT2dX5qZVj3hX5yrgGVpraeutu9bnzhEUyw",
+            "J7mEHdBtAKGUsfiGnk3bL9cRVxqqcqx4HTxXb4wNnrsk",
+            "8GTCUyGQsVNq7cdWEszyNb6w9uiUo727BdGu6v7UmpdX",
+            "AzFmLSSVabxCpcZBL94KDr6EUcCNhS2KYHtwFbWHi3f8",
+            "HgiatshpJkewViwgvQU5GJ1Sh8TRhJczoHrrN8XMk67T",
+            "9AbygmHotU7Q929vqCcUrsoXwRDSxzJB2eEzCGzwyyBe",
+            "4aiTAfjFvG1SwVBvkC9WaMbXYETLjtRX8mv3LUagtzH4"
+          ],
+          "assumptions": [
+            "the issuer can freeze token accounts: the pool may price this fairly, but your own balance could be frozen",
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      },
+      {
+        "sizeUsd": 8.11,
+        "est": {
+          "sizeUsd": 8.11,
+          "method": "R3_interval",
+          "confidence": "low",
+          "exitValueUsd": 8.085645097447829,
+          "exitLowUsd": 7.843075744524394,
+          "exitHighUsd": 8.11,
+          "haircut": 0.0030030705982947437,
+          "refusal": null,
+          "refusalText": null,
+          "modelPriceUsd": 119.8504267181627,
+          "spotGapPct": 0.0004982882954378322,
+          "poolsUsed": [
+            "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1",
+            "FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt",
+            "XcATqTyxC2JCT8mUqC1buEEiBWEpaBUPXg81ErnBvWD",
+            "QAuuVfhgscPGHmC2RegqEkV1ZCjfDatvmDbdyBtYbUA",
+            "7VwJchiKpGR1W3AiDiwDWwV5V2eLjaxeCBGH6cA5Ax9d",
+            "GkyKguT5rtT2dX5qZVj3hX5yrgGVpraeutu9bnzhEUyw",
+            "J7mEHdBtAKGUsfiGnk3bL9cRVxqqcqx4HTxXb4wNnrsk",
+            "8GTCUyGQsVNq7cdWEszyNb6w9uiUo727BdGu6v7UmpdX",
+            "AzFmLSSVabxCpcZBL94KDr6EUcCNhS2KYHtwFbWHi3f8",
+            "HgiatshpJkewViwgvQU5GJ1Sh8TRhJczoHrrN8XMk67T",
+            "9AbygmHotU7Q929vqCcUrsoXwRDSxzJB2eEzCGzwyyBe",
+            "4aiTAfjFvG1SwVBvkC9WaMbXYETLjtRX8mv3LUagtzH4"
+          ],
+          "assumptions": [
+            "the issuer can freeze token accounts: the pool may price this fairly, but your own balance could be frozen",
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      },
+      {
+        "sizeUsd": 23.1,
+        "est": {
+          "sizeUsd": 23.1,
+          "method": "R3_interval",
+          "confidence": "low",
+          "exitValueUsd": 23.030497966383624,
+          "exitLowUsd": 22.339583027392116,
+          "exitHighUsd": 23.1,
+          "haircut": 0.0030087460439990332,
+          "refusal": null,
+          "refusalText": null,
+          "modelPriceUsd": 119.8504267181627,
+          "spotGapPct": 0.0004982882954378322,
+          "poolsUsed": [
+            "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1",
+            "FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt",
+            "XcATqTyxC2JCT8mUqC1buEEiBWEpaBUPXg81ErnBvWD",
+            "QAuuVfhgscPGHmC2RegqEkV1ZCjfDatvmDbdyBtYbUA",
+            "7VwJchiKpGR1W3AiDiwDWwV5V2eLjaxeCBGH6cA5Ax9d",
+            "GkyKguT5rtT2dX5qZVj3hX5yrgGVpraeutu9bnzhEUyw",
+            "J7mEHdBtAKGUsfiGnk3bL9cRVxqqcqx4HTxXb4wNnrsk",
+            "8GTCUyGQsVNq7cdWEszyNb6w9uiUo727BdGu6v7UmpdX",
+            "AzFmLSSVabxCpcZBL94KDr6EUcCNhS2KYHtwFbWHi3f8",
+            "HgiatshpJkewViwgvQU5GJ1Sh8TRhJczoHrrN8XMk67T",
+            "9AbygmHotU7Q929vqCcUrsoXwRDSxzJB2eEzCGzwyyBe",
+            "4aiTAfjFvG1SwVBvkC9WaMbXYETLjtRX8mv3LUagtzH4"
+          ],
+          "assumptions": [
+            "the issuer can freeze token accounts: the pool may price this fairly, but your own balance could be frozen",
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      },
+      {
+        "sizeUsd": 65.79,
+        "est": {
+          "sizeUsd": 65.79,
+          "method": "R3_interval",
+          "confidence": "low",
+          "exitValueUsd": 65.5909912511116,
+          "exitLowUsd": 63.62326151357826,
+          "exitHighUsd": 65.79,
+          "haircut": 0.0030249087838334354,
+          "refusal": null,
+          "refusalText": null,
+          "modelPriceUsd": 119.8504267181627,
+          "spotGapPct": 0.0004982882954378322,
+          "poolsUsed": [
+            "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1",
+            "FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt",
+            "XcATqTyxC2JCT8mUqC1buEEiBWEpaBUPXg81ErnBvWD",
+            "QAuuVfhgscPGHmC2RegqEkV1ZCjfDatvmDbdyBtYbUA",
+            "7VwJchiKpGR1W3AiDiwDWwV5V2eLjaxeCBGH6cA5Ax9d",
+            "GkyKguT5rtT2dX5qZVj3hX5yrgGVpraeutu9bnzhEUyw",
+            "J7mEHdBtAKGUsfiGnk3bL9cRVxqqcqx4HTxXb4wNnrsk",
+            "8GTCUyGQsVNq7cdWEszyNb6w9uiUo727BdGu6v7UmpdX",
+            "AzFmLSSVabxCpcZBL94KDr6EUcCNhS2KYHtwFbWHi3f8",
+            "HgiatshpJkewViwgvQU5GJ1Sh8TRhJczoHrrN8XMk67T",
+            "9AbygmHotU7Q929vqCcUrsoXwRDSxzJB2eEzCGzwyyBe",
+            "4aiTAfjFvG1SwVBvkC9WaMbXYETLjtRX8mv3LUagtzH4"
+          ],
+          "assumptions": [
+            "the issuer can freeze token accounts: the pool may price this fairly, but your own balance could be frozen",
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      },
+      {
+        "sizeUsd": 187.38,
+        "est": {
+          "sizeUsd": 187.38,
+          "method": "R3_interval",
+          "confidence": "low",
+          "exitValueUsd": 186.80456712092538,
+          "exitLowUsd": 181.20043010729762,
+          "exitHighUsd": 187.38,
+          "haircut": 0.0030709407571491987,
+          "refusal": null,
+          "refusalText": null,
+          "modelPriceUsd": 119.8504267181627,
+          "spotGapPct": 0.0004982882954378322,
+          "poolsUsed": [
+            "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1",
+            "FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt",
+            "XcATqTyxC2JCT8mUqC1buEEiBWEpaBUPXg81ErnBvWD",
+            "QAuuVfhgscPGHmC2RegqEkV1ZCjfDatvmDbdyBtYbUA",
+            "7VwJchiKpGR1W3AiDiwDWwV5V2eLjaxeCBGH6cA5Ax9d",
+            "GkyKguT5rtT2dX5qZVj3hX5yrgGVpraeutu9bnzhEUyw",
+            "J7mEHdBtAKGUsfiGnk3bL9cRVxqqcqx4HTxXb4wNnrsk",
+            "8GTCUyGQsVNq7cdWEszyNb6w9uiUo727BdGu6v7UmpdX",
+            "AzFmLSSVabxCpcZBL94KDr6EUcCNhS2KYHtwFbWHi3f8",
+            "HgiatshpJkewViwgvQU5GJ1Sh8TRhJczoHrrN8XMk67T",
+            "9AbygmHotU7Q929vqCcUrsoXwRDSxzJB2eEzCGzwyyBe",
+            "4aiTAfjFvG1SwVBvkC9WaMbXYETLjtRX8mv3LUagtzH4"
+          ],
+          "assumptions": [
+            "the issuer can freeze token accounts: the pool may price this fairly, but your own balance could be frozen",
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      },
+      {
+        "sizeUsd": 533.67,
+        "est": {
+          "sizeUsd": 533.67,
+          "method": "R3_interval",
+          "confidence": "low",
+          "exitValueUsd": 531.9611795001573,
+          "exitLowUsd": 516.0023441151526,
+          "exitHighUsd": 533.67,
+          "haircut": 0.003202017163870252,
+          "refusal": null,
+          "refusalText": null,
+          "modelPriceUsd": 119.8504267181627,
+          "spotGapPct": 0.0004982882954378322,
+          "poolsUsed": [
+            "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1",
+            "FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt",
+            "XcATqTyxC2JCT8mUqC1buEEiBWEpaBUPXg81ErnBvWD",
+            "QAuuVfhgscPGHmC2RegqEkV1ZCjfDatvmDbdyBtYbUA",
+            "7VwJchiKpGR1W3AiDiwDWwV5V2eLjaxeCBGH6cA5Ax9d",
+            "GkyKguT5rtT2dX5qZVj3hX5yrgGVpraeutu9bnzhEUyw",
+            "J7mEHdBtAKGUsfiGnk3bL9cRVxqqcqx4HTxXb4wNnrsk",
+            "8GTCUyGQsVNq7cdWEszyNb6w9uiUo727BdGu6v7UmpdX",
+            "AzFmLSSVabxCpcZBL94KDr6EUcCNhS2KYHtwFbWHi3f8",
+            "HgiatshpJkewViwgvQU5GJ1Sh8TRhJczoHrrN8XMk67T",
+            "9AbygmHotU7Q929vqCcUrsoXwRDSxzJB2eEzCGzwyyBe",
+            "4aiTAfjFvG1SwVBvkC9WaMbXYETLjtRX8mv3LUagtzH4"
+          ],
+          "assumptions": [
+            "the issuer can freeze token accounts: the pool may price this fairly, but your own balance could be frozen",
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      },
+      {
+        "sizeUsd": 1519.91,
+        "est": {
+          "sizeUsd": 1519.91,
+          "method": "R3_interval",
+          "confidence": "low",
+          "exitValueUsd": 1514.4761146293952,
+          "exitLowUsd": 1469.0418311905132,
+          "exitHighUsd": 1519.91,
+          "haircut": 0.003575136271624535,
+          "refusal": null,
+          "refusalText": null,
+          "modelPriceUsd": 119.8504267181627,
+          "spotGapPct": 0.0004982882954378322,
+          "poolsUsed": [
+            "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1",
+            "FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt",
+            "XcATqTyxC2JCT8mUqC1buEEiBWEpaBUPXg81ErnBvWD",
+            "QAuuVfhgscPGHmC2RegqEkV1ZCjfDatvmDbdyBtYbUA",
+            "7VwJchiKpGR1W3AiDiwDWwV5V2eLjaxeCBGH6cA5Ax9d",
+            "GkyKguT5rtT2dX5qZVj3hX5yrgGVpraeutu9bnzhEUyw",
+            "J7mEHdBtAKGUsfiGnk3bL9cRVxqqcqx4HTxXb4wNnrsk",
+            "8GTCUyGQsVNq7cdWEszyNb6w9uiUo727BdGu6v7UmpdX",
+            "AzFmLSSVabxCpcZBL94KDr6EUcCNhS2KYHtwFbWHi3f8",
+            "HgiatshpJkewViwgvQU5GJ1Sh8TRhJczoHrrN8XMk67T",
+            "9AbygmHotU7Q929vqCcUrsoXwRDSxzJB2eEzCGzwyyBe",
+            "4aiTAfjFvG1SwVBvkC9WaMbXYETLjtRX8mv3LUagtzH4"
+          ],
+          "assumptions": [
+            "the issuer can freeze token accounts: the pool may price this fairly, but your own balance could be frozen",
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      },
+      {
+        "sizeUsd": 4328.76,
+        "est": {
+          "sizeUsd": 4328.76,
+          "method": "R3_interval",
+          "confidence": "low",
+          "exitValueUsd": 4308.690721354654,
+          "exitLowUsd": 4179.429999714014,
+          "exitHighUsd": 4328.76,
+          "haircut": 0.0046362650378737325,
+          "refusal": null,
+          "refusalText": null,
+          "modelPriceUsd": 119.8504267181627,
+          "spotGapPct": 0.0004982882954378322,
+          "poolsUsed": [
+            "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1",
+            "FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt",
+            "XcATqTyxC2JCT8mUqC1buEEiBWEpaBUPXg81ErnBvWD",
+            "QAuuVfhgscPGHmC2RegqEkV1ZCjfDatvmDbdyBtYbUA",
+            "7VwJchiKpGR1W3AiDiwDWwV5V2eLjaxeCBGH6cA5Ax9d",
+            "GkyKguT5rtT2dX5qZVj3hX5yrgGVpraeutu9bnzhEUyw",
+            "J7mEHdBtAKGUsfiGnk3bL9cRVxqqcqx4HTxXb4wNnrsk",
+            "8GTCUyGQsVNq7cdWEszyNb6w9uiUo727BdGu6v7UmpdX",
+            "AzFmLSSVabxCpcZBL94KDr6EUcCNhS2KYHtwFbWHi3f8",
+            "HgiatshpJkewViwgvQU5GJ1Sh8TRhJczoHrrN8XMk67T",
+            "9AbygmHotU7Q929vqCcUrsoXwRDSxzJB2eEzCGzwyyBe",
+            "4aiTAfjFvG1SwVBvkC9WaMbXYETLjtRX8mv3LUagtzH4"
+          ],
+          "assumptions": [
+            "the issuer can freeze token accounts: the pool may price this fairly, but your own balance could be frozen",
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      },
+      {
+        "sizeUsd": 12328.47,
+        "est": {
+          "sizeUsd": 12328.47,
+          "method": "R3_interval",
+          "confidence": "low",
+          "exitValueUsd": 12234.205871034472,
+          "exitLowUsd": 11867.179694903438,
+          "exitHighUsd": 12328.47,
+          "haircut": 0.007646052508180512,
+          "refusal": null,
+          "refusalText": null,
+          "modelPriceUsd": 119.8504267181627,
+          "spotGapPct": 0.0004982882954378322,
+          "poolsUsed": [
+            "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1",
+            "FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt",
+            "XcATqTyxC2JCT8mUqC1buEEiBWEpaBUPXg81ErnBvWD",
+            "QAuuVfhgscPGHmC2RegqEkV1ZCjfDatvmDbdyBtYbUA",
+            "7VwJchiKpGR1W3AiDiwDWwV5V2eLjaxeCBGH6cA5Ax9d",
+            "GkyKguT5rtT2dX5qZVj3hX5yrgGVpraeutu9bnzhEUyw",
+            "J7mEHdBtAKGUsfiGnk3bL9cRVxqqcqx4HTxXb4wNnrsk",
+            "8GTCUyGQsVNq7cdWEszyNb6w9uiUo727BdGu6v7UmpdX",
+            "AzFmLSSVabxCpcZBL94KDr6EUcCNhS2KYHtwFbWHi3f8",
+            "HgiatshpJkewViwgvQU5GJ1Sh8TRhJczoHrrN8XMk67T",
+            "9AbygmHotU7Q929vqCcUrsoXwRDSxzJB2eEzCGzwyyBe",
+            "4aiTAfjFvG1SwVBvkC9WaMbXYETLjtRX8mv3LUagtzH4"
+          ],
+          "assumptions": [
+            "the issuer can freeze token accounts: the pool may price this fairly, but your own balance could be frozen",
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      },
+      {
+        "sizeUsd": 35111.92,
+        "est": {
+          "sizeUsd": 35111.92,
+          "method": "R3_interval",
+          "confidence": "low",
+          "exitValueUsd": 34545.945990161745,
+          "exitLowUsd": 33509.56761045689,
+          "exitHighUsd": 35111.92,
+          "haircut": 0.01611914158605554,
+          "refusal": null,
+          "refusalText": null,
+          "modelPriceUsd": 119.8504267181627,
+          "spotGapPct": 0.0004982882954378322,
+          "poolsUsed": [
+            "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1",
+            "FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt",
+            "XcATqTyxC2JCT8mUqC1buEEiBWEpaBUPXg81ErnBvWD",
+            "QAuuVfhgscPGHmC2RegqEkV1ZCjfDatvmDbdyBtYbUA",
+            "7VwJchiKpGR1W3AiDiwDWwV5V2eLjaxeCBGH6cA5Ax9d",
+            "GkyKguT5rtT2dX5qZVj3hX5yrgGVpraeutu9bnzhEUyw",
+            "J7mEHdBtAKGUsfiGnk3bL9cRVxqqcqx4HTxXb4wNnrsk",
+            "8GTCUyGQsVNq7cdWEszyNb6w9uiUo727BdGu6v7UmpdX",
+            "AzFmLSSVabxCpcZBL94KDr6EUcCNhS2KYHtwFbWHi3f8",
+            "HgiatshpJkewViwgvQU5GJ1Sh8TRhJczoHrrN8XMk67T",
+            "9AbygmHotU7Q929vqCcUrsoXwRDSxzJB2eEzCGzwyyBe",
+            "4aiTAfjFvG1SwVBvkC9WaMbXYETLjtRX8mv3LUagtzH4"
+          ],
+          "assumptions": [
+            "the issuer can freeze token accounts: the pool may price this fairly, but your own balance could be frozen",
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      },
+      {
+        "sizeUsd": 100000,
+        "est": {
+          "sizeUsd": 100000,
+          "method": "R3_interval",
+          "confidence": "low",
+          "exitValueUsd": 96052.32439776612,
+          "exitLowUsd": 92260.49022213697,
+          "exitHighUsd": 99844.15857339527,
+          "haircut": 0.0394767560223388,
+          "refusal": null,
+          "refusalText": null,
+          "modelPriceUsd": 119.8504267181627,
+          "spotGapPct": 0.0004982882954378322,
+          "poolsUsed": [
+            "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1",
+            "FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt",
+            "XcATqTyxC2JCT8mUqC1buEEiBWEpaBUPXg81ErnBvWD",
+            "QAuuVfhgscPGHmC2RegqEkV1ZCjfDatvmDbdyBtYbUA",
+            "7VwJchiKpGR1W3AiDiwDWwV5V2eLjaxeCBGH6cA5Ax9d",
+            "GkyKguT5rtT2dX5qZVj3hX5yrgGVpraeutu9bnzhEUyw",
+            "J7mEHdBtAKGUsfiGnk3bL9cRVxqqcqx4HTxXb4wNnrsk",
+            "8GTCUyGQsVNq7cdWEszyNb6w9uiUo727BdGu6v7UmpdX",
+            "AzFmLSSVabxCpcZBL94KDr6EUcCNhS2KYHtwFbWHi3f8",
+            "HgiatshpJkewViwgvQU5GJ1Sh8TRhJczoHrrN8XMk67T",
+            "9AbygmHotU7Q929vqCcUrsoXwRDSxzJB2eEzCGzwyyBe",
+            "4aiTAfjFvG1SwVBvkC9WaMbXYETLjtRX8mv3LUagtzH4"
+          ],
+          "assumptions": [
+            "the issuer can freeze token accounts: the pool may price this fairly, but your own balance could be frozen",
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      }
+    ],
+    "recommendedMaxUsd": 100000,
+    "targetHaircut": 0.05,
+    "asOf": "2026-12-11T15:52:18.132Z"
+  },
+  "source": "live",
+  "capturedAt": "2026-12-11T15:52:18.132Z"
+}

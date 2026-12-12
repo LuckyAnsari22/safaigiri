@@ -1,0 +1,697 @@
+{
+  "token": {
+    "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "symbol": "Bonk",
+    "decimals": 5,
+    "program": "spl-token",
+    "extensions": [],
+    "freezeAuthority": "no",
+    "mintAuthority": "no",
+    "priceUsd": 0.0000018456154887691932,
+    "asOf": "2026-12-11T15:52:17.221Z"
+  },
+  "pools": [
+    {
+      "address": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+      "dexId": "orca",
+      "dexKind": "clmm",
+      "quoteSymbol": "SOL",
+      "isExitGrade": true,
+      "reserveUsd": 178366.8734,
+      "priceUsd": 0.000001847493509,
+      "feeBps": null,
+      "volume24hUsd": 155502.377835299,
+      "tx24h": 7890,
+      "createdAt": "2026-05-01T00:00:04Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
+      "dexId": "meteora",
+      "dexKind": "dlmm",
+      "quoteSymbol": "USDC",
+      "isExitGrade": true,
+      "reserveUsd": 187337.757,
+      "priceUsd": 0.000001852723375,
+      "feeBps": null,
+      "volume24hUsd": 121780.088991564,
+      "tx24h": 2070,
+      "createdAt": "2026-05-01T01:08:20Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "5Dp922oSaj9rdLHTxZzq1B7QV7KmwY7U7K1JNCRhc45J",
+      "dexId": "zerofi",
+      "dexKind": "unknown",
+      "quoteSymbol": "USDC",
+      "isExitGrade": true,
+      "reserveUsd": 56594.5724,
+      "priceUsd": 0.000001843892286,
+      "feeBps": null,
+      "volume24hUsd": 33001.5088091444,
+      "tx24h": 1557,
+      "createdAt": "2026-06-16T19:28:58Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "AtcGozT6i1GR3wJAjVwRwmt7qbHqZrBUqKs2DcMAKoVe",
+      "dexId": "meteora",
+      "dexKind": "dlmm",
+      "quoteSymbol": "SOL",
+      "isExitGrade": true,
+      "reserveUsd": 29476.687,
+      "priceUsd": 0.000001838301996,
+      "feeBps": null,
+      "volume24hUsd": 5832.870645106,
+      "tx24h": 92,
+      "createdAt": "2024-03-19T03:11:43Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "3ne4mWqdYuNiYrYZC9TrA3FcfuFdErghH97vNPbjicr1",
+      "dexId": "orca",
+      "dexKind": "clmm",
+      "quoteSymbol": "SOL",
+      "isExitGrade": true,
+      "reserveUsd": 44209.1928,
+      "priceUsd": 0.000001848333359,
+      "feeBps": null,
+      "volume24hUsd": 2664.6496590192,
+      "tx24h": 386,
+      "createdAt": "2023-07-05T14:33:04Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "GtKKKs3yaPdHbQd2aZS4SfWhy8zQ988BJGnKNndLxYsN",
+      "dexId": "raydium-clmm",
+      "dexKind": "clmm",
+      "quoteSymbol": "SOL",
+      "isExitGrade": true,
+      "reserveUsd": 18537.3106,
+      "priceUsd": 0.000001850004136,
+      "feeBps": 25,
+      "volume24hUsd": 5314.2760056675,
+      "tx24h": 374,
+      "createdAt": "2024-02-08T02:04:35Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "FEg7kjRXRF8qRQ1Dt2v5PCSqDLW54vufkL46KwffaPsx",
+      "dexId": "letsbonk-fun",
+      "dexKind": "unknown",
+      "quoteSymbol": "7bAk",
+      "isExitGrade": false,
+      "reserveUsd": 1976.1307,
+      "priceUsd": 0.0000018676546253384074,
+      "feeBps": null,
+      "volume24hUsd": 15280.0489433754,
+      "tx24h": 470,
+      "createdAt": "2026-12-10T18:33:10Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "8QaXeHBrShJTdtN1rWCccBxpSVvKksQ2PCu5nufb2zbk",
+      "dexId": "orca",
+      "dexKind": "clmm",
+      "quoteSymbol": "USDC",
+      "isExitGrade": true,
+      "reserveUsd": 29564.7691,
+      "priceUsd": 0.00000184797806,
+      "feeBps": null,
+      "volume24hUsd": 818.2793475423,
+      "tx24h": 377,
+      "createdAt": "2023-07-05T14:33:05Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "BqnpCdDLPV2pFdAaLnVidmn3G93RP2p5oRdGEY2sJGez",
+      "dexId": "orca",
+      "dexKind": "clmm",
+      "quoteSymbol": "SOL",
+      "isExitGrade": true,
+      "reserveUsd": 76682.3809,
+      "priceUsd": 0.000001849958511,
+      "feeBps": null,
+      "volume24hUsd": 309.8779225898,
+      "tx24h": 111,
+      "createdAt": "2023-07-05T14:39:01Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "6oFWm7KPLfxnwMb3z5xwBoXNSPP3JJyirAPqPSiVcnsp",
+      "dexId": "meteora",
+      "dexKind": "dlmm",
+      "quoteSymbol": "SOL",
+      "isExitGrade": true,
+      "reserveUsd": 3825.4393,
+      "priceUsd": 0.000001849129495,
+      "feeBps": null,
+      "volume24hUsd": 5836.3804682629,
+      "tx24h": 1673,
+      "createdAt": "2024-05-10T09:34:00Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "G7mw1d83ismcQJKkzt62Ug4noXCjVhu3eV7U5EMgge6Z",
+      "dexId": "raydium",
+      "dexKind": "cpmm",
+      "quoteSymbol": "USDC",
+      "isExitGrade": true,
+      "reserveUsd": 18824.924,
+      "priceUsd": 0.000001846991823,
+      "feeBps": null,
+      "volume24hUsd": 917.651764316,
+      "tx24h": 471,
+      "createdAt": "2023-01-05T08:16:55Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "3qvTewqL3uEmXiMFAa8PxPbXCDt2MUS3BQfsnoDW6fyr",
+      "dexId": "letsbonk-fun",
+      "dexKind": "unknown",
+      "quoteSymbol": "j6Ed",
+      "isExitGrade": false,
+      "reserveUsd": 1979.0217,
+      "priceUsd": 0.0000018593707564693394,
+      "feeBps": null,
+      "volume24hUsd": 8481.6511839092,
+      "tx24h": 254,
+      "createdAt": "2026-12-10T21:17:07Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "7eexH14UjhNxJe6zTT3f1Vb1E8iACsBMVaWheDEmxdT2",
+      "dexId": "meteora",
+      "dexKind": "dlmm",
+      "quoteSymbol": "SOL",
+      "isExitGrade": true,
+      "reserveUsd": 4653.4044,
+      "priceUsd": 0.000001845997507,
+      "feeBps": null,
+      "volume24hUsd": 3215.7931769271,
+      "tx24h": 159,
+      "createdAt": "2024-03-19T03:11:43Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "AmmNZevWA78jUrmrVQ1EM7u5in6uGKH2R84WUwzyfpU9",
+      "dexId": "letsbonk-fun",
+      "dexKind": "unknown",
+      "quoteSymbol": "9GBw",
+      "isExitGrade": false,
+      "reserveUsd": 2160.8373,
+      "priceUsd": 0.0000018795723758359572,
+      "feeBps": null,
+      "volume24hUsd": 3315.4018215754,
+      "tx24h": 20,
+      "createdAt": "2026-12-11T01:03:16Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "4yq3CxytgUzWZogsZ3oTZRE3oFZU28RrshpMFatRCc96",
+      "dexId": "letsbonk-fun",
+      "dexKind": "unknown",
+      "quoteSymbol": "J5zd",
+      "isExitGrade": false,
+      "reserveUsd": 1052.3896,
+      "priceUsd": 0.0000018755642778365236,
+      "feeBps": null,
+      "volume24hUsd": 5442.9732173588,
+      "tx24h": 140,
+      "createdAt": "2026-12-10T21:55:32Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "HFMZC7uNRTAZg32QcjP32MNYyWWvATe3kXdosKhRjP6i",
+      "dexId": "letsbonk-fun",
+      "dexKind": "unknown",
+      "quoteSymbol": "3e8o",
+      "isExitGrade": false,
+      "reserveUsd": 2378.8776,
+      "priceUsd": 0.000001872648053848535,
+      "feeBps": null,
+      "volume24hUsd": 2028.2776827871,
+      "tx24h": 31,
+      "createdAt": "2026-12-10T21:56:04Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "74K1Vz4aQcnwSQG2HrM8imBQm5f2Mx6v8a3HnqGPBFjd",
+      "dexId": "letsbonk-fun",
+      "dexKind": "unknown",
+      "quoteSymbol": "BZZu",
+      "isExitGrade": false,
+      "reserveUsd": 1949.8458,
+      "priceUsd": 0.0000018772360412611758,
+      "feeBps": null,
+      "volume24hUsd": 2101.4176949104,
+      "tx24h": 57,
+      "createdAt": "2026-12-10T21:56:37Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "278P6iwdEeX5tUFMGxmi2tii3EAho4iHzfiroKLKCQKj",
+      "dexId": "meteora",
+      "dexKind": "dlmm",
+      "quoteSymbol": "SOL",
+      "isExitGrade": true,
+      "reserveUsd": 11993.2572,
+      "priceUsd": 0.000001846917405,
+      "feeBps": null,
+      "volume24hUsd": 317.1781017684,
+      "tx24h": 212,
+      "createdAt": "2024-03-20T03:23:17Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "2xirbGS1ytirEi9tLVnbU2BSypyfM6KE6QyydeV7qE7t",
+      "dexId": "pump-fun",
+      "dexKind": "unknown",
+      "quoteSymbol": "DAqF",
+      "isExitGrade": false,
+      "reserveUsd": 2366.0599,
+      "priceUsd": 0.000001865842522606651,
+      "feeBps": null,
+      "volume24hUsd": 1299.8385346797,
+      "tx24h": 10,
+      "createdAt": "2026-12-11T00:22:20Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "2Sra9Xw28W25LecbFhHzV4nP2BoWx7G1mqyMJPnJHFF5",
+      "dexId": "raydium",
+      "dexKind": "cpmm",
+      "quoteSymbol": "527P",
+      "isExitGrade": false,
+      "reserveUsd": 10670.8929,
+      "priceUsd": 0.0000018396858473489652,
+      "feeBps": null,
+      "volume24hUsd": 267.6594147163,
+      "tx24h": 8,
+      "createdAt": "2026-09-22T05:28:12Z",
+      "anomalousShare": null
+    }
+  ],
+  "curve": {
+    "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "points": [
+      {
+        "sizeUsd": 1,
+        "est": {
+          "sizeUsd": 1,
+          "method": "R3_interval",
+          "confidence": "low",
+          "exitValueUsd": 0.9970110300803855,
+          "exitLowUsd": 0.9671006991779739,
+          "exitHighUsd": 1,
+          "haircut": 0.0029889699196145036,
+          "refusal": null,
+          "refusalText": null,
+          "modelPriceUsd": 0.0000018486609421076843,
+          "spotGapPct": 0.0016501017449317634,
+          "poolsUsed": [
+            "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+            "31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
+            "5Dp922oSaj9rdLHTxZzq1B7QV7KmwY7U7K1JNCRhc45J",
+            "AtcGozT6i1GR3wJAjVwRwmt7qbHqZrBUqKs2DcMAKoVe",
+            "3ne4mWqdYuNiYrYZC9TrA3FcfuFdErghH97vNPbjicr1",
+            "GtKKKs3yaPdHbQd2aZS4SfWhy8zQ988BJGnKNndLxYsN",
+            "8QaXeHBrShJTdtN1rWCccBxpSVvKksQ2PCu5nufb2zbk",
+            "BqnpCdDLPV2pFdAaLnVidmn3G93RP2p5oRdGEY2sJGez",
+            "6oFWm7KPLfxnwMb3z5xwBoXNSPP3JJyirAPqPSiVcnsp",
+            "G7mw1d83ismcQJKkzt62Ug4noXCjVhu3eV7U5EMgge6Z",
+            "7eexH14UjhNxJe6zTT3f1Vb1E8iACsBMVaWheDEmxdT2",
+            "278P6iwdEeX5tUFMGxmi2tii3EAho4iHzfiroKLKCQKj"
+          ],
+          "assumptions": [
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      },
+      {
+        "sizeUsd": 2.85,
+        "est": {
+          "sizeUsd": 2.85,
+          "method": "R3_interval",
+          "confidence": "low",
+          "exitValueUsd": 2.8414655555152564,
+          "exitLowUsd": 2.7562215888497987,
+          "exitHighUsd": 2.85,
+          "haircut": 0.002994541924471461,
+          "refusal": null,
+          "refusalText": null,
+          "modelPriceUsd": 0.0000018486609421076843,
+          "spotGapPct": 0.0016501017449317634,
+          "poolsUsed": [
+            "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+            "31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
+            "5Dp922oSaj9rdLHTxZzq1B7QV7KmwY7U7K1JNCRhc45J",
+            "AtcGozT6i1GR3wJAjVwRwmt7qbHqZrBUqKs2DcMAKoVe",
+            "3ne4mWqdYuNiYrYZC9TrA3FcfuFdErghH97vNPbjicr1",
+            "GtKKKs3yaPdHbQd2aZS4SfWhy8zQ988BJGnKNndLxYsN",
+            "8QaXeHBrShJTdtN1rWCccBxpSVvKksQ2PCu5nufb2zbk",
+            "BqnpCdDLPV2pFdAaLnVidmn3G93RP2p5oRdGEY2sJGez",
+            "6oFWm7KPLfxnwMb3z5xwBoXNSPP3JJyirAPqPSiVcnsp",
+            "G7mw1d83ismcQJKkzt62Ug4noXCjVhu3eV7U5EMgge6Z",
+            "7eexH14UjhNxJe6zTT3f1Vb1E8iACsBMVaWheDEmxdT2",
+            "278P6iwdEeX5tUFMGxmi2tii3EAho4iHzfiroKLKCQKj"
+          ],
+          "assumptions": [
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      },
+      {
+        "sizeUsd": 8.11,
+        "est": {
+          "sizeUsd": 8.11,
+          "method": "R3_interval",
+          "confidence": "low",
+          "exitValueUsd": 8.085585784548698,
+          "exitLowUsd": 7.843018211012237,
+          "exitHighUsd": 8.11,
+          "haircut": 0.0030103841493589467,
+          "refusal": null,
+          "refusalText": null,
+          "modelPriceUsd": 0.0000018486609421076843,
+          "spotGapPct": 0.0016501017449317634,
+          "poolsUsed": [
+            "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+            "31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
+            "5Dp922oSaj9rdLHTxZzq1B7QV7KmwY7U7K1JNCRhc45J",
+            "AtcGozT6i1GR3wJAjVwRwmt7qbHqZrBUqKs2DcMAKoVe",
+            "3ne4mWqdYuNiYrYZC9TrA3FcfuFdErghH97vNPbjicr1",
+            "GtKKKs3yaPdHbQd2aZS4SfWhy8zQ988BJGnKNndLxYsN",
+            "8QaXeHBrShJTdtN1rWCccBxpSVvKksQ2PCu5nufb2zbk",
+            "BqnpCdDLPV2pFdAaLnVidmn3G93RP2p5oRdGEY2sJGez",
+            "6oFWm7KPLfxnwMb3z5xwBoXNSPP3JJyirAPqPSiVcnsp",
+            "G7mw1d83ismcQJKkzt62Ug4noXCjVhu3eV7U5EMgge6Z",
+            "7eexH14UjhNxJe6zTT3f1Vb1E8iACsBMVaWheDEmxdT2",
+            "278P6iwdEeX5tUFMGxmi2tii3EAho4iHzfiroKLKCQKj"
+          ],
+          "assumptions": [
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      },
+      {
+        "sizeUsd": 23.1,
+        "est": {
+          "sizeUsd": 23.1,
+          "method": "R3_interval",
+          "confidence": "low",
+          "exitValueUsd": 23.02941728664197,
+          "exitLowUsd": 22.33853476804271,
+          "exitHighUsd": 23.1,
+          "haircut": 0.0030555287167979284,
+          "refusal": null,
+          "refusalText": null,
+          "modelPriceUsd": 0.0000018486609421076843,
+          "spotGapPct": 0.0016501017449317634,
+          "poolsUsed": [
+            "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+            "31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
+            "5Dp922oSaj9rdLHTxZzq1B7QV7KmwY7U7K1JNCRhc45J",
+            "AtcGozT6i1GR3wJAjVwRwmt7qbHqZrBUqKs2DcMAKoVe",
+            "3ne4mWqdYuNiYrYZC9TrA3FcfuFdErghH97vNPbjicr1",
+            "GtKKKs3yaPdHbQd2aZS4SfWhy8zQ988BJGnKNndLxYsN",
+            "8QaXeHBrShJTdtN1rWCccBxpSVvKksQ2PCu5nufb2zbk",
+            "BqnpCdDLPV2pFdAaLnVidmn3G93RP2p5oRdGEY2sJGez",
+            "6oFWm7KPLfxnwMb3z5xwBoXNSPP3JJyirAPqPSiVcnsp",
+            "G7mw1d83ismcQJKkzt62Ug4noXCjVhu3eV7U5EMgge6Z",
+            "7eexH14UjhNxJe6zTT3f1Vb1E8iACsBMVaWheDEmxdT2",
+            "278P6iwdEeX5tUFMGxmi2tii3EAho4iHzfiroKLKCQKj"
+          ],
+          "assumptions": [
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      },
+      {
+        "sizeUsd": 65.79,
+        "est": {
+          "sizeUsd": 65.79,
+          "method": "R3_interval",
+          "confidence": "low",
+          "exitValueUsd": 65.58051980647484,
+          "exitLowUsd": 63.61310421228059,
+          "exitHighUsd": 65.79,
+          "haircut": 0.0031840734689947414,
+          "refusal": null,
+          "refusalText": null,
+          "modelPriceUsd": 0.0000018486609421076843,
+          "spotGapPct": 0.0016501017449317634,
+          "poolsUsed": [
+            "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+            "31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
+            "5Dp922oSaj9rdLHTxZzq1B7QV7KmwY7U7K1JNCRhc45J",
+            "AtcGozT6i1GR3wJAjVwRwmt7qbHqZrBUqKs2DcMAKoVe",
+            "3ne4mWqdYuNiYrYZC9TrA3FcfuFdErghH97vNPbjicr1",
+            "GtKKKs3yaPdHbQd2aZS4SfWhy8zQ988BJGnKNndLxYsN",
+            "8QaXeHBrShJTdtN1rWCccBxpSVvKksQ2PCu5nufb2zbk",
+            "BqnpCdDLPV2pFdAaLnVidmn3G93RP2p5oRdGEY2sJGez",
+            "6oFWm7KPLfxnwMb3z5xwBoXNSPP3JJyirAPqPSiVcnsp",
+            "G7mw1d83ismcQJKkzt62Ug4noXCjVhu3eV7U5EMgge6Z",
+            "7eexH14UjhNxJe6zTT3f1Vb1E8iACsBMVaWheDEmxdT2",
+            "278P6iwdEeX5tUFMGxmi2tii3EAho4iHzfiroKLKCQKj"
+          ],
+          "assumptions": [
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      },
+      {
+        "sizeUsd": 187.38,
+        "est": {
+          "sizeUsd": 187.38,
+          "method": "R3_interval",
+          "confidence": "low",
+          "exitValueUsd": 186.71479836448717,
+          "exitLowUsd": 181.11335441355254,
+          "exitHighUsd": 187.38,
+          "haircut": 0.0035500140650700507,
+          "refusal": null,
+          "refusalText": null,
+          "modelPriceUsd": 0.0000018486609421076843,
+          "spotGapPct": 0.0016501017449317634,
+          "poolsUsed": [
+            "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+            "31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
+            "5Dp922oSaj9rdLHTxZzq1B7QV7KmwY7U7K1JNCRhc45J",
+            "AtcGozT6i1GR3wJAjVwRwmt7qbHqZrBUqKs2DcMAKoVe",
+            "3ne4mWqdYuNiYrYZC9TrA3FcfuFdErghH97vNPbjicr1",
+            "GtKKKs3yaPdHbQd2aZS4SfWhy8zQ988BJGnKNndLxYsN",
+            "8QaXeHBrShJTdtN1rWCccBxpSVvKksQ2PCu5nufb2zbk",
+            "BqnpCdDLPV2pFdAaLnVidmn3G93RP2p5oRdGEY2sJGez",
+            "6oFWm7KPLfxnwMb3z5xwBoXNSPP3JJyirAPqPSiVcnsp",
+            "G7mw1d83ismcQJKkzt62Ug4noXCjVhu3eV7U5EMgge6Z",
+            "7eexH14UjhNxJe6zTT3f1Vb1E8iACsBMVaWheDEmxdT2",
+            "278P6iwdEeX5tUFMGxmi2tii3EAho4iHzfiroKLKCQKj"
+          ],
+          "assumptions": [
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      },
+      {
+        "sizeUsd": 533.67,
+        "est": {
+          "sizeUsd": 533.67,
+          "method": "R3_interval",
+          "confidence": "low",
+          "exitValueUsd": 531.2200559336924,
+          "exitLowUsd": 515.2834542556816,
+          "exitHighUsd": 533.67,
+          "haircut": 0.004590747215147184,
+          "refusal": null,
+          "refusalText": null,
+          "modelPriceUsd": 0.0000018486609421076843,
+          "spotGapPct": 0.0016501017449317634,
+          "poolsUsed": [
+            "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+            "31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
+            "5Dp922oSaj9rdLHTxZzq1B7QV7KmwY7U7K1JNCRhc45J",
+            "AtcGozT6i1GR3wJAjVwRwmt7qbHqZrBUqKs2DcMAKoVe",
+            "3ne4mWqdYuNiYrYZC9TrA3FcfuFdErghH97vNPbjicr1",
+            "GtKKKs3yaPdHbQd2aZS4SfWhy8zQ988BJGnKNndLxYsN",
+            "8QaXeHBrShJTdtN1rWCccBxpSVvKksQ2PCu5nufb2zbk",
+            "BqnpCdDLPV2pFdAaLnVidmn3G93RP2p5oRdGEY2sJGez",
+            "6oFWm7KPLfxnwMb3z5xwBoXNSPP3JJyirAPqPSiVcnsp",
+            "G7mw1d83ismcQJKkzt62Ug4noXCjVhu3eV7U5EMgge6Z",
+            "7eexH14UjhNxJe6zTT3f1Vb1E8iACsBMVaWheDEmxdT2",
+            "278P6iwdEeX5tUFMGxmi2tii3EAho4iHzfiroKLKCQKj"
+          ],
+          "assumptions": [
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      },
+      {
+        "sizeUsd": 1519.91,
+        "est": {
+          "sizeUsd": 1519.91,
+          "method": "R3_interval",
+          "confidence": "low",
+          "exitValueUsd": 1508.4454764433615,
+          "exitLowUsd": 1463.1921121500607,
+          "exitHighUsd": 1519.91,
+          "haircut": 0.007542896327176307,
+          "refusal": null,
+          "refusalText": null,
+          "modelPriceUsd": 0.0000018486609421076843,
+          "spotGapPct": 0.0016501017449317634,
+          "poolsUsed": [
+            "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+            "31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
+            "5Dp922oSaj9rdLHTxZzq1B7QV7KmwY7U7K1JNCRhc45J",
+            "AtcGozT6i1GR3wJAjVwRwmt7qbHqZrBUqKs2DcMAKoVe",
+            "3ne4mWqdYuNiYrYZC9TrA3FcfuFdErghH97vNPbjicr1",
+            "GtKKKs3yaPdHbQd2aZS4SfWhy8zQ988BJGnKNndLxYsN",
+            "8QaXeHBrShJTdtN1rWCccBxpSVvKksQ2PCu5nufb2zbk",
+            "BqnpCdDLPV2pFdAaLnVidmn3G93RP2p5oRdGEY2sJGez",
+            "6oFWm7KPLfxnwMb3z5xwBoXNSPP3JJyirAPqPSiVcnsp",
+            "G7mw1d83ismcQJKkzt62Ug4noXCjVhu3eV7U5EMgge6Z",
+            "7eexH14UjhNxJe6zTT3f1Vb1E8iACsBMVaWheDEmxdT2",
+            "278P6iwdEeX5tUFMGxmi2tii3EAho4iHzfiroKLKCQKj"
+          ],
+          "assumptions": [
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      },
+      {
+        "sizeUsd": 4328.76,
+        "est": {
+          "sizeUsd": 4328.76,
+          "method": "R3_interval",
+          "confidence": "low",
+          "exitValueUsd": 4260.124988750264,
+          "exitLowUsd": 4132.321239087755,
+          "exitHighUsd": 4328.76,
+          "haircut": 0.015855582487764752,
+          "refusal": null,
+          "refusalText": null,
+          "modelPriceUsd": 0.0000018486609421076843,
+          "spotGapPct": 0.0016501017449317634,
+          "poolsUsed": [
+            "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+            "31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
+            "5Dp922oSaj9rdLHTxZzq1B7QV7KmwY7U7K1JNCRhc45J",
+            "AtcGozT6i1GR3wJAjVwRwmt7qbHqZrBUqKs2DcMAKoVe",
+            "3ne4mWqdYuNiYrYZC9TrA3FcfuFdErghH97vNPbjicr1",
+            "GtKKKs3yaPdHbQd2aZS4SfWhy8zQ988BJGnKNndLxYsN",
+            "8QaXeHBrShJTdtN1rWCccBxpSVvKksQ2PCu5nufb2zbk",
+            "BqnpCdDLPV2pFdAaLnVidmn3G93RP2p5oRdGEY2sJGez",
+            "6oFWm7KPLfxnwMb3z5xwBoXNSPP3JJyirAPqPSiVcnsp",
+            "G7mw1d83ismcQJKkzt62Ug4noXCjVhu3eV7U5EMgge6Z",
+            "7eexH14UjhNxJe6zTT3f1Vb1E8iACsBMVaWheDEmxdT2",
+            "278P6iwdEeX5tUFMGxmi2tii3EAho4iHzfiroKLKCQKj"
+          ],
+          "assumptions": [
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      },
+      {
+        "sizeUsd": 12328.47,
+        "est": {
+          "sizeUsd": 12328.47,
+          "method": "R3_interval",
+          "confidence": "low",
+          "exitValueUsd": 11850.308477212775,
+          "exitLowUsd": 11390.692519436796,
+          "exitHighUsd": 12309.924434988754,
+          "haircut": 0.03878514712589842,
+          "refusal": null,
+          "refusalText": null,
+          "modelPriceUsd": 0.0000018486609421076843,
+          "spotGapPct": 0.0016501017449317634,
+          "poolsUsed": [
+            "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+            "31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
+            "5Dp922oSaj9rdLHTxZzq1B7QV7KmwY7U7K1JNCRhc45J",
+            "AtcGozT6i1GR3wJAjVwRwmt7qbHqZrBUqKs2DcMAKoVe",
+            "3ne4mWqdYuNiYrYZC9TrA3FcfuFdErghH97vNPbjicr1",
+            "GtKKKs3yaPdHbQd2aZS4SfWhy8zQ988BJGnKNndLxYsN",
+            "8QaXeHBrShJTdtN1rWCccBxpSVvKksQ2PCu5nufb2zbk",
+            "BqnpCdDLPV2pFdAaLnVidmn3G93RP2p5oRdGEY2sJGez",
+            "6oFWm7KPLfxnwMb3z5xwBoXNSPP3JJyirAPqPSiVcnsp",
+            "G7mw1d83ismcQJKkzt62Ug4noXCjVhu3eV7U5EMgge6Z",
+            "7eexH14UjhNxJe6zTT3f1Vb1E8iACsBMVaWheDEmxdT2",
+            "278P6iwdEeX5tUFMGxmi2tii3EAho4iHzfiroKLKCQKj"
+          ],
+          "assumptions": [
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      },
+      {
+        "sizeUsd": 35111.92,
+        "est": {
+          "sizeUsd": 35111.92,
+          "method": "R3_interval",
+          "confidence": "low",
+          "exitValueUsd": 31649.92670425954,
+          "exitLowUsd": 28529.281804726175,
+          "exitHighUsd": 34770.5716037929,
+          "haircut": 0.09859880336194826,
+          "refusal": null,
+          "refusalText": null,
+          "modelPriceUsd": 0.0000018486609421076843,
+          "spotGapPct": 0.0016501017449317634,
+          "poolsUsed": [
+            "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+            "31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
+            "5Dp922oSaj9rdLHTxZzq1B7QV7KmwY7U7K1JNCRhc45J",
+            "AtcGozT6i1GR3wJAjVwRwmt7qbHqZrBUqKs2DcMAKoVe",
+            "3ne4mWqdYuNiYrYZC9TrA3FcfuFdErghH97vNPbjicr1",
+            "GtKKKs3yaPdHbQd2aZS4SfWhy8zQ988BJGnKNndLxYsN",
+            "8QaXeHBrShJTdtN1rWCccBxpSVvKksQ2PCu5nufb2zbk",
+            "BqnpCdDLPV2pFdAaLnVidmn3G93RP2p5oRdGEY2sJGez",
+            "6oFWm7KPLfxnwMb3z5xwBoXNSPP3JJyirAPqPSiVcnsp",
+            "G7mw1d83ismcQJKkzt62Ug4noXCjVhu3eV7U5EMgge6Z",
+            "7eexH14UjhNxJe6zTT3f1Vb1E8iACsBMVaWheDEmxdT2",
+            "278P6iwdEeX5tUFMGxmi2tii3EAho4iHzfiroKLKCQKj"
+          ],
+          "assumptions": [
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      },
+      {
+        "sizeUsd": 100000,
+        "est": {
+          "sizeUsd": 100000,
+          "method": "R4_refuse",
+          "confidence": "low",
+          "exitValueUsd": null,
+          "exitLowUsd": null,
+          "exitHighUsd": null,
+          "haircut": null,
+          "refusal": "POSITION_TOO_LARGE",
+          "refusalText": "This size is too large for the pool: any estimate would be a guess.",
+          "modelPriceUsd": 0.0000018486609421076843,
+          "spotGapPct": 0.0016501017449317634,
+          "poolsUsed": [],
+          "assumptions": []
+        }
+      }
+    ],
+    "recommendedMaxUsd": 12328.47,
+    "targetHaircut": 0.05,
+    "asOf": "2026-12-11T15:52:17.221Z"
+  },
+  "source": "live",
+  "capturedAt": "2026-12-11T15:52:17.222Z"
+}

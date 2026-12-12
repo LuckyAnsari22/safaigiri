@@ -1,0 +1,255 @@
+{
+  "token": {
+    "mint": "7PS3hXEvq7qNJwC6oDUB941cjfkvqiw3MmeHf7isCxGP",
+    "symbol": "VYN",
+    "decimals": 6,
+    "program": "spl-token",
+    "extensions": [],
+    "freezeAuthority": "no",
+    "mintAuthority": "no",
+    "priceUsd": 3.900673841378982e-8,
+    "asOf": "2026-12-11T15:52:19.526Z"
+  },
+  "pools": [
+    {
+      "address": "8yLBE279H3gQ3vSANwvV4NXeYxGfwas3DpMLs9o6qmgB",
+      "dexId": "pumpswap",
+      "dexKind": "cpmm",
+      "quoteSymbol": "SOL",
+      "isExitGrade": true,
+      "reserveUsd": 27.1024,
+      "priceUsd": 9.451286072e-9,
+      "feeBps": null,
+      "volume24hUsd": 19522132.3565504,
+      "tx24h": 52853,
+      "createdAt": "2026-12-11T12:14:04Z",
+      "anomalousShare": null
+    }
+  ],
+  "curve": {
+    "mint": "7PS3hXEvq7qNJwC6oDUB941cjfkvqiw3MmeHf7isCxGP",
+    "points": [
+      {
+        "sizeUsd": 1,
+        "est": {
+          "sizeUsd": 1,
+          "method": "R4_refuse",
+          "confidence": "low",
+          "exitValueUsd": null,
+          "exitLowUsd": null,
+          "exitHighUsd": null,
+          "haircut": null,
+          "refusal": "PRICE_DISAGREEMENT",
+          "refusalText": "Pools disagree about this token's price, so a single estimate would be misleading.",
+          "modelPriceUsd": 9.451286072e-9,
+          "spotGapPct": 0.7577011958359804,
+          "poolsUsed": [],
+          "assumptions": []
+        }
+      },
+      {
+        "sizeUsd": 2.85,
+        "est": {
+          "sizeUsd": 2.85,
+          "method": "R4_refuse",
+          "confidence": "low",
+          "exitValueUsd": null,
+          "exitLowUsd": null,
+          "exitHighUsd": null,
+          "haircut": null,
+          "refusal": "PRICE_DISAGREEMENT",
+          "refusalText": "Pools disagree about this token's price, so a single estimate would be misleading.",
+          "modelPriceUsd": 9.451286072e-9,
+          "spotGapPct": 0.7577011958359804,
+          "poolsUsed": [],
+          "assumptions": []
+        }
+      },
+      {
+        "sizeUsd": 8.11,
+        "est": {
+          "sizeUsd": 8.11,
+          "method": "R4_refuse",
+          "confidence": "low",
+          "exitValueUsd": null,
+          "exitLowUsd": null,
+          "exitHighUsd": null,
+          "haircut": null,
+          "refusal": "PRICE_DISAGREEMENT",
+          "refusalText": "Pools disagree about this token's price, so a single estimate would be misleading.",
+          "modelPriceUsd": 9.451286072e-9,
+          "spotGapPct": 0.7577011958359804,
+          "poolsUsed": [],
+          "assumptions": []
+        }
+      },
+      {
+        "sizeUsd": 23.1,
+        "est": {
+          "sizeUsd": 23.1,
+          "method": "R4_refuse",
+          "confidence": "low",
+          "exitValueUsd": null,
+          "exitLowUsd": null,
+          "exitHighUsd": null,
+          "haircut": null,
+          "refusal": "PRICE_DISAGREEMENT",
+          "refusalText": "Pools disagree about this token's price, so a single estimate would be misleading.",
+          "modelPriceUsd": 9.451286072e-9,
+          "spotGapPct": 0.7577011958359804,
+          "poolsUsed": [],
+          "assumptions": []
+        }
+      },
+      {
+        "sizeUsd": 65.79,
+        "est": {
+          "sizeUsd": 65.79,
+          "method": "R4_refuse",
+          "confidence": "low",
+          "exitValueUsd": null,
+          "exitLowUsd": null,
+          "exitHighUsd": null,
+          "haircut": null,
+          "refusal": "PRICE_DISAGREEMENT",
+          "refusalText": "Pools disagree about this token's price, so a single estimate would be misleading.",
+          "modelPriceUsd": 9.451286072e-9,
+          "spotGapPct": 0.7577011958359804,
+          "poolsUsed": [],
+          "assumptions": []
+        }
+      },
+      {
+        "sizeUsd": 187.38,
+        "est": {
+          "sizeUsd": 187.38,
+          "method": "R4_refuse",
+          "confidence": "low",
+          "exitValueUsd": null,
+          "exitLowUsd": null,
+          "exitHighUsd": null,
+          "haircut": null,
+          "refusal": "PRICE_DISAGREEMENT",
+          "refusalText": "Pools disagree about this token's price, so a single estimate would be misleading.",
+          "modelPriceUsd": 9.451286072e-9,
+          "spotGapPct": 0.7577011958359804,
+          "poolsUsed": [],
+          "assumptions": []
+        }
+      },
+      {
+        "sizeUsd": 533.67,
+        "est": {
+          "sizeUsd": 533.67,
+          "method": "R4_refuse",
+          "confidence": "low",
+          "exitValueUsd": null,
+          "exitLowUsd": null,
+          "exitHighUsd": null,
+          "haircut": null,
+          "refusal": "PRICE_DISAGREEMENT",
+          "refusalText": "Pools disagree about this token's price, so a single estimate would be misleading.",
+          "modelPriceUsd": 9.451286072e-9,
+          "spotGapPct": 0.7577011958359804,
+          "poolsUsed": [],
+          "assumptions": []
+        }
+      },
+      {
+        "sizeUsd": 1519.91,
+        "est": {
+          "sizeUsd": 1519.91,
+          "method": "R4_refuse",
+          "confidence": "low",
+          "exitValueUsd": null,
+          "exitLowUsd": null,
+          "exitHighUsd": null,
+          "haircut": null,
+          "refusal": "PRICE_DISAGREEMENT",
+          "refusalText": "Pools disagree about this token's price, so a single estimate would be misleading.",
+          "modelPriceUsd": 9.451286072e-9,
+          "spotGapPct": 0.7577011958359804,
+          "poolsUsed": [],
+          "assumptions": []
+        }
+      },
+      {
+        "sizeUsd": 4328.76,
+        "est": {
+          "sizeUsd": 4328.76,
+          "method": "R4_refuse",
+          "confidence": "low",
+          "exitValueUsd": null,
+          "exitLowUsd": null,
+          "exitHighUsd": null,
+          "haircut": null,
+          "refusal": "PRICE_DISAGREEMENT",
+          "refusalText": "Pools disagree about this token's price, so a single estimate would be misleading.",
+          "modelPriceUsd": 9.451286072e-9,
+          "spotGapPct": 0.7577011958359804,
+          "poolsUsed": [],
+          "assumptions": []
+        }
+      },
+      {
+        "sizeUsd": 12328.47,
+        "est": {
+          "sizeUsd": 12328.47,
+          "method": "R4_refuse",
+          "confidence": "low",
+          "exitValueUsd": null,
+          "exitLowUsd": null,
+          "exitHighUsd": null,
+          "haircut": null,
+          "refusal": "PRICE_DISAGREEMENT",
+          "refusalText": "Pools disagree about this token's price, so a single estimate would be misleading.",
+          "modelPriceUsd": 9.451286072e-9,
+          "spotGapPct": 0.7577011958359804,
+          "poolsUsed": [],
+          "assumptions": []
+        }
+      },
+      {
+        "sizeUsd": 35111.92,
+        "est": {
+          "sizeUsd": 35111.92,
+          "method": "R4_refuse",
+          "confidence": "low",
+          "exitValueUsd": null,
+          "exitLowUsd": null,
+          "exitHighUsd": null,
+          "haircut": null,
+          "refusal": "PRICE_DISAGREEMENT",
+          "refusalText": "Pools disagree about this token's price, so a single estimate would be misleading.",
+          "modelPriceUsd": 9.451286072e-9,
+          "spotGapPct": 0.7577011958359804,
+          "poolsUsed": [],
+          "assumptions": []
+        }
+      },
+      {
+        "sizeUsd": 100000,
+        "est": {
+          "sizeUsd": 100000,
+          "method": "R4_refuse",
+          "confidence": "low",
+          "exitValueUsd": null,
+          "exitLowUsd": null,
+          "exitHighUsd": null,
+          "haircut": null,
+          "refusal": "PRICE_DISAGREEMENT",
+          "refusalText": "Pools disagree about this token's price, so a single estimate would be misleading.",
+          "modelPriceUsd": 9.451286072e-9,
+          "spotGapPct": 0.7577011958359804,
+          "poolsUsed": [],
+          "assumptions": []
+        }
+      }
+    ],
+    "recommendedMaxUsd": null,
+    "targetHaircut": 0.05,
+    "asOf": "2026-12-11T15:52:19.526Z"
+  },
+  "source": "live",
+  "capturedAt": "2026-12-11T15:52:19.526Z"
+}
