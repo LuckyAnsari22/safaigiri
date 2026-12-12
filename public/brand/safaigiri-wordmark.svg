@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 56" width="250" height="56" role="img" aria-label="Safaigiri">
+  <g transform="translate(2 4) scale(0.95)">
+  <path class="mark-body" d="M8 4 H40 V42 L36 45 L32 42 L28 45 L24 42 L20 45 L16 42 L12 45 L8 42 Z" fill="#FFFDF7" stroke="#20201D" stroke-width="2.5" stroke-linejoin="round"/>
+  <path class="mark-curve" pathLength="1" d="M13 32 C19 32 21 30 25 25 S33 14 36 12" fill="none" stroke="#B75B3D" stroke-width="3" stroke-linecap="round"/>
+  <circle class="mark-dot" cx="25" cy="25" r="3" fill="#D99C43" stroke="#20201D" stroke-width="2"/>
+</g>
+  <text x="58" y="37" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="28" font-weight="700" letter-spacing="-1" fill="#20201D">safai<tspan fill="#B75B3D">giri</tspan></text>
+</svg>
