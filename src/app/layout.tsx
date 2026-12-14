@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description: "Paste a Solana wallet. See what to keep, sell, close or burn, with the evidence. Data provided by CoinGecko.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-mode="game" suppressHydrationWarning className={`${instrument.variable} ${plexMono.variable} ${fraunces.variable}`}>
       <body>
