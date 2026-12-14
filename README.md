@@ -16,6 +16,10 @@ Built for the Long Tail hackathon (Consumer track). Market data provided by [Coi
 
 The tool is serious; the interface is friendly. A small mascot, **Dusty**, reacts to what the app finds, next to a **SOL Recovery Jar**. The jar shows a solid coin only after a transaction is confirmed on chain; a practice run shows a dashed ghost coin labelled as a simulation; the app is seven chapters (Enter the Archive, Discover, Liquidity Lab, Decision Board, Practice Room, Final Checkpoint, Grand Receipt). XP and badges are earned only for learning and safe steps: **never for selling, burning, spending or doing more transactions**, and there are no streaks, random rewards, tokens or leaderboards. Progress is stored only in your browser, and every rule is visible in the app (expedition log). A **Quiet mode** switch removes all decoration and animation but keeps every number and control. The 3D scene is built from code (no model files), loads lazily, and renders on demand (no idle animation loop), and is replaced by an equivalent static SVG with reduced motion, low-memory or data-saver devices, or when WebGL is unavailable.
 
+## Built during the hackathon
+
+This is a new project, started for this hackathon. Its git history begins on 12 Dec 2026 (scaffold), and everything in the repository was written on or after that date, including the exit-value engine, the wallet scan, the verdict rules, the transaction builder, the Before-you-buy check, the receipt verifier and the interface. It is not a template, starter or Builder Kit recipe with a new skin. Third-party assets (3D models, video clips) keep their own licences, listed in `public/assets/3d/ASSET-LICENSES.md`.
+
 ## What it does
 
 1. **Scan** a wallet by address (no signing, no account). Safaigiri reads every token account and its on-chain rent.
@@ -33,6 +37,9 @@ All market data comes from the CoinGecko Onchain (GeckoTerminal) API, server sid
 | `/onchain/wallets/{address}/balances?networks=solana` | Priced view of the wallet (price, value per token) |
 | `/onchain/networks/solana/tokens/{mint}/pools` | Pool reserves, DEX, fee, 24h volume and trades, pool age: the inputs of the exit model |
 | `/onchain/simple/networks/solana/token_price/{mint}` | Token price used as the model's reference |
+| `/onchain/networks/solana/tokens/{mint}/info` | Creator powers (mint and freeze authority), holder count and top-10 share, honeypot flag: the "Before you buy" check |
+| `/onchain/networks/solana/tokens/{mint}/top_holders` | Largest wallets (liquidity pools are labelled and not counted as whales) |
+| `/onchain/networks/solana/tokens/{mint}/trades` and `/pools/{pool}/trades` | Which way the last ~300 trades lean; one-wallet wash-trade check |
 
 Safaigiri's own work on top: a liquidity-merging price-impact model, the verdict rules and every label are **Safaigiri's estimates, not CoinGecko fields**, and the app says so.
 
