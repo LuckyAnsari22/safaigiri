@@ -68,3 +68,14 @@ describe("decide", () => {
   it("uses the token price when CoinGecko gave no value", () =>
     expect(decide(h({ valueUsd: null, balance: 5000 }), tv({ priceUsd: 0.02 }), est()).ruleId).toBe("KEEP_VALUE_FLOOR"));
 });
+
+describe("Hinglish reasons", () => {
+  it("every verdict path carries a Hinglish sentence with the same numbers", () => {
+    const sell = decide(h(), tv(), est());
+    expect(sell.reasonHi).toContain(sell.estExitUsd!.toFixed(2));
+    expect(decide(h({ balance: 0 }), null, null).reasonHi).toBeTruthy();
+    expect(decide(h({ decimals: 0 }), null, null).reasonHi).toBeTruthy();
+    expect(decide(h(), null, null).reasonHi).toBeTruthy();
+    expect(decide(h({ valueUsd: 80 }), tv(), est()).reasonHi).toContain("$25");
+  });
+});

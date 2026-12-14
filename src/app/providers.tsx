@@ -9,7 +9,11 @@ import { AchievementToasts } from "./game/GameUI";
 
 // Wallets that implement the Wallet Standard (Phantom, Solflare, Backpack...) are detected automatically.
 export function Providers({ children }: { children: ReactNode }) {
-  const endpoint = useMemo(() => process.env.NEXT_PUBLIC_SOLANA_RPC ?? "https://api.mainnet-beta.solana.com", []);
+  // Default: our own same-origin relay (/api/rpc), because the free public endpoint refuses browsers and a keyed URL must stay on the server.
+  const endpoint = useMemo(
+    () => process.env.NEXT_PUBLIC_SOLANA_RPC ?? (typeof window === "undefined" ? "https://api.mainnet-beta.solana.com" : `${window.location.origin}/api/rpc`),
+    [],
+  );
   return (
     <ConnectionProvider endpoint={endpoint}>
       <WalletProvider wallets={[]} autoConnect>

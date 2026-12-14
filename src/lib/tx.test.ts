@@ -66,3 +66,14 @@ describe.skipIf(process.env.DEVNET !== "1")("devnet end to end", () => {
     expect(after - before).toBe(rent - fee); // reclaimed SOL == on-chain rent minus the network fee
   }, 120000);
 });
+
+import { confirmByPolling } from "./tx";
+describe("confirmByPolling", () => {
+  const conn = (statuses: unknown[], height = 10) => {
+    let i = 0;
+    return { getSignatureStatuses: async () => ({ value: [statuses[Math.min(i++, statuses.length - 1)]] }), getBlockHeight: async () => height } as unknown as Connection;
+  };
+  it("returns once confirmed", async () => { await expect(confirmByPolling(conn([null, { confirmationStatus: "confirmed", err: null }]), "s", 100, { intervalMs: 1 })).resolves.toBeUndefined(); });
+  it("throws when the chain reports an error", async () => { await expect(confirmByPolling(conn([{ confirmationStatus: "confirmed", err: { x: 1 } }]), "s", 100, { intervalMs: 1 })).rejects.toThrow(/failed on chain/); });
+  it("throws when the blockhash has expired", async () => { await expect(confirmByPolling(conn([null], 500), "s", 100, { intervalMs: 1 })).rejects.toThrow(/expired/); });
+});

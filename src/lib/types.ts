@@ -25,6 +25,7 @@ export interface TokenView {
 export interface Decision {
   verdict: Verdict;
   reason: string; // one plain sentence, shown to the user
+  reasonHi?: string; // the same sentence in Hinglish (Roman script); numbers and warnings are identical
   ruleId: string;
   flags: string[];
   estExitUsd: number | null; // OUR estimate (engine), not a CoinGecko field

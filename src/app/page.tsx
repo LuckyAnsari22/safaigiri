@@ -8,6 +8,8 @@ import type { ScanResult } from "@/lib/scan";
 import { fieldType, tidinessScore, tidyBucket, type FieldType, type TidyCounts } from "@/lib/game";
 import { Cleanup } from "./cleanup";
 import { Attribution } from "./components/Attribution";
+import { Rent101 } from "./components/Rent101";
+import { LangToggle } from "./components/Lang";
 import { CountUp } from "./components/CountUp";
 import { ScanSkeleton } from "./components/Skeleton";
 import { TopBar } from "./components/TopBar";
@@ -99,6 +101,8 @@ export default function Home() {
       </p>
       <p className="mono muted" style={{ fontSize: 13, margin: "4px 0 0" }}>Paste karo. Bhaav dekho. Safai karo.</p>
 
+      <Rent101 />
+
       <div style={{ display: "flex", gap: 8, marginTop: 16, flexWrap: "wrap" }}>
         <div style={{ flex: "1 1 280px" }}>
           <label htmlFor="addr" className="sr-only">Wallet address</label>
@@ -119,6 +123,7 @@ export default function Home() {
           {res.source === "fixture" && <p className="warn">Recorded snapshot from {new Date(res.scannedAt).toLocaleString()}. Live data needs an API key.</p>}
           <ChapterHeader n={2} title="Discover your collection" blurb={`${res.rows.length} specimens found`} />
           <div className="card">
+            <div style={{ float: "right" }}><LangToggle /></div>
             <p className="muted" style={{ fontSize: 14 }}>Dust budget</p>
             <p className="big"><CountUp value={res.summary.reclaimableLamports / 1e9} /> SOL</p>
             <p>

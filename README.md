@@ -75,7 +75,7 @@ npm ci --legacy-peer-deps
 npm run demo            # then open http://localhost:3000 and try the example tokens
 
 # 2. Live data
-cp .env.example .env    # add COINGECKO_API_KEY (Analyst/pro key); optionally SOLANA_RPC
+cp .env.example .env    # add COINGECKO_API_KEY (Analyst/pro key); set SOLANA_RPC to a keyed endpoint (the free public one is rate-limited; browsers reach it through the /api/rpc relay)
 npm run dev
 ```
 

@@ -60,6 +60,27 @@ export async function buildCleanupTxs(connection: Connection, owner: PublicKey, 
   });
 }
 
+/**
+ * Wait for a transaction by polling `getSignatureStatuses`, so no WebSocket is needed (the same-origin RPC relay has none).
+ * Throws if the transaction failed, or if its blockhash expired before it landed.
+ */
+export async function confirmByPolling(
+  connection: Pick<Connection, "getSignatureStatuses" | "getBlockHeight">,
+  signature: string, lastValidBlockHeight: number, opts: { intervalMs?: number; timeoutMs?: number } = {},
+): Promise<void> {
+  const interval = opts.intervalMs ?? 1500;
+  const deadline = Date.now() + (opts.timeoutMs ?? 90_000);
+  while (Date.now() < deadline) {
+    const { value } = await connection.getSignatureStatuses([signature]);
+    const s = value[0];
+    if (s?.err) throw new Error(`The transaction failed on chain: ${JSON.stringify(s.err).slice(0, 120)}`);
+    if (s && (s.confirmationStatus === "confirmed" || s.confirmationStatus === "finalized")) return;
+    if ((await connection.getBlockHeight("confirmed")) > lastValidBlockHeight) throw new Error("The transaction expired before it was confirmed. Nothing was taken.");
+    await new Promise((r) => setTimeout(r, interval));
+  }
+  throw new Error("Still waiting for confirmation. Check the signature on /verify before trying again.");
+}
+
 export interface SimResult {
   ok: boolean;
   error: string | null;

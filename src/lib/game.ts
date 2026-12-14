@@ -15,7 +15,8 @@ export type GameEvent =
   | "receipt_viewed"
   | "field_type_found"
   | "thin_ice"
-  | "frozen_read";
+  | "frozen_read"
+  | "rent_101";
 
 /** XP per event. Each event can pay out up to `max` times in total. None of these is a sell, burn or spend. */
 export const XP_RULES: Record<GameEvent, { xp: number; max: number; why: string }> = {
@@ -32,6 +33,7 @@ export const XP_RULES: Record<GameEvent, { xp: number; max: number; why: string 
   field_type_found: { xp: 5, max: 4, why: "Met a new kind of token for your field guide" },
   thin_ice: { xp: 0, max: 1, why: "Saw a sale lose 10% or more to the market" },
   frozen_read: { xp: 0, max: 1, why: "Read the evidence on a token the issuer can freeze" },
+  rent_101: { xp: 10, max: 1, why: "Answered the three newcomer questions about rent and burning" },
 };
 
 export const LEVELS = [
@@ -57,6 +59,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: "thin-ice", name: "Thin Ice", icon: "🧊", rule: "See a sale size where the market takes 10% or more.", when: (c) => c.thin_ice >= 1 },
   { id: "frozen-fact", name: "Frozen Fact", icon: "❄️", rule: "Open the evidence on a token the issuer can freeze.", when: (c) => c.frozen_read >= 1 },
   { id: "field-naturalist", name: "Field Naturalist", icon: "🔭", rule: "Meet four kinds of token: healthy, thin, stuck and frozen.", when: (c) => c.field_type_found >= 4 },
+  { id: "rent-reader", name: "Rent Reader", icon: "🏷️", rule: "Answer the three newcomer questions about rent and burning.", when: (c) => c.rent_101 >= 1 },
   { id: "wallet-archivist", name: "Wallet Archivist", icon: "📚", rule: "Read the evidence for every token in one wallet.", when: (c) => c.all_evidence_reviewed >= 1 },
 ];
 

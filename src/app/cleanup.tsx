@@ -9,7 +9,8 @@ import { useGame } from "./game/GameProvider";
 import { Dusty } from "./components/brand/Brand";
 import { Attribution } from "./components/Attribution";
 import { SuccessMoment } from "./components/SuccessMoment";
-import { buildCleanupTxs, simulate, type CleanupItem, type SimResult } from "@/lib/tx";
+import { buildCleanupTxs, confirmByPolling, simulate, type CleanupItem, type SimResult } from "@/lib/tx";
+import { RECEIPT_NOTE, type ReceiptFile } from "@/lib/receipt";
 
 const FEE_PER_TX_LAMPORTS = 5000; // one signature
 const HOLD_MS = 1200;
@@ -135,6 +136,19 @@ export function Cleanup({ res }: { res: ScanResult }) {
     return null;
   }
 
+  function downloadReceipt() {
+    if (!done) return;
+    const file: ReceiptFile = {
+      app: "safaigiri", version: 1, createdAt: done.at, wallet: res.wallet, signatures: done.sigs,
+      items: done.items.map((i) => ({ symbol: i.symbol, action: i.action, account: i.account, mint: i.mint, amountRaw: i.amountRaw, decimals: i.decimals, rentLamports: i.lamports })),
+      expectedNetLamports: done.expectedNet, measuredNetLamports: done.actualNet, feesLamports: done.fees, note: RECEIPT_NOTE,
+    };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(file, null, 2)], { type: "application/json" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = `safaigiri-receipt-${done.at.slice(0, 10)}.json`; a.click();
+    URL.revokeObjectURL(url);
+  }
+
   async function send() {
     if (!review || review.rehearsal || !publicKey) return;
     if (!signAllTransactions && !signTransaction) { setErr("This wallet cannot sign transactions from a web page. Try Phantom, Solflare or Backpack. Nothing was sent."); return; }
@@ -153,7 +167,7 @@ export function Cleanup({ res }: { res: ScanResult }) {
       for (const tx of signed) {
         try {
           const sig = await connection.sendRawTransaction(tx.serialize());
-          await connection.confirmTransaction({ signature: sig, blockhash: tx.recentBlockhash!, lastValidBlockHeight: tx.lastValidBlockHeight! }, "confirmed");
+          await confirmByPolling(connection, sig, tx.lastValidBlockHeight!);
           sigs.push(sig);
         } catch (e) { failure = e instanceof Error ? e.message.slice(0, 160) : "A transaction did not confirm."; break; }
       }
@@ -298,7 +312,8 @@ export function Cleanup({ res }: { res: ScanResult }) {
                   ? <><strong style={{ color: "var(--red)" }}>{done.unresolved} transaction{done.unresolved === 1 ? "" : "s"} did not confirm</strong>{done.failure ? <> ({done.failure})</> : null}. Scan again to see the current state of your wallet.</>
                   : <><span className="confirmed">CONFIRMED</span> · {done.actualNet === done.expectedNet ? "matches the expected amount to the lamport." : "differs from expected; this can come from other activity in the wallet."}</>}
               </p>
-              {done.sigs.map((s) => <div className="line" key={s}><a href={`https://explorer.solana.com/tx/${s}`} target="_blank" rel="noreferrer">{short(s)}</a><span>explorer</span></div>)}
+              {done.sigs.map((s) => <div className="line" key={s}><a href={`https://explorer.solana.com/tx/${s}`} target="_blank" rel="noreferrer">{short(s)}</a><a href={`/verify?sig=${s}`}>check it yourself</a></div>)}
+              <button className="btn ghost" style={{ marginTop: 8 }} onClick={downloadReceipt}>Download receipt (JSON)</button>
             </div>
             </div>
           </div>
