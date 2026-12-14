@@ -95,7 +95,7 @@ export default function Home() {
       <Passport />
 
       <ChapterHeader n={1} title="Enter the Archive" blurb="paste a wallet and Dusty starts exploring it" />
-      <h1>Know what you own. Know what it is worth. Know what you can safely do.</h1>
+      <h1>Know what you <em>own</em>. Know what it is <em>worth</em>. Know what you can <em>safely do</em>.</h1>
       <p className="muted" style={{ maxWidth: 560 }}>
         A wallet shows a balance, not whether you can sell it, where it came from, or what it costs to keep. Paste a Solana wallet address and every token gets a verdict
         (sell, close, burn or keep, or &ldquo;not enough evidence&rdquo;) with the evidence behind it. Reading a wallet needs no signing, and we never hold your keys.
