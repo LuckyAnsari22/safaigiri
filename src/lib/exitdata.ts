@@ -68,7 +68,7 @@ export function parsePools(mint: string, raw: any[]): PoolInfo[] {
       volume24hUsd: num(a.volume_usd?.h24),
       tx24h: tx ? Number(tx.buys ?? 0) + Number(tx.sells ?? 0) : null,
       createdAt: a.pool_created_at ?? null,
-      anomalousShare: null, // trade-based check (R2) is not built yet
+      anomalousShare: null, // filled in by attachAnomaly() for the deepest exit-grade pool
     };
   });
 }

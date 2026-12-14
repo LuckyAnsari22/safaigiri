@@ -1,5 +1,6 @@
 // Live Jupiter reference quote at a chosen size, relative to a $10 quote, so the UI can overlay it on our curve.
 // Keyless V1 quote; falls back to the other host. Quotes are indicative, not executed trades.
+import { limit } from "@/lib/guard";
 import { isMint, getExitPayload } from "@/lib/exitservice";
 
 const USDC = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
@@ -23,6 +24,8 @@ export async function GET(request: Request) {
   const mint = u.searchParams.get("mint") ?? "";
   const size = Number(u.searchParams.get("size"));
   if (!isMint(mint) || !(size > 0)) return Response.json({ error: "Bad request." }, { status: 400 });
+  const blocked = limit(request, 0, 20, "jup");
+  if (blocked) return Response.json({ available: false, reason: blocked });
   try {
     const { token } = await getExitPayload(mint);
     if (!token.priceUsd) return Response.json({ available: false, reason: "No price for this token." });

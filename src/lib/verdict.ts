@@ -30,6 +30,10 @@ export function decide(h: Holding, token: TokenView | null, estimate: ExitEstima
   if (h.tokenType && h.tokenType !== "spl")
     return d("keep", "KEEP_TYPE", `Token type "${h.tokenType}" is not handled, so it is left alone.`, { flags: ["unsupported-type"] });
 
+  // A whole-unit token (0 decimals) is usually an NFT or a ticket. We cannot price those, so we never offer to burn them.
+  if (h.decimals === 0)
+    return d("keep", "KEEP_NFT_LIKE", "This looks like an NFT or a whole-unit token (it cannot be split). We cannot value it, so it is left alone.", { flags: ["nft-like"] });
+
   const value = h.valueUsd ?? (token?.priceUsd != null ? token.priceUsd * h.balance : null);
   if (value !== null && value >= T.protectedMinUsd)
     return d("keep", "KEEP_VALUE_FLOOR", `Worth about ${usd(value)}: above your ${usd(T.protectedMinUsd)} safety line, so it is not touched.`);

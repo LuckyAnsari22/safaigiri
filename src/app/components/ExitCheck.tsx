@@ -1,5 +1,6 @@
 "use client";
 
+import { Attribution } from "./Attribution";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ExitPayload } from "@/lib/exitservice";
 import type { ExitEstimate } from "@/lib/engine/types";
@@ -154,7 +155,7 @@ export function ExitCheck({ mint }: { mint: string }) {
       </details>
 
       <p className="footer">
-        On-chain data provided by <a href="https://www.geckoterminal.com">GeckoTerminal</a>; market data provided by <a href="https://www.coingecko.com/en/api">CoinGecko</a>.
+        <Attribution /> · On-chain data provided by <a href="https://www.geckoterminal.com">GeckoTerminal</a>; market data provided by <a href="https://www.coingecko.com/en/api">CoinGecko</a>.
         Haircuts, ranges and labels are Safaigiri&apos;s own estimates, not CoinGecko fields. <a href="/validation">How wrong are we?</a> · <a href={`/api/og/${mint}?size=${Math.round(size)}`}>Share card</a>
       </p>
     </div>

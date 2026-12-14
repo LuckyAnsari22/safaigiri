@@ -60,7 +60,7 @@ CoinGecko Pro API (onchain endpoints)   Jupiter quote API   Solana RPC
 
 ## 5. The exit engine (`src/lib/engine`)
 
-- Merges exit-grade pools into one virtual constant-product pool (R1). Concentrated-liquidity pools return an interval (R3). Trade-based estimation (R2) and refusal (R4) complete the set.
+- Merges exit-grade pools into one virtual constant-product pool (R1). Concentrated-liquidity pools return an interval (R3). Refusal (R4) covers everything else. There is **no** trade-based estimation method: `R2_trades` exists only as an unused type name. Recent trades are used for one thing, the wash-trading check below. (An earlier version of this document claimed R2 was built; that was wrong.)
 - Refusals: no pool, no reserve, position too large (over 20% of a pool side), pool too new (under 1 hour), price disagreement, anomalous volume, unknown DEX at large size, token extension, data unavailable.
 - Wash-trading check: if one sender accounts for over 50% of the last 300 trades (at least 30 trades), the estimate is refused.
 - A freeze authority is a warning, not a refusal.
@@ -135,3 +135,11 @@ Record a demo scan for a wallet once you have its address: `npx tsx scripts/reco
 - The CoinGecko key expires 31 Dec 2026, after which only fixtures work.
 - "Safaigiri" and the mascot names have no domain, handle or trademark clearance.
 - The 3D jar is simple stylised geometry, not a modelled asset.
+
+### Added 14 Dec 2026 (audit follow-up)
+
+- Tokens with 0 decimals (NFTs and whole-unit tokens) are always kept (`KEEP_NFT_LIKE`); only their empty accounts can be closed. LP and receipt tokens with decimals are still not recognised; they stay unpriced and need the extra burn confirmation.
+- Transactions are rebuilt with a fresh blockhash and re-simulated immediately before signing. Wallets that offer only `signTransaction` are signed one at a time; wallets with neither get a plain message.
+- `/api/scan`, `/api/exit` and `/api/jupiter` have a per-IP limit and a daily call cap (`src/lib/guard.ts`). The counters live in server memory, so on serverless hosting each warm instance counts separately: this is best effort, not a hard global limit.
+- Every screen that shows CoinGecko data carries "Data by Coingecko API". Each verdict's "Why this verdict?" drawer names its data sources and capture time.
+- Still not done: no mainnet transaction, no real-wallet test, no wallet fixture for demo mode.

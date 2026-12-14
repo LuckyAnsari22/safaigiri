@@ -7,6 +7,7 @@ import type { ScanResult } from "@/lib/scan";
 import { ChapterHeader } from "./game/GameUI";
 import { useGame } from "./game/GameProvider";
 import { Dusty } from "./components/brand/Brand";
+import { Attribution } from "./components/Attribution";
 import { SuccessMoment } from "./components/SuccessMoment";
 import { buildCleanupTxs, simulate, type CleanupItem, type SimResult } from "@/lib/tx";
 
@@ -61,7 +62,7 @@ function HoldButton({ label, onConfirm, disabled }: { label: string; onConfirm: 
 
 export function Cleanup({ res }: { res: ScanResult }) {
   const { connection } = useConnection();
-  const { publicKey, signAllTransactions } = useWallet();
+  const { publicKey, signAllTransactions, signTransaction } = useWallet();
   const { award, setChapter, setScene } = useGame();
   const [understoodFor, setUnderstoodFor] = useState<unknown>(null); // the review the user acknowledged; a new review resets it
   const actionable = useMemo(() => res.rows.filter((r) => (r.decision.verdict === "close" || r.decision.verdict === "burn") && r.accounts.length > 0), [res]);
@@ -135,12 +136,18 @@ export function Cleanup({ res }: { res: ScanResult }) {
   }
 
   async function send() {
-    if (!review || review.rehearsal || !publicKey || !signAllTransactions) return;
+    if (!review || review.rehearsal || !publicKey) return;
+    if (!signAllTransactions && !signTransaction) { setErr("This wallet cannot sign transactions from a web page. Try Phantom, Solflare or Backpack. Nothing was sent."); return; }
     setBusy(true); setErr(null);
     try {
       const stale = await staleCheck(review.items);
       if (stale) throw new Error(stale);
-      const signed = await signAllTransactions(review.txs);
+      // Rebuild with a fresh blockhash right before signing: the one from the review may be minutes old and expire before it lands.
+      const fresh = await buildCleanupTxs(connection, publicKey, review.items);
+      const again = await Promise.all(fresh.map((t) => simulate(connection, t)));
+      if (again.some((s) => !s.ok)) throw new Error("The final check failed, so nothing was sent. Scan again.");
+      const signed: Transaction[] = signAllTransactions ? await signAllTransactions(fresh) : [];
+      if (!signAllTransactions && signTransaction) for (const t of fresh) signed.push(await signTransaction(t));
       const sigs: string[] = [];
       let failure: string | null = null;
       for (const tx of signed) {
@@ -178,7 +185,7 @@ export function Cleanup({ res }: { res: ScanResult }) {
       <ChapterHeader n={4} title="The Decision Board" blurb="you decide what is included. Nothing is pre-selected for burning." />
       <h2 id="cleanup-h">Clean up</h2>
       <p className="muted" style={{ fontSize: 14 }}>
-        <strong>Close</strong> returns an empty account&apos;s deposit and can be undone by re-opening it. <strong>Burn</strong> destroys tokens for good. We never see your keys; your wallet signs.
+        <strong>Close</strong> returns an empty account&apos;s deposit and can be undone by re-opening it. <strong>Burn</strong> destroys tokens for good. We never see your keys; your wallet signs. <Attribution />
       </p>
 
       <ul style={{ listStyle: "none", margin: "8px 0" }}>
@@ -278,6 +285,7 @@ export function Cleanup({ res }: { res: ScanResult }) {
             {done.unresolved === 0 && done.sigs.length > 0 && <SuccessMoment netLamports={done.actualNet} expectedLamports={done.expectedNet} txCount={done.sigs.length} />}
             <div className="slip-print">
               <h3>SAFAIGIRI RECEIPT</h3>
+              <div className="line"><span>market data</span><Attribution /></div>
               <div className="line"><span>wallet</span><span>{short(res.wallet)}</span></div>
               <div className="line"><span>time</span><span>{new Date(done.at).toLocaleString()}</span></div>
               {done.items.map((i) => <div className="line" key={i.account}><span>{i.symbol} {i.action === "burn" && i.amountRaw !== "0" ? "burned + closed" : "closed"}</span><span>{sol(i.lamports)}</span></div>)}

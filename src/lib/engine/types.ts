@@ -1,6 +1,7 @@
 // Shared by the Safaigiri and Exit Check surfaces. Every number here is Safaigiri's own estimate,
 // never a CoinGecko field.
 export type DexKind = "cpmm" | "clmm" | "dlmm" | "unknown";
+// R2_trades is reserved and never produced: no trade-based estimator exists. Trades feed only the wash-trade check.
 export type Method = "R1_cpmm_reserves" | "R2_trades" | "R3_interval" | "R4_refuse";
 export type Confidence = "high" | "medium" | "low";
 

@@ -1,4 +1,5 @@
 import { TopBar } from "../components/TopBar";
+import { Attribution } from "../components/Attribution";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { Suspense } from "react";
@@ -41,7 +42,7 @@ export default function Validation() {
       <TopBar />
       <hr className="tear" />
       <Suspense fallback={<p className="muted">Loading report…</p>}><Report /></Suspense>
-      <p className="footer">Reference quotes from Jupiter are indicative. Market data provided by <a href="https://www.coingecko.com/en/api">CoinGecko</a>; on-chain data provided by <a href="https://www.geckoterminal.com">GeckoTerminal</a>.</p>
+      <p className="footer">Reference quotes from Jupiter are indicative. <Attribution /> · Market data provided by <a href="https://www.coingecko.com/en/api">CoinGecko</a>; on-chain data provided by <a href="https://www.geckoterminal.com">GeckoTerminal</a>.</p>
     </main>
   );
 }

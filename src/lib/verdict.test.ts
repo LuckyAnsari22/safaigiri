@@ -20,7 +20,13 @@ describe("decide", () => {
   it("never touches SOL/USDC/USDT", () =>
     expect(decide(h({ address: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", valueUsd: 0.01 }), tv(), est()).verdict).toBe("keep"));
   it("protects valuable positions", () => expect(decide(h({ valueUsd: 80 }), tv(), est()).ruleId).toBe("KEEP_VALUE_FLOOR"));
-  it("keeps when there is no data", () => expect(decide(h(), null, null).verdict).toBe("keep"));
+  it("never offers to burn an NFT-like token (0 decimals), even unpriced with no pool", () => {
+    const d = decide(h({ decimals: 0, balance: 1, valueUsd: null, priceUsd: null }), tv({ priceUsd: null }), refused("NO_POOL"));
+    expect(d.verdict).toBe("keep");
+    expect(d.ruleId).toBe("KEEP_NFT_LIKE");
+  });
+  it("still closes an empty NFT account", () => expect(decide(h({ decimals: 0, balance: 0 }), null, null).verdict).toBe("close"));
+  it("keeps when there is no data",() => expect(decide(h(), null, null).verdict).toBe("keep"));
   it("sells small positions the engine can price", () => {
     const d = decide(h(), tv(), est());
     expect(d.verdict).toBe("sell");

@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ScanResult } from "@/lib/scan";
 import { useGame } from "../../game/GameProvider";
 import { fieldType } from "@/lib/game";
+import { Attribution } from "../Attribution";
 
 type Row = ScanResult["rows"][number];
 const money = (n: number | null) => (n === null ? "unpriced" : n < 100 ? `$${n.toFixed(2)}` : `$${Math.round(n).toLocaleString("en-US")}`);
@@ -13,7 +14,7 @@ const KIND: Record<string, string> = { sell: "Exit ticket", close: "Empty drawer
 export const rowType = (r: Row) => ({ balance: r.holding.balance, ruleId: r.decision.ruleId, freezeAuthority: r.token?.freezeAuthority ?? null, refusal: r.estimate?.refusal ?? null, haircut: r.estimate?.haircut ?? null });
 
 /** One token as a collectible specimen. Each verdict looks like a different object; unknowns are plainly incomplete. */
-export function TokenCard({ r, index, onEvidence }: { r: Row; index: number; onEvidence: (addr: string) => void }) {
+export function TokenCard({ r, index, onEvidence, asOf, source }: { r: Row; index: number; onEvidence: (addr: string) => void; asOf?: string; source?: "live" | "fixture" }) {
   const { award } = useGame();
   const v = r.decision.verdict;
   const unknown = r.decision.ruleId === "KEEP_CANNOT_ESTIMATE" || r.decision.ruleId === "KEEP_NO_DATA";
@@ -40,6 +41,9 @@ export function TokenCard({ r, index, onEvidence }: { r: Row; index: number; onE
             {r.token?.liquidityUsd != null && ` · best pool ${money(r.token.liquidityUsd)}`}
             {r.estimate && ` · method ${r.estimate.method} (${r.estimate.confidence})`}
             {r.decision.flags.length > 0 && ` · flags: ${r.decision.flags.join(", ")}`}
+          </p>
+          <p className="muted mono" style={{ fontSize: 12 }}>
+            data: CoinGecko wallet balances{r.token ? ", token pools, token price" : ""} · {source === "fixture" ? "recorded snapshot" : "live"}{asOf ? ` · ${new Date(asOf).toLocaleString()}` : ""} · rent from Solana RPC · <Attribution />
           </p>
           {r.estimate?.assumptions.map((a) => <p key={a} className="muted" style={{ fontSize: 12 }}>• {a}</p>)}
           {r.holding.balance > 0 && <Link href={`/token/${r.holding.address}`} style={{ fontSize: 13 }}>Open the Liquidity Lab for this token →</Link>}

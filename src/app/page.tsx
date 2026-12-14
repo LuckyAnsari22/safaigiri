@@ -7,6 +7,7 @@ import dynamic from "next/dynamic";
 import type { ScanResult } from "@/lib/scan";
 import { fieldType, tidinessScore, tidyBucket, type FieldType, type TidyCounts } from "@/lib/game";
 import { Cleanup } from "./cleanup";
+import { Attribution } from "./components/Attribution";
 import { CountUp } from "./components/CountUp";
 import { ScanSkeleton } from "./components/Skeleton";
 import { TopBar } from "./components/TopBar";
@@ -19,7 +20,7 @@ import { useGame } from "./game/GameProvider";
 const WalletMultiButton = dynamic(() => import("@solana/wallet-adapter-react-ui").then((m) => m.WalletMultiButton), { ssr: false });
 
 const GROUPS: { v: "sell" | "close" | "burn" | "keep"; title: string; blurb: string }[] = [
-  { v: "sell", title: "Sell", blurb: "A real exit exists. Sells open in Jupiter." },
+  { v: "sell", title: "Sell", blurb: "A real exit exists at this size. Safaigiri does not swap for you: check the price in the Liquidity Lab, then sell in the wallet or exchange you use." },
   { v: "close", title: "Close", blurb: "Empty accounts. Closing returns their rent. Nothing is lost." },
   { v: "burn", title: "Burn", blurb: "No exit worth taking. Burning is permanent." },
   { v: "keep", title: "Keep", blurb: "Left alone, with the reason." },
@@ -133,7 +134,7 @@ export default function Home() {
               <p className="mono muted" style={{ margin: "0 0 4px" }}>score = 100 × (1 − (empty + small + ½ × unguessed) ÷ all tokens)</p>
               <p className="muted" style={{ margin: 0 }}>Tokens we will not guess about count half, because we do not know they are clutter. A tidy wallet is not a better wallet: keeping tokens is fine, the score earns no XP, and new spam airdrops can lower it through no fault of yours.</p>
             </details>
-            <p className="muted mono" style={{ fontSize: 12 }}>rent read from each account on chain · {res.summary.total} tokens</p>
+            <p className="muted mono" style={{ fontSize: 12 }}>rent read from each account on chain · {res.summary.total} tokens · <Attribution /></p>
           </div>
 
           {GROUPS.map((g) => {
@@ -143,7 +144,7 @@ export default function Home() {
               <div key={g.v} className="card">
                 <h2>{g.title} <span className="muted mono" style={{ fontWeight: 400 }}>({rows.length})</span></h2>
                 <p className="muted" style={{ fontSize: 14 }}>{g.blurb}</p>
-                {rows.map((r, i) => <TokenCard key={r.holding.address} r={r} index={i} onEvidence={evidence} />)}
+                {rows.map((r, i) => <TokenCard key={r.holding.address} r={r} index={i} onEvidence={evidence} asOf={res.scannedAt} source={res.source} />)}
               </div>
             );
           })}
@@ -155,7 +156,7 @@ export default function Home() {
       <div style={{ marginTop: 24, display: "grid", gap: 12 }}><FieldGuide /><BadgeCollection /></div>
 
       <p className="footer">
-        Market data provided by <a href="https://www.coingecko.com/en/api">CoinGecko</a>; on-chain pool data provided by <a href="https://www.geckoterminal.com">GeckoTerminal</a>.
+        <Attribution /> · Market data provided by <a href="https://www.coingecko.com/en/api">CoinGecko</a>; on-chain pool data provided by <a href="https://www.geckoterminal.com">GeckoTerminal</a>.
         Verdicts, estimates, scores and labels are Safaigiri&apos;s own, not CoinGecko fields. Quotes from Jupiter are indicative. Not affiliated with CoinGecko, Jupiter or Solana Foundation.{" "}
         <Link href="/validation">How accurate are the estimates?</Link>
       </p>
