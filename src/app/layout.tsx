@@ -9,7 +9,7 @@ const plexMono = IBM_Plex_Mono({ variable: "--font-plexmono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   title: "Safaigiri: know what you own, what it is worth, what you can safely do",
-  description: "The asset accountability layer for Solana wallets: for every token, what it would really sell for, where it came from, and a safe, verifiable way to act. Data by Coingecko API.",
+  description: "The asset accountability layer for Solana wallets: for every token, what it would really sell for, where it came from, and a safe, verifiable way to act. Powered by Coingecko API.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

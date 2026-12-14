@@ -97,7 +97,7 @@ Each data source answers one user question. Used today vs not used:
 | Is this asset's recent behaviour unusual? | OHLCV | **No [to build if a live probe shows usable data]** |
 | Is ownership concentrated? | holders | **No**; holders were null for new tokens when probed |
 
-Required on every screen with CoinGecko data: the text **"Data by Coingecko API"** (already present through a shared component). Do not show a "confidence %" or "risk score" unless its formula is written down; today the app shows a three-step confidence bar with a stated reason and a range, which is honest.
+Required on every screen with CoinGecko data: the text **"Powered by Coingecko API"** (already present through a shared component). Do not show a "confidence %" or "risk score" unless its formula is written down; today the app shows a three-step confidence bar with a stated reason and a range, which is honest.
 
 **P0 improvement, cheap and real:** add one more CoinGecko-driven signal that changes a verdict, for example an OHLCV volatility or gap check that can push a token to REVIEW. Do a live probe first (limit: 30 minutes). If the data is not usable, skip and do not claim it.
 

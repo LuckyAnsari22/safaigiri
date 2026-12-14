@@ -141,7 +141,7 @@ Record a demo scan for a wallet once you have its address: `npx tsx scripts/reco
 - Tokens with 0 decimals (NFTs and whole-unit tokens) are always kept (`KEEP_NFT_LIKE`); only their empty accounts can be closed. LP and receipt tokens with decimals are still not recognised; they stay unpriced and need the extra burn confirmation.
 - Transactions are rebuilt with a fresh blockhash and re-simulated immediately before signing. Wallets that offer only `signTransaction` are signed one at a time; wallets with neither get a plain message.
 - `/api/scan`, `/api/exit` and `/api/jupiter` have a per-IP limit and a daily call cap (`src/lib/guard.ts`). The counters live in server memory, so on serverless hosting each warm instance counts separately: this is best effort, not a hard global limit.
-- Every screen that shows CoinGecko data carries "Data by Coingecko API". Each verdict's "Why this verdict?" drawer names its data sources and capture time.
+- Every screen that shows CoinGecko data carries "Powered by Coingecko API". Each verdict's "Why this verdict?" drawer names its data sources and capture time.
 - Still not done: no mainnet transaction, no real-wallet test, no wallet fixture for demo mode.
 
 ### Added 14 Dec 2026 (build round 2)
@@ -176,3 +176,6 @@ New page `/chowk`, all client-side, nothing uploaded, no new server routes:
 - **Wallet scan in demo mode still returns "no recorded snapshot"** until a wallet fixture is recorded (`npx tsx scripts/record.mts wallet <address>`) and `NEXT_PUBLIC_EXAMPLE_WALLET` is set. This needs a public address from the owner.
 - **Key leak check:** the CoinGecko key is absent from `.next/static`, `.next/server`, the working tree and all git history.
 - **Structure-only accessibility scan** of the home page in a browser: language set, one h1, skip link, one main landmark, every button, input and link named, no image without alt. Not checked: colour contrast, screen reader behaviour, keyboard order on every page.
+
+### Attribution wording (14 Dec 2026)
+CoinGecko's attribution guide (brand.coingecko.com/resources/attribution-guide) accepts the text "Powered by Coingecko API" or "Data provided by Coingecko", and for on-chain data "On-chain data provided by GeckoTerminal" or "Powered by GeckoTerminal", visible near the data and linked. Earlier builds used "Data by Coingecko API", which is not on that list; the shared `Attribution` component now reads "Powered by Coingecko API" and links to coingecko.com/en/api with a utm tag. The guide also forbids implying a partnership or endorsement; no copy here does.

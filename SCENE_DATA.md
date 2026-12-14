@@ -1,6 +1,6 @@
 # Real data for the scenes
 
-All numbers below come from the recorded CoinGecko snapshots in `fixtures/` (captured 11 Dec 2026, 15:52 UTC), not live data and not invented. The machine-readable version is `docs/scene-data.json`; regenerate it with `node scripts/scene-data.mjs`. On screen, label it **"recorded snapshot, 11 Dec 2026"** and show **"Data by Coingecko API"**.
+All numbers below come from the recorded CoinGecko snapshots in `fixtures/` (captured 11 Dec 2026, 15:52 UTC), not live data and not invented. The machine-readable version is `docs/scene-data.json`; regenerate it with `node scripts/scene-data.mjs`. On screen, label it **"recorded snapshot, 11 Dec 2026"** and show **"Powered by Coingecko API"**.
 
 Exit sizes are the model's fixed curve points (log-spaced: $1, $2.85, $8, $23, $66, $187, $534, $1,520, $4,329, $12,328, $35,112, $100,000), so the example sizes are $66, $534 and $12,328, not round numbers.
 
