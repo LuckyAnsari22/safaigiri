@@ -1,6 +1,6 @@
 import type { ExitEstimate } from "./engine/types";
 
-export type Verdict = "close" | "sell" | "burn" | "keep";
+export type Verdict = "close" | "exit" | "burn" | "keep" | "review";
 
 export interface Holding {
   address: string;

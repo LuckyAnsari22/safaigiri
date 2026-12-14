@@ -46,10 +46,10 @@ describe("game rules", () => {
     expect(tidinessScore({ healthy: 6, empty: 0, dust: 0, unknown: 4 })).toBe(80); // unknown counts half
   });
   it("destroying unpriced tokens is not a shortcut: unknown tokens are never bucketed as dust", () => {
-    expect(tidyBucket({ balance: 3, verdict: "keep", ruleId: "KEEP_CANNOT_ESTIMATE" })).toBe("unknown");
+    expect(tidyBucket({ balance: 3, verdict: "review", ruleId: "REVIEW_CANNOT_ESTIMATE" })).toBe("unknown");
     expect(tidyBucket({ balance: 0, verdict: "close", ruleId: "CLOSE_EMPTY" })).toBe("empty");
     expect(tidyBucket({ balance: 3, verdict: "burn", ruleId: "BURN_HARD_TO_SELL" })).toBe("dust");
-    expect(tidyBucket({ balance: 3, verdict: "sell", ruleId: "SELL_OK" })).toBe("healthy");
+    expect(tidyBucket({ balance: 3, verdict: "exit", ruleId: "EXIT_OK" })).toBe("healthy");
   });
   it("game code contains no randomness (no loot boxes, spins or random rewards)", () => {
     for (const f of ["game.ts", "scene.ts"]) expect(readFileSync(new URL(`./${f}`, import.meta.url), "utf8")).not.toMatch(/Math\.random|crypto\.getRandomValues/);
@@ -68,7 +68,7 @@ describe("game rules", () => {
 });
 
 describe("field guide", () => {
-  const base = { balance: 5, ruleId: "SELL_OK", freezeAuthority: "no", refusal: null, haircut: 0.01 };
+  const base = { balance: 5, ruleId: "EXIT_OK", freezeAuthority: "no", refusal: null, haircut: 0.01 };
   it("classifies from the engine's output", () => {
     expect(fieldType({ ...base, balance: 0 })).toBe("empty");
     expect(fieldType(base)).toBe("healthy");

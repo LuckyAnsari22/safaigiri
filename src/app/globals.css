@@ -47,7 +47,7 @@ input[type="text"], input:not([type]) { font: inherit; padding: 10px 12px; borde
 
 .chip { display: inline-block; font-family: var(--font-num); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 8px; border: 1.5px solid currentColor; border-radius: 2px; }
 .chip.close { color: var(--blue); }
-.chip.sell { color: var(--green); }
+.chip.exit { color: var(--green); } .chip.review { color: #4b2c86; }
 .chip.burn { color: var(--red); }
 .chip.keep { color: var(--muted); }
 
@@ -139,9 +139,9 @@ h1 { font-weight: 700; }
 /* Token specimen cards: each verdict looks like a different object */
 .spec { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 14px 14px 12px 16px; margin: 10px 0; background: #fffdf7; border: 1.5px solid var(--ink); border-radius: 2px; }
 .spec .kind { font-family: var(--font-num); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
-.spec-sell { border-left: 14px solid var(--green); }
-.spec-sell::before, .spec-sell::after { content: ""; position: absolute; left: -8px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); }
-.spec-sell::before { top: -7px; } .spec-sell::after { bottom: -7px; }
+.spec-exit { border-left: 14px solid var(--green); }
+.spec-exit::before, .spec-exit::after { content: ""; position: absolute; left: -8px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); }
+.spec-exit::before { top: -7px; } .spec-exit::after { bottom: -7px; }
 .spec-close { border-style: solid; border-top: 10px solid var(--blue); }
 .spec-close .drawer { display: inline-block; width: 22px; height: 12px; border: 2px solid var(--blue); border-radius: 2px; position: relative; margin-right: 6px; vertical-align: -1px; }
 .spec-close .drawer::after { content: ""; position: absolute; left: 50%; top: 3px; width: 6px; height: 2px; background: var(--blue); transform: translateX(-50%); }
@@ -308,7 +308,7 @@ input[type="text"], input:not([type]) { border-radius: 999px; border-width: 2px;
 .xp-bar i { background: var(--coral); }
 
 .chip { background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 1px 10px; }
-.chip.close { color: #14396b; } .chip.sell { color: #14543d; } .chip.burn { color: #8f1a14; } .chip.keep { color: #4a453c; }
+.chip.close { color: #14396b; } .chip.exit { color: #14543d; } .chip.burn { color: #8f1a14; } .chip.keep { color: #4a453c; }
 
 .warn { background: #ffe9a8; border-left: 0; border-radius: 16px; padding: 12px 16px; }
 .err { background: #ffc9c2; border-left: 0; border-radius: 16px; padding: 12px 16px; }
@@ -325,7 +325,7 @@ details > summary { color: #14396b; font-weight: 600; }
 
 .spec { border: 0; border-radius: var(--radius); padding: 18px 18px 14px 20px; background: var(--card); box-shadow: 0 3px 0 #1b1b1b1a; }
 .spec::before, .spec::after { display: none !important; }
-.spec-sell { background: var(--sage); border-left: 0; }
+.spec-exit { background: var(--sage); border-left: 0; }
 .spec-close { background: var(--sky); border-top: 0; }
 .spec-burn { background-color: var(--pink); background-image: repeating-linear-gradient(135deg, transparent 0 10px, rgba(255,255,255,0.35) 10px 20px); }
 .spec-burn .kind { color: #7a120d; }
@@ -420,3 +420,5 @@ details.card > summary { color: var(--blue); }
 .tc-ok .tc-mark { background: #b9e6cf; }
 .tc-watch .tc-mark { background: #f6dd8f; }
 .tc-warn .tc-mark { background: #f4a99a; }
+
+.spec-review { background: var(--lav); border-left: 6px solid #6b4bb0; }

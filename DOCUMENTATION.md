@@ -179,3 +179,6 @@ New page `/chowk`, all client-side, nothing uploaded, no new server routes:
 
 ### Attribution wording (14 Dec 2026)
 CoinGecko's attribution guide (brand.coingecko.com/resources/attribution-guide) accepts the text "Powered by Coingecko API" or "Data provided by Coingecko", and for on-chain data "On-chain data provided by GeckoTerminal" or "Powered by GeckoTerminal", visible near the data and linked. Earlier builds used "Data by Coingecko API", which is not on that list; the shared `Attribution` component now reads "Powered by Coingecko API" and links to coingecko.com/en/api with a utm tag. The guide also forbids implying a partnership or endorsement; no copy here does.
+
+### Verdict vocabulary (14 Dec 2026)
+Five verdicts: **keep** (protected on purpose: core assets, NFT-like, high value), **exit** (was "sell": a real exit exists; Safaigiri never swaps), **close** (empty account, rent returns), **burn** (permanent, hold-to-confirm), **review** (we could not decide safely: no price or no data, freeze authority, token-2022 extension, or a hard exit). Only close and burn can ever build a transaction; exit, keep and review never touch the wallet. Review also no longer counts toward "reclaimable SOL". Rule ids renamed to match (EXIT_OK, REVIEW_*).

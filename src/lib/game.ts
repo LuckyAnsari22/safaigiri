@@ -92,7 +92,7 @@ export const FIELD_TYPES: { id: FieldType; name: string; lesson: string; xp: boo
 export function fieldType(x: { balance: number; ruleId: string; freezeAuthority?: string | null; refusal: string | null; haircut: number | null }): FieldType | null {
   if (x.balance <= 0) return "empty";
   if (x.ruleId === "KEEP_CORE") return "healthy";
-  if (x.freezeAuthority === "yes" || x.refusal === "TOKEN_EXTENSION" || x.ruleId === "KEEP_EXTENSION") return "frozen";
+  if (x.freezeAuthority === "yes" || x.refusal === "TOKEN_EXTENSION" || x.ruleId === "REVIEW_EXTENSION") return "frozen";
   if (x.refusal) return "stuck";
   if (x.haircut !== null) return x.haircut <= 0.03 ? "healthy" : "thin";
   return null;
@@ -144,7 +144,7 @@ export interface TidyCounts { healthy: number; empty: number; dust: number; unkn
 /** Put one token account in a tidiness bucket. "unknown" is a token we refused to price: we do not know, so it is not clutter. */
 export function tidyBucket(x: { balance: number; verdict: string; ruleId: string }): keyof TidyCounts {
   if (x.balance <= 0) return "empty";
-  if (x.ruleId === "KEEP_CANNOT_ESTIMATE" || x.ruleId === "KEEP_NO_DATA") return "unknown";
+  if (x.ruleId === "REVIEW_CANNOT_ESTIMATE" || x.ruleId === "REVIEW_NO_DATA") return "unknown";
   if (x.verdict === "burn") return "dust";
   return "healthy";
 }

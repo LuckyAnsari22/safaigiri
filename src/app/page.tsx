@@ -24,11 +24,12 @@ import { useGame } from "./game/GameProvider";
 // The wallet button renders differently on server and client: load it client-side only.
 const WalletMultiButton = dynamic(() => import("@solana/wallet-adapter-react-ui").then((m) => m.WalletMultiButton), { ssr: false });
 
-const GROUPS: { v: "sell" | "close" | "burn" | "keep"; title: string; blurb: string }[] = [
-  { v: "sell", title: "Sell", blurb: "A real exit exists at this size. Safaigiri does not swap for you: check the price in the Liquidity Lab, then sell in the wallet or exchange you use." },
+const GROUPS: { v: "exit" | "close" | "burn" | "keep" | "review"; title: string; blurb: string }[] = [
+  { v: "exit", title: "Exit", blurb: "A real exit exists at this size. Safaigiri does not swap for you: check the price in the Liquidity Lab, then sell in the wallet or exchange you use." },
   { v: "close", title: "Close", blurb: "Empty accounts. Closing returns their rent. Nothing is lost." },
   { v: "burn", title: "Burn", blurb: "No exit worth taking. Burning is permanent." },
-  { v: "keep", title: "Keep", blurb: "Left alone, with the reason." },
+  { v: "keep", title: "Keep", blurb: "Protected on purpose, with the reason: core assets, NFTs, anything worth real money." },
+  { v: "review", title: "Review", blurb: "We could not decide safely: no price, a freeze power, or a hard exit. Nothing here is ever changed for you. Read the evidence." },
 ];
 const money = (n: number | null) => (n === null ? "unpriced" : n < 100 ? `$${n.toFixed(2)}` : `$${Math.round(n).toLocaleString("en-US")}`);
 const example = process.env.NEXT_PUBLIC_EXAMPLE_WALLET;
@@ -93,7 +94,6 @@ export default function Home() {
       <TopBar right={<WalletMultiButton />} />
       <hr className="tear" />
 
-      <Hero />
       <Passport />
 
       <section className="stage">
@@ -102,7 +102,7 @@ export default function Home() {
       <h1>Know what you <em>own</em>. Know what it is <em>worth</em>. Know what you can <em>safely do</em>.</h1>
       <p className="muted" style={{ maxWidth: 560 }}>
         A wallet shows a balance, not whether you can sell it, where it came from, or what it costs to keep. Paste a Solana wallet address and every token gets a verdict
-        (sell, close, burn or keep, or &ldquo;not enough evidence&rdquo;) with the evidence behind it. Reading a wallet needs no signing, and we never hold your keys.
+        (keep, exit, close, burn or review) with the evidence behind it. Reading a wallet needs no signing, and we never hold your keys.
       </p>
       <p className="mono muted" style={{ fontSize: 13, margin: "4px 0 0" }}>Paste karo. Bhaav dekho. Safai karo.</p>
       <p style={{ marginTop: 12 }}><a href="#how" className="btn ghost" style={{ textDecoration: "none", display: "inline-block" }}>See how it works</a></p>
@@ -123,6 +123,7 @@ export default function Home() {
       <p className="muted" style={{ marginTop: 10, fontSize: 14 }}>
         Or check one token: {EXAMPLE_TOKENS.map(([n, m]) => <Link key={m} href={`/token/${m}`} style={{ marginRight: 10 }}>{n}</Link>)}
       </p>
+      <div style={{ marginTop: 14 }}><Hero /></div>
       {busy && <><p className="mono muted" aria-live="polite" style={{ marginTop: 12 }}>{stage}…</p><ScanSkeleton /></>}
       {err && <p className="err" role="alert" style={{ marginTop: 12 }}>{err}</p>}
 
@@ -135,7 +136,7 @@ export default function Home() {
             <p className="muted" style={{ fontSize: 14 }}>Dust budget</p>
             <p className="big"><CountUp value={res.summary.reclaimableLamports / 1e9} /> SOL</p>
             <p>
-              is locked in token accounts that sell, close or burn would free. {res.summary.byVerdict.sell > 0 && <>About <strong className="mono">{money(res.summary.estSellUsd)}</strong> of tokens have a real exit. </>}
+              is locked in token accounts that sell, close or burn would free. {res.summary.byVerdict.exit > 0 && <>About <strong className="mono">{money(res.summary.estSellUsd)}</strong> of tokens have a real exit. </>}
               {res.summary.refused > 0 && <>{res.summary.refused} token{res.summary.refused === 1 ? "" : "s"} we will not guess about.</>}
             </p>
             <p className="mono" style={{ marginTop: 6 }}>

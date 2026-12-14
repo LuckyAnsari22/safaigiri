@@ -59,7 +59,7 @@ const tv: TokenView = { priceUsd: null, freezeAuthority: "no", extensions: [], l
 describe("verdict safety", () => {
   it("a stale/null price on a token with a deep pool is never burned", () => {
     const d = decide(h(), tv, null); // price lookup failed
-    expect(d.verdict).toBe("keep");
+    expect(d.verdict).toBe("review");
   });
   it("a priced position at or above $25 is never touched, for any estimate", () => {
     for (const v of [25, 25.01, 400, 1e6]) expect(decide(h({ valueUsd: v }), tv, null).verdict).toBe("keep");

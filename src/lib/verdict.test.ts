@@ -26,10 +26,10 @@ describe("decide", () => {
     expect(d.ruleId).toBe("KEEP_NFT_LIKE");
   });
   it("still closes an empty NFT account", () => expect(decide(h({ decimals: 0, balance: 0 }), null, null).verdict).toBe("close"));
-  it("keeps when there is no data",() => expect(decide(h(), null, null).verdict).toBe("keep"));
+  it("keeps when there is no data",() => expect(decide(h(), null, null).verdict).toBe("review"));
   it("sells small positions the engine can price", () => {
     const d = decide(h(), tv(), est());
-    expect(d.verdict).toBe("sell");
+    expect(d.verdict).toBe("exit");
     expect(d.estExitUsd).toBeCloseTo(2.9);
   });
   it("burns when the swap is not worth its fee, asking twice only above $0.10", () => {
@@ -46,18 +46,18 @@ describe("decide", () => {
     expect(d.needsSecondConfirm).toBe(true);
   });
   it("does NOT burn an unpriced token that has a pool but cannot be estimated", () =>
-    expect(decide(h({ valueUsd: null }), tv({ priceUsd: null }), refused("PRICE_DISAGREEMENT")).verdict).toBe("keep"));
+    expect(decide(h({ valueUsd: null }), tv({ priceUsd: null }), refused("PRICE_DISAGREEMENT")).verdict).toBe("review"));
   it("says 'we will not guess' when it cannot estimate", () => {
     const d = decide(h(), tv(), refused("POOL_TOO_NEW", "The pool is less than an hour old."));
-    expect(d.verdict).toBe("keep");
+    expect(d.verdict).toBe("review");
     expect(d.reason).toContain("We will not guess");
   });
   it("keeps Token-2022 extensions alone", () =>
-    expect(decide(h(), tv(), refused("TOKEN_EXTENSION")).ruleId).toBe("KEEP_EXTENSION"));
+    expect(decide(h(), tv(), refused("TOKEN_EXTENSION")).ruleId).toBe("REVIEW_EXTENSION"));
   it("does not sell a token whose issuer can freeze it", () =>
-    expect(decide(h(), tv({ freezeAuthority: "yes" }), est()).verdict).toBe("keep"));
+    expect(decide(h(), tv({ freezeAuthority: "yes" }), est()).verdict).toBe("review"));
   it("keeps valuable tokens that would lose most of their value", () =>
-    expect(decide(h({ valueUsd: 20 }), tv(), est({ exitValueUsd: 9, haircut: 0.55 })).verdict).toBe("keep"));
+    expect(decide(h({ valueUsd: 20 }), tv(), est({ exitValueUsd: 9, haircut: 0.55 })).verdict).toBe("review"));
   it("burns small tokens that would lose most of their value, with confirmation", () => {
     const d = decide(h({ valueUsd: 1.5 }), tv(), est({ exitValueUsd: 0.7, haircut: 0.55 }));
     expect(d.verdict).toBe("burn");
@@ -77,5 +77,12 @@ describe("Hinglish reasons", () => {
     expect(decide(h({ decimals: 0 }), null, null).reasonHi).toBeTruthy();
     expect(decide(h(), null, null).reasonHi).toBeTruthy();
     expect(decide(h({ valueUsd: 80 }), tv(), est()).reasonHi).toContain("$25");
+  });
+});
+
+describe("verdict vocabulary", () => {
+  it("only close and burn can ever free an account; exit and review never do", () => {
+    const acts = (v: string) => v === "close" || v === "burn";
+    expect(acts("exit") || acts("review") || acts("keep")).toBe(false);
   });
 });

@@ -4,7 +4,7 @@
 
 A wallet shows a balance. It does not tell you whether you could sell that balance, where the token came from, or what an empty account is costing you. Safaigiri reads a wallet, tests every token against real liquidity from CoinGecko, gives each one a decision with its evidence (or says it does not know), and lets you act with your own wallet: simulate first, sign yourself, then verify the receipt on the chain.
 
-One lifecycle, five stages: **Reality** (executable value, not spot price) → **Provenance** (where it came from) → **Decision** (sell, close, burn, keep, not enough evidence) → **Assurance** (practice run, simulation, re-read, hold-to-confirm) → **Ledger** (receipt you can re-check by signature).
+One lifecycle, five stages: **Reality** (executable value, not spot price) → **Provenance** (where it came from) → **Decision** (keep, exit, close, burn, or review when we cannot decide safely) → **Assurance** (practice run, simulation, re-read, hold-to-confirm) → **Ledger** (receipt you can re-check by signature).
 
 **Honest scope:** shipped today is wallet hygiene. Portfolio intelligence is direction, not a feature. No mainnet transaction has been run by the author yet; see Known limits in DOCUMENTATION.md.
 

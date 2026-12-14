@@ -14,7 +14,7 @@ import { labelAddress } from "@/lib/chowk";
 type Row = ScanResult["rows"][number];
 const money = (n: number | null) => (n === null ? "unpriced" : n < 100 ? `$${n.toFixed(2)}` : `$${Math.round(n).toLocaleString("en-US")}`);
 
-const KIND: Record<string, string> = { sell: "Exit ticket", close: "Empty drawer", burn: "Permanent", keep: "Archive specimen" };
+const KIND: Record<string, string> = { exit: "Exit ticket", close: "Empty drawer", burn: "Permanent", keep: "Archive specimen", review: "Needs a human look" };
 
 export const rowType = (r: Row) => ({ balance: r.holding.balance, ruleId: r.decision.ruleId, freezeAuthority: r.token?.freezeAuthority ?? null, refusal: r.estimate?.refusal ?? null, haircut: r.estimate?.haircut ?? null });
 
@@ -58,7 +58,7 @@ export function TokenCard({ r, index, onEvidence, asOf, source, wallet }: { r: R
   const { award } = useGame();
   const [lang] = useLang();
   const v = r.decision.verdict;
-  const unknown = r.decision.ruleId === "KEEP_CANNOT_ESTIMATE" || r.decision.ruleId === "KEEP_NO_DATA";
+  const unknown = r.decision.ruleId === "REVIEW_CANNOT_ESTIMATE" || r.decision.ruleId === "REVIEW_NO_DATA";
   const sym = r.holding.symbol ?? `${r.holding.address.slice(0, 4)}…${r.holding.address.slice(-4)}`;
   const cls = unknown ? "spec-unknown" : `spec-${v}`;
 

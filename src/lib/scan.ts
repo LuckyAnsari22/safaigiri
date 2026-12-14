@@ -103,12 +103,12 @@ export async function scanWallet(wallet: string): Promise<ScanResult> {
     return { holding, token: l?.token ?? null, estimate: l?.estimate ?? null, decision: decide(holding, l?.token ?? null, l?.estimate ?? null), accounts: accs };
   });
 
-  const byVerdict: Record<string, number> = { close: 0, sell: 0, burn: 0, keep: 0 };
+  const byVerdict: Record<string, number> = { close: 0, exit: 0, burn: 0, keep: 0, review: 0 };
   let reclaimableLamports = 0, estSellUsd = 0, refused = 0;
   for (const r of rows) {
     byVerdict[r.decision.verdict]++;
-    if (r.decision.verdict !== "keep") reclaimableLamports += r.accounts.reduce((s, a) => s + a.lamports, 0);
-    if (r.decision.verdict === "sell") estSellUsd += r.decision.estExitUsd ?? 0;
+    if (r.decision.verdict === "close" || r.decision.verdict === "burn") reclaimableLamports += r.accounts.reduce((s, a) => s + a.lamports, 0);
+    if (r.decision.verdict === "exit") estSellUsd += r.decision.estExitUsd ?? 0;
     if (r.estimate?.refusal) refused++;
   }
 
