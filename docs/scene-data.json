@@ -1,0 +1,632 @@
+{
+  "note": "Recorded snapshots, not live. Data by Coingecko API.",
+  "tokens": [
+    {
+      "scene3_cards": {
+        "identity": {
+          "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+          "symbol": "WBTC",
+          "decimals": 8,
+          "program": "spl-token",
+          "extensions": [],
+          "mintAuthority": "yes",
+          "freezeAuthority": "no",
+          "source": "chain (mint account) via the app's RPC read"
+        },
+        "market": {
+          "priceUsd": 46576.00240977086,
+          "asOf": "2026-12-11T15:52:20.574Z",
+          "source": "CoinGecko onchain token price"
+        },
+        "liquidity": {
+          "poolsFound": 20,
+          "exitGradePools": 6,
+          "exitGradeReserveUsd": 1947640,
+          "volume24hUsd": 40157308,
+          "tx24h": 568798,
+          "oldestExitGradePool": "2023-07-05T14:38:01Z",
+          "source": "CoinGecko onchain pools"
+        },
+        "provenance": {
+          "value": null,
+          "reason": "Provenance is per token account of a wallet (who paid for it and when). A token alone has none. Needs a scanned wallet."
+        },
+        "uncertainty": {
+          "recommendedMaxUsd": 35111.92,
+          "targetHaircutPct": 5,
+          "note": "Derived by Safaigiri from the pool data; an estimate, not a quote."
+        }
+      },
+      "scene2_three_numbers_at_sizes": [
+        {
+          "askedUsd": 100,
+          "usedPointUsd": 65.79,
+          "exitValueUsd": 65.59201045191884,
+          "exitLowUsd": 63.62425013836127,
+          "exitHighUsd": 65.79,
+          "haircutPct": 0.3,
+          "method": "R3_interval",
+          "confidence": "low",
+          "refusal": null,
+          "refusalText": null,
+          "assumptions": [
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        },
+        {
+          "askedUsd": 1000,
+          "usedPointUsd": 533.67,
+          "exitValueUsd": 531.809221179288,
+          "exitLowUsd": 515.8549445439094,
+          "exitHighUsd": 533.67,
+          "haircutPct": 0.35,
+          "method": "R3_interval",
+          "confidence": "low",
+          "refusal": null,
+          "refusalText": null,
+          "assumptions": [
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        },
+        {
+          "askedUsd": 10000,
+          "usedPointUsd": 12328.47,
+          "exitValueUsd": 12138.970397124776,
+          "exitLowUsd": 11774.801285211033,
+          "exitHighUsd": 12328.47,
+          "haircutPct": 1.54,
+          "method": "R3_interval",
+          "confidence": "low",
+          "refusal": null,
+          "refusalText": null,
+          "assumptions": [
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      ],
+      "capturedAt": "2026-12-11T15:52:20.574Z",
+      "source": "live"
+    },
+    {
+      "scene3_cards": {
+        "identity": {
+          "mint": "7PS3hXEvq7qNJwC6oDUB941cjfkvqiw3MmeHf7isCxGP",
+          "symbol": "VYN",
+          "decimals": 6,
+          "program": "spl-token",
+          "extensions": [],
+          "mintAuthority": "no",
+          "freezeAuthority": "no",
+          "source": "chain (mint account) via the app's RPC read"
+        },
+        "market": {
+          "priceUsd": 3.900673841378982e-8,
+          "asOf": "2026-12-11T15:52:19.526Z",
+          "source": "CoinGecko onchain token price"
+        },
+        "liquidity": {
+          "poolsFound": 1,
+          "exitGradePools": 1,
+          "exitGradeReserveUsd": 27,
+          "volume24hUsd": 19522132,
+          "tx24h": 52853,
+          "oldestExitGradePool": "2026-12-11T12:14:04Z",
+          "source": "CoinGecko onchain pools"
+        },
+        "provenance": {
+          "value": null,
+          "reason": "Provenance is per token account of a wallet (who paid for it and when). A token alone has none. Needs a scanned wallet."
+        },
+        "uncertainty": {
+          "recommendedMaxUsd": null,
+          "targetHaircutPct": 5,
+          "note": "Derived by Safaigiri from the pool data; an estimate, not a quote."
+        }
+      },
+      "scene2_three_numbers_at_sizes": [
+        {
+          "askedUsd": 100,
+          "usedPointUsd": 65.79,
+          "exitValueUsd": null,
+          "exitLowUsd": null,
+          "exitHighUsd": null,
+          "haircutPct": null,
+          "method": "R4_refuse",
+          "confidence": "low",
+          "refusal": "PRICE_DISAGREEMENT",
+          "refusalText": "Pools disagree about this token's price, so a single estimate would be misleading.",
+          "assumptions": []
+        },
+        {
+          "askedUsd": 1000,
+          "usedPointUsd": 533.67,
+          "exitValueUsd": null,
+          "exitLowUsd": null,
+          "exitHighUsd": null,
+          "haircutPct": null,
+          "method": "R4_refuse",
+          "confidence": "low",
+          "refusal": "PRICE_DISAGREEMENT",
+          "refusalText": "Pools disagree about this token's price, so a single estimate would be misleading.",
+          "assumptions": []
+        },
+        {
+          "askedUsd": 10000,
+          "usedPointUsd": 12328.47,
+          "exitValueUsd": null,
+          "exitLowUsd": null,
+          "exitHighUsd": null,
+          "haircutPct": null,
+          "method": "R4_refuse",
+          "confidence": "low",
+          "refusal": "PRICE_DISAGREEMENT",
+          "refusalText": "Pools disagree about this token's price, so a single estimate would be misleading.",
+          "assumptions": []
+        }
+      ],
+      "capturedAt": "2026-12-11T15:52:19.526Z",
+      "source": "live"
+    },
+    {
+      "scene3_cards": {
+        "identity": {
+          "mint": "A3H3i6NApqJhuW17dXV6jdfKcJPmrRdz9dyAufWBXqnD",
+          "symbol": "pat",
+          "decimals": 6,
+          "program": "token-2022",
+          "extensions": [
+            "metadataPointer",
+            "tokenMetadata"
+          ],
+          "mintAuthority": "no",
+          "freezeAuthority": "no",
+          "source": "chain (mint account) via the app's RPC read"
+        },
+        "market": {
+          "priceUsd": 0.00013915873657439106,
+          "asOf": "2026-12-11T15:52:21.430Z",
+          "source": "CoinGecko onchain token price"
+        },
+        "liquidity": {
+          "poolsFound": 20,
+          "exitGradePools": 3,
+          "exitGradeReserveUsd": 27860,
+          "volume24hUsd": 3062995,
+          "tx24h": 81998,
+          "oldestExitGradePool": "2026-12-10T16:28:18Z",
+          "source": "CoinGecko onchain pools"
+        },
+        "provenance": {
+          "value": null,
+          "reason": "Provenance is per token account of a wallet (who paid for it and when). A token alone has none. Needs a scanned wallet."
+        },
+        "uncertainty": {
+          "recommendedMaxUsd": 533.67,
+          "targetHaircutPct": 5,
+          "note": "Derived by Safaigiri from the pool data; an estimate, not a quote."
+        }
+      },
+      "scene2_three_numbers_at_sizes": [
+        {
+          "askedUsd": 100,
+          "usedPointUsd": 65.79,
+          "exitValueUsd": 65.28522366677959,
+          "exitLowUsd": 65.28522366677959,
+          "exitHighUsd": 65.28522366677959,
+          "haircutPct": 0.77,
+          "method": "R1_cpmm_reserves",
+          "confidence": "high",
+          "refusal": null,
+          "refusalText": null,
+          "assumptions": [
+            "fee 30 bps assumed where unknown"
+          ]
+        },
+        {
+          "askedUsd": 1000,
+          "usedPointUsd": 533.67,
+          "exitValueUsd": 512.4940844787988,
+          "exitLowUsd": 512.4940844787988,
+          "exitHighUsd": 512.4940844787988,
+          "haircutPct": 3.97,
+          "method": "R1_cpmm_reserves",
+          "confidence": "medium",
+          "refusal": null,
+          "refusalText": null,
+          "assumptions": [
+            "fee 30 bps assumed where unknown"
+          ]
+        },
+        {
+          "askedUsd": 10000,
+          "usedPointUsd": 12328.47,
+          "exitValueUsd": null,
+          "exitLowUsd": null,
+          "exitHighUsd": null,
+          "haircutPct": null,
+          "method": "R4_refuse",
+          "confidence": "low",
+          "refusal": "POSITION_TOO_LARGE",
+          "refusalText": "This size is too large for the pool: any estimate would be a guess.",
+          "assumptions": []
+        }
+      ],
+      "capturedAt": "2026-12-11T15:52:21.431Z",
+      "source": "live"
+    },
+    {
+      "scene3_cards": {
+        "identity": {
+          "mint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+          "symbol": "ANT",
+          "decimals": 6,
+          "program": "token-2022",
+          "extensions": [
+            "metadataPointer",
+            "permanentDelegate",
+            "defaultAccountState",
+            "pausableConfig",
+            "confidentialTransferMint",
+            "transferHook",
+            "scaledUiAmountConfig",
+            "tokenMetadata"
+          ],
+          "mintAuthority": "yes",
+          "freezeAuthority": "yes",
+          "source": "chain (mint account) via the app's RPC read"
+        },
+        "market": {
+          "priceUsd": 119.91017655564426,
+          "asOf": "2026-12-11T15:52:18.132Z",
+          "source": "CoinGecko onchain token price"
+        },
+        "liquidity": {
+          "poolsFound": 20,
+          "exitGradePools": 12,
+          "exitGradeReserveUsd": 5250695,
+          "volume24hUsd": 30114170,
+          "tx24h": 137334,
+          "oldestExitGradePool": "2026-11-18T22:21:26Z",
+          "source": "CoinGecko onchain pools"
+        },
+        "provenance": {
+          "value": null,
+          "reason": "Provenance is per token account of a wallet (who paid for it and when). A token alone has none. Needs a scanned wallet."
+        },
+        "uncertainty": {
+          "recommendedMaxUsd": 100000,
+          "targetHaircutPct": 5,
+          "note": "Derived by Safaigiri from the pool data; an estimate, not a quote."
+        }
+      },
+      "scene2_three_numbers_at_sizes": [
+        {
+          "askedUsd": 100,
+          "usedPointUsd": 65.79,
+          "exitValueUsd": 65.5909912511116,
+          "exitLowUsd": 63.62326151357826,
+          "exitHighUsd": 65.79,
+          "haircutPct": 0.3,
+          "method": "R3_interval",
+          "confidence": "low",
+          "refusal": null,
+          "refusalText": null,
+          "assumptions": [
+            "the issuer can freeze token accounts: the pool may price this fairly, but your own balance could be frozen",
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        },
+        {
+          "askedUsd": 1000,
+          "usedPointUsd": 533.67,
+          "exitValueUsd": 531.9611795001573,
+          "exitLowUsd": 516.0023441151526,
+          "exitHighUsd": 533.67,
+          "haircutPct": 0.32,
+          "method": "R3_interval",
+          "confidence": "low",
+          "refusal": null,
+          "refusalText": null,
+          "assumptions": [
+            "the issuer can freeze token accounts: the pool may price this fairly, but your own balance could be frozen",
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        },
+        {
+          "askedUsd": 10000,
+          "usedPointUsd": 12328.47,
+          "exitValueUsd": 12234.205871034472,
+          "exitLowUsd": 11867.179694903438,
+          "exitHighUsd": 12328.47,
+          "haircutPct": 0.76,
+          "method": "R3_interval",
+          "confidence": "low",
+          "refusal": null,
+          "refusalText": null,
+          "assumptions": [
+            "the issuer can freeze token accounts: the pool may price this fairly, but your own balance could be frozen",
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      ],
+      "capturedAt": "2026-12-11T15:52:18.132Z",
+      "source": "live"
+    },
+    {
+      "scene3_cards": {
+        "identity": {
+          "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+          "symbol": "Bonk",
+          "decimals": 5,
+          "program": "spl-token",
+          "extensions": [],
+          "mintAuthority": "no",
+          "freezeAuthority": "no",
+          "source": "chain (mint account) via the app's RPC read"
+        },
+        "market": {
+          "priceUsd": 0.0000018456154887691932,
+          "asOf": "2026-12-11T15:52:17.221Z",
+          "source": "CoinGecko onchain token price"
+        },
+        "liquidity": {
+          "poolsFound": 20,
+          "exitGradePools": 12,
+          "exitGradeReserveUsd": 660067,
+          "volume24hUsd": 373728,
+          "tx24h": 16362,
+          "oldestExitGradePool": "2023-01-05T08:16:55Z",
+          "source": "CoinGecko onchain pools"
+        },
+        "provenance": {
+          "value": null,
+          "reason": "Provenance is per token account of a wallet (who paid for it and when). A token alone has none. Needs a scanned wallet."
+        },
+        "uncertainty": {
+          "recommendedMaxUsd": 12328.47,
+          "targetHaircutPct": 5,
+          "note": "Derived by Safaigiri from the pool data; an estimate, not a quote."
+        }
+      },
+      "scene2_three_numbers_at_sizes": [
+        {
+          "askedUsd": 100,
+          "usedPointUsd": 65.79,
+          "exitValueUsd": 65.58051980647484,
+          "exitLowUsd": 63.61310421228059,
+          "exitHighUsd": 65.79,
+          "haircutPct": 0.32,
+          "method": "R3_interval",
+          "confidence": "low",
+          "refusal": null,
+          "refusalText": null,
+          "assumptions": [
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        },
+        {
+          "askedUsd": 1000,
+          "usedPointUsd": 533.67,
+          "exitValueUsd": 531.2200559336924,
+          "exitLowUsd": 515.2834542556816,
+          "exitHighUsd": 533.67,
+          "haircutPct": 0.46,
+          "method": "R3_interval",
+          "confidence": "low",
+          "refusal": null,
+          "refusalText": null,
+          "assumptions": [
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        },
+        {
+          "askedUsd": 10000,
+          "usedPointUsd": 12328.47,
+          "exitValueUsd": 11850.308477212775,
+          "exitLowUsd": 11390.692519436796,
+          "exitHighUsd": 12309.924434988754,
+          "haircutPct": 3.88,
+          "method": "R3_interval",
+          "confidence": "low",
+          "refusal": null,
+          "refusalText": null,
+          "assumptions": [
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      ],
+      "capturedAt": "2026-12-11T15:52:17.222Z",
+      "source": "live"
+    },
+    {
+      "scene3_cards": {
+        "identity": {
+          "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+          "symbol": "JUP",
+          "decimals": 6,
+          "program": "spl-token",
+          "extensions": [],
+          "mintAuthority": "no",
+          "freezeAuthority": "no",
+          "source": "chain (mint account) via the app's RPC read"
+        },
+        "market": {
+          "priceUsd": 0.18762951805624348,
+          "asOf": "2026-12-11T15:52:16.368Z",
+          "source": "CoinGecko onchain token price"
+        },
+        "liquidity": {
+          "poolsFound": 20,
+          "exitGradePools": 12,
+          "exitGradeReserveUsd": 2287237,
+          "volume24hUsd": 2321830,
+          "tx24h": 33419,
+          "oldestExitGradePool": "2024-02-08T02:04:35Z",
+          "source": "CoinGecko onchain pools"
+        },
+        "provenance": {
+          "value": null,
+          "reason": "Provenance is per token account of a wallet (who paid for it and when). A token alone has none. Needs a scanned wallet."
+        },
+        "uncertainty": {
+          "recommendedMaxUsd": 35111.92,
+          "targetHaircutPct": 5,
+          "note": "Derived by Safaigiri from the pool data; an estimate, not a quote."
+        }
+      },
+      "scene2_three_numbers_at_sizes": [
+        {
+          "askedUsd": 100,
+          "usedPointUsd": 65.79,
+          "exitValueUsd": 65.59152112283205,
+          "exitLowUsd": 63.623775489147086,
+          "exitHighUsd": 65.79,
+          "haircutPct": 0.3,
+          "method": "R3_interval",
+          "confidence": "low",
+          "refusal": null,
+          "refusalText": null,
+          "assumptions": [
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        },
+        {
+          "askedUsd": 1000,
+          "usedPointUsd": 533.67,
+          "exitValueUsd": 531.8430625891547,
+          "exitLowUsd": 515.88777071148,
+          "exitHighUsd": 533.67,
+          "haircutPct": 0.34,
+          "method": "R3_interval",
+          "confidence": "low",
+          "refusal": null,
+          "refusalText": null,
+          "assumptions": [
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        },
+        {
+          "askedUsd": 10000,
+          "usedPointUsd": 12328.47,
+          "exitValueUsd": 12161.268538889053,
+          "exitLowUsd": 11796.43048272238,
+          "exitHighUsd": 12328.47,
+          "haircutPct": 1.36,
+          "method": "R3_interval",
+          "confidence": "low",
+          "refusal": null,
+          "refusalText": null,
+          "assumptions": [
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      ],
+      "capturedAt": "2026-12-11T15:52:16.372Z",
+      "source": "live"
+    },
+    {
+      "scene3_cards": {
+        "identity": {
+          "mint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "symbol": "Punch",
+          "decimals": 6,
+          "program": "token-2022",
+          "extensions": [
+            "metadataPointer",
+            "tokenMetadata"
+          ],
+          "mintAuthority": "no",
+          "freezeAuthority": "no",
+          "source": "chain (mint account) via the app's RPC read"
+        },
+        "market": {
+          "priceUsd": 0.0040488484926318015,
+          "asOf": "2026-12-11T15:52:22.301Z",
+          "source": "CoinGecko onchain token price"
+        },
+        "liquidity": {
+          "poolsFound": 20,
+          "exitGradePools": 6,
+          "exitGradeReserveUsd": 691201,
+          "volume24hUsd": 15938309,
+          "tx24h": 161127,
+          "oldestExitGradePool": "2026-02-05T09:01:05Z",
+          "source": "CoinGecko onchain pools"
+        },
+        "provenance": {
+          "value": null,
+          "reason": "Provenance is per token account of a wallet (who paid for it and when). A token alone has none. Needs a scanned wallet."
+        },
+        "uncertainty": {
+          "recommendedMaxUsd": 12328.47,
+          "targetHaircutPct": 5,
+          "note": "Derived by Safaigiri from the pool data; an estimate, not a quote."
+        }
+      },
+      "scene2_three_numbers_at_sizes": [
+        {
+          "askedUsd": 100,
+          "usedPointUsd": 65.79,
+          "exitValueUsd": 65.58018331775493,
+          "exitLowUsd": 63.61277781822228,
+          "exitHighUsd": 65.79,
+          "haircutPct": 0.32,
+          "method": "R3_interval",
+          "confidence": "low",
+          "refusal": null,
+          "refusalText": null,
+          "assumptions": [
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        },
+        {
+          "askedUsd": 1000,
+          "usedPointUsd": 533.67,
+          "exitValueUsd": 531.2511022120802,
+          "exitLowUsd": 515.3135691457178,
+          "exitHighUsd": 533.67,
+          "haircutPct": 0.45,
+          "method": "R3_interval",
+          "confidence": "low",
+          "refusal": null,
+          "refusalText": null,
+          "assumptions": [
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        },
+        {
+          "askedUsd": 10000,
+          "usedPointUsd": 12328.47,
+          "exitValueUsd": 11869.344115936854,
+          "exitLowUsd": 11427.316588556798,
+          "exitHighUsd": 12311.371643316912,
+          "haircutPct": 3.72,
+          "method": "R3_interval",
+          "confidence": "low",
+          "refusal": null,
+          "refusalText": null,
+          "assumptions": [
+            "fee 30 bps assumed where unknown",
+            "concentrated-liquidity pool: shown as a range, not a point"
+          ]
+        }
+      ],
+      "capturedAt": "2026-12-11T15:52:22.301Z",
+      "source": "live"
+    }
+  ]
+}
