@@ -1,0 +1,43 @@
+{
+  "headline": "Worth a look before you buy.",
+  "findings": [
+    {
+      "id": "holders",
+      "level": "watch",
+      "title": "A few wallets hold a lot",
+      "detail": "The 10 biggest holders own 63% of the supply; the largest single wallet (not a liquidity pool) holds 6.4%; 27 wallets hold it in total. If a big holder sells, the price can move a lot."
+    },
+    {
+      "id": "authority",
+      "level": "ok",
+      "title": "No creator powers left",
+      "detail": "Nobody can print more of this token or freeze wallets."
+    },
+    {
+      "id": "flow",
+      "level": "unknown",
+      "title": "Recent trades: too few to read",
+      "detail": "CoinGecko returned no recent trades for this token. That usually means it barely trades."
+    }
+  ],
+  "holders": {
+    "count": 27,
+    "top10Pct": 62.9214,
+    "largestNonPoolPct": 6.4069,
+    "largestIsPool": false
+  },
+  "flow": {
+    "trades": 0,
+    "buyUsd": 0,
+    "sellUsd": 0,
+    "sellShare": null,
+    "minutes": null,
+    "anomalous": 0
+  },
+  "authorities": {
+    "mint": "none",
+    "freeze": "none"
+  },
+  "source": "live",
+  "capturedAt": "2026-12-14T15:34:42.002Z"
+}

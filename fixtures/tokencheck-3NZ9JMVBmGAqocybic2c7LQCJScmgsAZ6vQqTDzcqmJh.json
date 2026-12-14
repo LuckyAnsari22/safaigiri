@@ -1,0 +1,43 @@
+{
+  "headline": "Be careful: something here deserves a second look.",
+  "findings": [
+    {
+      "id": "holders",
+      "level": "warn",
+      "title": "Very concentrated ownership",
+      "detail": "The 10 biggest holders own 63% of the supply; the largest single wallet (not a liquidity pool) holds 56%; 229,399 wallets hold it in total. If a big holder sells, the price can move a lot."
+    },
+    {
+      "id": "authority",
+      "level": "watch",
+      "title": "The creator keeps some powers",
+      "detail": "Someone can still print more of this token. Large, established tokens sometimes keep these for good reasons, but for a new token it is a risk."
+    },
+    {
+      "id": "flow",
+      "level": "warn",
+      "title": "Mostly selling right now",
+      "detail": "Across 300 recent trades in the last 1 minutes, $10.6k was sold and $4.4k was bought (71% sells by value). This is a short window, not a trend."
+    }
+  ],
+  "holders": {
+    "count": 229399,
+    "top10Pct": 62.665,
+    "largestNonPoolPct": 56.0818,
+    "largestIsPool": false
+  },
+  "flow": {
+    "trades": 300,
+    "buyUsd": 4399.9862772506585,
+    "sellUsd": 10570.233252175738,
+    "sellShare": 0.7060840511655977,
+    "minutes": 1,
+    "anomalous": 0
+  },
+  "authorities": {
+    "mint": "active",
+    "freeze": "none"
+  },
+  "source": "live",
+  "capturedAt": "2026-12-14T15:34:46.407Z"
+}

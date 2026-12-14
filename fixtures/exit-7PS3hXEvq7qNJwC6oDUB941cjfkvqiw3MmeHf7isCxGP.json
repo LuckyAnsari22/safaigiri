@@ -7,8 +7,8 @@
     "extensions": [],
     "freezeAuthority": "no",
     "mintAuthority": "no",
-    "priceUsd": 3.900673841378982e-8,
-    "asOf": "2026-12-11T15:52:19.526Z"
+    "priceUsd": 0.0023969329893588805,
+    "asOf": "2026-12-14T15:34:41.570Z"
   },
   "pools": [
     {
@@ -17,12 +17,26 @@
       "dexKind": "cpmm",
       "quoteSymbol": "SOL",
       "isExitGrade": true,
-      "reserveUsd": 27.1024,
-      "priceUsd": 9.451286072e-9,
+      "reserveUsd": 0.43,
+      "priceUsd": 0.001988613006,
       "feeBps": null,
-      "volume24hUsd": 19522132.3565504,
-      "tx24h": 52853,
+      "volume24hUsd": 0,
+      "tx24h": 0,
       "createdAt": "2026-12-11T12:14:04Z",
+      "anomalousShare": null
+    },
+    {
+      "address": "qwjMrXBmtqkbkpibPJveW5vpG4jacq4Q9kEGj6hMiHk",
+      "dexId": "meteora-damm-v2",
+      "dexKind": "unknown",
+      "quoteSymbol": "SOL",
+      "isExitGrade": true,
+      "reserveUsd": 2.4250305208692e-7,
+      "priceUsd": 0.001993697667,
+      "feeBps": null,
+      "volume24hUsd": 0,
+      "tx24h": 0,
+      "createdAt": "2026-12-11T17:33:09Z",
       "anomalousShare": null
     }
   ],
@@ -39,10 +53,10 @@
           "exitLowUsd": null,
           "exitHighUsd": null,
           "haircut": null,
-          "refusal": "PRICE_DISAGREEMENT",
-          "refusalText": "Pools disagree about this token's price, so a single estimate would be misleading.",
-          "modelPriceUsd": 9.451286072e-9,
-          "spotGapPct": 0.7577011958359804,
+          "refusal": "POSITION_TOO_LARGE",
+          "refusalText": "This size is too large for the pool: any estimate would be a guess.",
+          "modelPriceUsd": 0.0019886130088602335,
+          "spotGapPct": 0.1703510203711879,
           "poolsUsed": [],
           "assumptions": []
         }
@@ -57,10 +71,10 @@
           "exitLowUsd": null,
           "exitHighUsd": null,
           "haircut": null,
-          "refusal": "PRICE_DISAGREEMENT",
-          "refusalText": "Pools disagree about this token's price, so a single estimate would be misleading.",
-          "modelPriceUsd": 9.451286072e-9,
-          "spotGapPct": 0.7577011958359804,
+          "refusal": "POSITION_TOO_LARGE",
+          "refusalText": "This size is too large for the pool: any estimate would be a guess.",
+          "modelPriceUsd": 0.0019886130088602335,
+          "spotGapPct": 0.1703510203711879,
           "poolsUsed": [],
           "assumptions": []
         }
@@ -75,10 +89,10 @@
           "exitLowUsd": null,
           "exitHighUsd": null,
           "haircut": null,
-          "refusal": "PRICE_DISAGREEMENT",
-          "refusalText": "Pools disagree about this token's price, so a single estimate would be misleading.",
-          "modelPriceUsd": 9.451286072e-9,
-          "spotGapPct": 0.7577011958359804,
+          "refusal": "POSITION_TOO_LARGE",
+          "refusalText": "This size is too large for the pool: any estimate would be a guess.",
+          "modelPriceUsd": 0.0019886130088602335,
+          "spotGapPct": 0.1703510203711879,
           "poolsUsed": [],
           "assumptions": []
         }
@@ -93,10 +107,10 @@
           "exitLowUsd": null,
           "exitHighUsd": null,
           "haircut": null,
-          "refusal": "PRICE_DISAGREEMENT",
-          "refusalText": "Pools disagree about this token's price, so a single estimate would be misleading.",
-          "modelPriceUsd": 9.451286072e-9,
-          "spotGapPct": 0.7577011958359804,
+          "refusal": "POSITION_TOO_LARGE",
+          "refusalText": "This size is too large for the pool: any estimate would be a guess.",
+          "modelPriceUsd": 0.0019886130088602335,
+          "spotGapPct": 0.1703510203711879,
           "poolsUsed": [],
           "assumptions": []
         }
@@ -111,10 +125,10 @@
           "exitLowUsd": null,
           "exitHighUsd": null,
           "haircut": null,
-          "refusal": "PRICE_DISAGREEMENT",
-          "refusalText": "Pools disagree about this token's price, so a single estimate would be misleading.",
-          "modelPriceUsd": 9.451286072e-9,
-          "spotGapPct": 0.7577011958359804,
+          "refusal": "POSITION_TOO_LARGE",
+          "refusalText": "This size is too large for the pool: any estimate would be a guess.",
+          "modelPriceUsd": 0.0019886130088602335,
+          "spotGapPct": 0.1703510203711879,
           "poolsUsed": [],
           "assumptions": []
         }
@@ -129,10 +143,10 @@
           "exitLowUsd": null,
           "exitHighUsd": null,
           "haircut": null,
-          "refusal": "PRICE_DISAGREEMENT",
-          "refusalText": "Pools disagree about this token's price, so a single estimate would be misleading.",
-          "modelPriceUsd": 9.451286072e-9,
-          "spotGapPct": 0.7577011958359804,
+          "refusal": "POSITION_TOO_LARGE",
+          "refusalText": "This size is too large for the pool: any estimate would be a guess.",
+          "modelPriceUsd": 0.0019886130088602335,
+          "spotGapPct": 0.1703510203711879,
           "poolsUsed": [],
           "assumptions": []
         }
@@ -147,10 +161,10 @@
           "exitLowUsd": null,
           "exitHighUsd": null,
           "haircut": null,
-          "refusal": "PRICE_DISAGREEMENT",
-          "refusalText": "Pools disagree about this token's price, so a single estimate would be misleading.",
-          "modelPriceUsd": 9.451286072e-9,
-          "spotGapPct": 0.7577011958359804,
+          "refusal": "POSITION_TOO_LARGE",
+          "refusalText": "This size is too large for the pool: any estimate would be a guess.",
+          "modelPriceUsd": 0.0019886130088602335,
+          "spotGapPct": 0.1703510203711879,
           "poolsUsed": [],
           "assumptions": []
         }
@@ -165,10 +179,10 @@
           "exitLowUsd": null,
           "exitHighUsd": null,
           "haircut": null,
-          "refusal": "PRICE_DISAGREEMENT",
-          "refusalText": "Pools disagree about this token's price, so a single estimate would be misleading.",
-          "modelPriceUsd": 9.451286072e-9,
-          "spotGapPct": 0.7577011958359804,
+          "refusal": "POSITION_TOO_LARGE",
+          "refusalText": "This size is too large for the pool: any estimate would be a guess.",
+          "modelPriceUsd": 0.0019886130088602335,
+          "spotGapPct": 0.1703510203711879,
           "poolsUsed": [],
           "assumptions": []
         }
@@ -183,10 +197,10 @@
           "exitLowUsd": null,
           "exitHighUsd": null,
           "haircut": null,
-          "refusal": "PRICE_DISAGREEMENT",
-          "refusalText": "Pools disagree about this token's price, so a single estimate would be misleading.",
-          "modelPriceUsd": 9.451286072e-9,
-          "spotGapPct": 0.7577011958359804,
+          "refusal": "POSITION_TOO_LARGE",
+          "refusalText": "This size is too large for the pool: any estimate would be a guess.",
+          "modelPriceUsd": 0.0019886130088602335,
+          "spotGapPct": 0.1703510203711879,
           "poolsUsed": [],
           "assumptions": []
         }
@@ -201,10 +215,10 @@
           "exitLowUsd": null,
           "exitHighUsd": null,
           "haircut": null,
-          "refusal": "PRICE_DISAGREEMENT",
-          "refusalText": "Pools disagree about this token's price, so a single estimate would be misleading.",
-          "modelPriceUsd": 9.451286072e-9,
-          "spotGapPct": 0.7577011958359804,
+          "refusal": "POSITION_TOO_LARGE",
+          "refusalText": "This size is too large for the pool: any estimate would be a guess.",
+          "modelPriceUsd": 0.0019886130088602335,
+          "spotGapPct": 0.1703510203711879,
           "poolsUsed": [],
           "assumptions": []
         }
@@ -219,10 +233,10 @@
           "exitLowUsd": null,
           "exitHighUsd": null,
           "haircut": null,
-          "refusal": "PRICE_DISAGREEMENT",
-          "refusalText": "Pools disagree about this token's price, so a single estimate would be misleading.",
-          "modelPriceUsd": 9.451286072e-9,
-          "spotGapPct": 0.7577011958359804,
+          "refusal": "POSITION_TOO_LARGE",
+          "refusalText": "This size is too large for the pool: any estimate would be a guess.",
+          "modelPriceUsd": 0.0019886130088602335,
+          "spotGapPct": 0.1703510203711879,
           "poolsUsed": [],
           "assumptions": []
         }
@@ -237,10 +251,10 @@
           "exitLowUsd": null,
           "exitHighUsd": null,
           "haircut": null,
-          "refusal": "PRICE_DISAGREEMENT",
-          "refusalText": "Pools disagree about this token's price, so a single estimate would be misleading.",
-          "modelPriceUsd": 9.451286072e-9,
-          "spotGapPct": 0.7577011958359804,
+          "refusal": "POSITION_TOO_LARGE",
+          "refusalText": "This size is too large for the pool: any estimate would be a guess.",
+          "modelPriceUsd": 0.0019886130088602335,
+          "spotGapPct": 0.1703510203711879,
           "poolsUsed": [],
           "assumptions": []
         }
@@ -248,8 +262,8 @@
     ],
     "recommendedMaxUsd": null,
     "targetHaircut": 0.05,
-    "asOf": "2026-12-11T15:52:19.526Z"
+    "asOf": "2026-12-14T15:34:41.570Z"
   },
   "source": "live",
-  "capturedAt": "2026-12-11T15:52:19.526Z"
+  "capturedAt": "2026-12-14T15:34:41.571Z"
 }

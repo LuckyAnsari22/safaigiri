@@ -1,0 +1,43 @@
+{
+  "headline": "Nothing alarming in what we can see. That is not a guarantee.",
+  "findings": [
+    {
+      "id": "holders",
+      "level": "ok",
+      "title": "Ownership is spread out",
+      "detail": "The 10 biggest holders own 46% of the supply; the largest single wallet (not a liquidity pool) holds 3.4%; 1,352 wallets hold it in total."
+    },
+    {
+      "id": "authority",
+      "level": "ok",
+      "title": "No creator powers left",
+      "detail": "Nobody can print more of this token or freeze wallets."
+    },
+    {
+      "id": "flow",
+      "level": "ok",
+      "title": "Buying and selling look balanced",
+      "detail": "Across 300 recent trades in the last 9 hours, $2.5k was sold and $3.2k was bought (44% sells by value). This is a short window, not a trend."
+    }
+  ],
+  "holders": {
+    "count": 1352,
+    "top10Pct": 45.9408,
+    "largestNonPoolPct": 3.4268,
+    "largestIsPool": true
+  },
+  "flow": {
+    "trades": 300,
+    "buyUsd": 3194.915099259314,
+    "sellUsd": 2466.789535707341,
+    "sellShare": 0.43569731993302213,
+    "minutes": 551,
+    "anomalous": 0
+  },
+  "authorities": {
+    "mint": "none",
+    "freeze": "none"
+  },
+  "source": "live",
+  "capturedAt": "2026-12-14T15:34:49.463Z"
+}

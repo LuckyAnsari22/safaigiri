@@ -106,3 +106,7 @@ MIT. See `THIRD_PARTY_NOTICES.md` for dependencies and fonts.
 ## Appendix: extra tools and the SIH research (not the product thesis)
 
 The story is Dusty the kabadiwala: weigh your junk fairly, sort it, hand it over on paper. `/chowk` holds the scam, privacy, label, attestation and sealing desks. [SIH_COVERAGE.md](SIH_COVERAGE.md) says honestly what each of 43 Smart India Hackathon statements became (12 built, 19 partial, 12 not built). Safaigiri borrows ideas from them; it does not solve them and is not affiliated with SIH.
+
+## Before you buy (token check)
+
+On every token page, three more CoinGecko onchain endpoints (`/tokens/{mint}/info`, `/top_holders`, `/trades`) feed a plain-language check: how concentrated ownership is (liquidity pools are not counted as whales), whether the creator can still print or freeze, and which way the last ~300 trades lean. Missing data is shown as unknown, never guessed, and a clean result is not a safety guarantee. Code: `src/lib/tokencheck.ts` (pure, tested), `src/lib/tokencheckservice.ts`, `/api/check/[mint]`.

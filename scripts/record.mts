@@ -12,6 +12,7 @@ process.env.RECORD_FIXTURES = "1";
 delete process.env.DEMO_MODE;
 
 const { getExitPayload } = await import("../src/lib/exitservice.ts");
+const { getTokenCheck } = await import("../src/lib/tokencheckservice.ts");
 const { scanWallet } = await import("../src/lib/scan.ts");
 
 const EXAMPLE_TOKENS = [
@@ -27,14 +28,14 @@ const EXAMPLE_TOKENS = [
 const [cmd, arg] = process.argv.slice(2);
 if (cmd === "tokens") {
   for (const m of EXAMPLE_TOKENS) {
-    try { await getExitPayload(m); console.log("recorded", m); } catch (e) { console.log("skip", m, (e as Error).message); }
+    try { await getExitPayload(m); await getTokenCheck(m); console.log("recorded", m); } catch (e) { console.log("skip", m, (e as Error).message); }
     await new Promise((r) => setTimeout(r, 300));
   }
 } else if (cmd === "wallet" && arg) {
   const res = await scanWallet(arg);
   console.log(`recorded scan: ${res.rows.length} tokens`);
   for (const r of res.rows) {
-    if (r.holding.balance > 0 && r.token) { try { await getExitPayload(r.holding.address); } catch { /* skip */ } }
+    if (r.holding.balance > 0 && r.token) { try { await getExitPayload(r.holding.address); await getTokenCheck(r.holding.address); } catch { /* skip */ } }
   }
 } else {
   console.log("usage: record.mts tokens | record.mts wallet <address>");

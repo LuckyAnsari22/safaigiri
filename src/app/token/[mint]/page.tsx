@@ -1,10 +1,11 @@
 import { TopBar } from "../../components/TopBar";
 import { Suspense } from "react";
 import { ExitCheck } from "../../components/ExitCheck";
+import { TokenCheckCard } from "../../components/TokenCheckCard";
 
 async function Body({ params }: { params: Promise<{ mint: string }> }) {
   const { mint } = await params;
-  return <ExitCheck mint={mint} />;
+  return <><TokenCheckCard mint={mint} /><ExitCheck mint={mint} /></>;
 }
 
 export default function TokenPage({ params }: { params: Promise<{ mint: string }> }) {

@@ -1,0 +1,43 @@
+{
+  "headline": "Worth a look before you buy.",
+  "findings": [
+    {
+      "id": "holders",
+      "level": "watch",
+      "title": "A few wallets hold a lot",
+      "detail": "The 10 biggest holders own 65% of the supply; the largest single wallet (not a liquidity pool) holds 25%; 824,411 wallets hold it in total. If a big holder sells, the price can move a lot."
+    },
+    {
+      "id": "authority",
+      "level": "ok",
+      "title": "No creator powers left",
+      "detail": "Nobody can print more of this token or freeze wallets."
+    },
+    {
+      "id": "flow",
+      "level": "ok",
+      "title": "Buying and selling look balanced",
+      "detail": "Across 300 recent trades in the last 4 minutes, $3.1k was sold and $2.6k was bought (54% sells by value). This is a short window, not a trend."
+    }
+  ],
+  "holders": {
+    "count": 824411,
+    "top10Pct": 64.7167,
+    "largestNonPoolPct": 24.776,
+    "largestIsPool": false
+  },
+  "flow": {
+    "trades": 300,
+    "buyUsd": 2578.686106226306,
+    "sellUsd": 3070.758918276916,
+    "sellShare": 0.5435505443381033,
+    "minutes": 4,
+    "anomalous": 0
+  },
+  "authorities": {
+    "mint": "none",
+    "freeze": "none"
+  },
+  "source": "live",
+  "capturedAt": "2026-12-14T15:34:33.832Z"
+}

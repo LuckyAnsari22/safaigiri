@@ -412,3 +412,11 @@ details > summary { color: var(--mint); }
 .reel-t { grid-column: 2; color: #cfe6da; }
 @media (max-width: 520px) { .stage { padding: 20px 16px 18px; border-radius: 24px; } }
 details.card > summary { color: var(--blue); }
+
+/* Token check ("Before you buy") */
+.tc-list { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 10px; }
+.tc-list li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; }
+.tc-mark { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; background: #e4e0d2; color: #13211a; }
+.tc-ok .tc-mark { background: #b9e6cf; }
+.tc-watch .tc-mark { background: #f6dd8f; }
+.tc-warn .tc-mark { background: #f4a99a; }
