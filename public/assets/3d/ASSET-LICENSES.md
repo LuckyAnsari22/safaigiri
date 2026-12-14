@@ -17,3 +17,10 @@ Nothing was downloaded from Quaternius, Kenney, Poly Pizza or Meshy, so no attri
 - **Licence:** Pexels License (https://www.pexels.com/license/): free to use and modify, attribution not required. Not allowed: reselling unaltered copies, implying endorsement, redistributing on stock platforms. Attribution is given here anyway.
 - **What is in this repository:** only a derived poster frame (`public/assets/video/particles-poster.webp`, a 1280x720 still, WebP). The 77 MB original is kept outside the repository and is not committed.
 - **Status of the second candidate** (Pixabay 5229, "Abstract green particle spiral" by tommyvideo): **not downloaded**. Pixabay served an anti-bot check to scripted requests; it was not bypassed. Download it by hand from the page if wanted.
+
+## Video scenes (added 14 Dec 2026)
+Nine 10-second, 1280x720, 24 fps H.264 loops in `public/assets/video/` (names: ambient-landscape, accumulation, investigation, decision, transaction, receipt, final-state, jar-fill, paper-wipe), each with a `.webp` poster frame made from the clip.
+- **Origin:** provided by the project owner. Original filenames were `gemini_generated_video_*.mp4`, so they were generated with Google's Gemini video tool from the owner's prompts and reference art.
+- **Licence:** the project owner is responsible for confirming that the generator's terms allow this use (a public, commercial-style hackathon submission). Not verified here.
+- **Contents:** illustrations only: no real prices, tickers, logos or people. The UI states that they are illustrations, never data. The clips may carry an audio track; they are always played muted.
+- **Note:** the clips show a cream bear-like mascot, which differs from the SVG "Dusty" dust-ball in `public/assets/mascot/`.

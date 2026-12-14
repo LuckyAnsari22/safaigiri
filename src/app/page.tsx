@@ -9,6 +9,8 @@ import { fieldType, tidinessScore, tidyBucket, type FieldType, type TidyCounts }
 import { Cleanup } from "./cleanup";
 import { Attribution } from "./components/Attribution";
 import { Rent101 } from "./components/Rent101";
+import { SceneVideo } from "./components/SceneVideo";
+import { StoryReel } from "./components/StoryReel";
 import { DustCheck } from "./components/DustCheck";
 import { LangToggle } from "./components/Lang";
 import { CountUp } from "./components/CountUp";
@@ -94,6 +96,8 @@ export default function Home() {
       <Hero />
       <Passport />
 
+      <section className="stage">
+      <SceneVideo name="ambient-landscape" label="Illustration: layered green paper hills with soft glowing discs falling" rounded={false} />
       <ChapterHeader n={1} title="Enter the Archive" blurb="paste a wallet and Dusty starts exploring it" />
       <h1>Know what you <em>own</em>. Know what it is <em>worth</em>. Know what you can <em>safely do</em>.</h1>
       <p className="muted" style={{ maxWidth: 560 }}>
@@ -101,6 +105,8 @@ export default function Home() {
         (sell, close, burn or keep, or &ldquo;not enough evidence&rdquo;) with the evidence behind it. Reading a wallet needs no signing, and we never hold your keys.
       </p>
       <p className="mono muted" style={{ fontSize: 13, margin: "4px 0 0" }}>Paste karo. Bhaav dekho. Safai karo.</p>
+      <p style={{ marginTop: 12 }}><a href="#how" className="btn ghost" style={{ textDecoration: "none", display: "inline-block" }}>See how it works</a></p>
+      </section>
 
       <Rent101 />
       <p className="muted" style={{ fontSize: 14, marginTop: 8 }}>Check a past receipt on the chain: <Link href="/verify">receipt check</Link>. Extra tools (scam and privacy checks, file sealing): <Link href="/chowk">Safai Chowk</Link>.</p>
@@ -110,7 +116,7 @@ export default function Home() {
           <label htmlFor="addr" className="sr-only">Wallet address</label>
           <input id="addr" type="text" value={wallet} onChange={(e) => setWallet(e.target.value)} placeholder="Paste a wallet address" onKeyDown={(e) => e.key === "Enter" && !busy && scan()} />
         </div>
-        <button className="btn" onClick={() => scan()} disabled={busy || !wallet.trim()}>{busy ? "Reading…" : "Scan"}</button>
+        <button className="btn" onClick={() => scan()} disabled={busy || !wallet.trim()}>{busy ? "Reading…" : "Audit my wallet"}</button>
         {publicKey && wallet !== publicKey.toBase58() && <button className="btn ghost" onClick={() => setWallet(publicKey.toBase58())}>Use my wallet</button>}
         {example && <button className="btn ghost" onClick={() => { setWallet(example); scan(example); }}>Try an example</button>}
       </div>
@@ -160,6 +166,8 @@ export default function Home() {
           <Cleanup key={res.scannedAt} res={res} />
         </section>
       )}
+
+      <StoryReel />
 
       <div style={{ marginTop: 24, display: "grid", gap: 12 }}><FieldGuide /><BadgeCollection /></div>
 

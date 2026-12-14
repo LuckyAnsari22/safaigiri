@@ -340,3 +340,75 @@ details > summary { color: #14396b; font-weight: 600; }
 a { color: #14396b; }
 @media (prefers-reduced-motion: no-preference) { .spec, .card { transition: transform .15s ease; } .spec:hover { transform: translateY(-2px) rotate(-0.3deg); } }
 @media (max-width: 520px) { .top { border-radius: 28px; } body::before { opacity: 0.4; } }
+
+/* ===== Dark emerald skin (14 Dec): paper-cut greens on a dark stage, cream paper for evidence, restrained glass. Overrides the pastel skin above. ===== */
+:root {
+  --paper: #06231a; --deep: #06231a; --emerald: #0c3b2c; --leaf: #2f9e6e; --mint: #7be0b0; --lime: #c4e86a; --cream: #f6efdc; --ink: #13211a;
+  --muted: #4f4a40; --rule: #13211a22; --blue: #14396b; --rust: #ff9a7a;
+}
+html { background: var(--deep); }
+body { background: radial-gradient(1100px 560px at 15% -8%, #14543d 0, transparent 62%), radial-gradient(900px 520px at 100% 18%, #0e4a35 0, transparent 60%), var(--deep); color: var(--cream); }
+body::before { content: none; }
+a { color: var(--mint); }
+.muted { color: #a9cdbb; }
+.tear { border-top-color: #f6efdc33; }
+.logo, .brand { color: var(--cream); }
+.top { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: none; }
+.xp, .xp-name { color: var(--cream); }
+.xp-bar { background: rgba(255,255,255,0.12); border-color: var(--cream); }
+.xp-bar i { background: var(--mint); }
+.toggle { border-color: var(--cream); background: transparent; color: var(--cream); }
+.toggle span { color: #cfe6da; } .toggle span.on { background: var(--cream); color: var(--ink); }
+.chapters li { color: #a9cdbb; border-top-color: #f6efdc2b; }
+.chapters li.past { border-top-color: var(--leaf); color: var(--cream); }
+.chapters li.now { border-top-color: var(--lime); color: var(--cream); }
+.chapter-head { color: var(--cream); } .chapter-head .mono { color: var(--lime); }
+h1 em { color: var(--mint); background: none; }
+h1, h2, h3 { color: var(--cream); }
+.footer { color: #a9cdbb; }
+:focus-visible { outline: 3px solid var(--mint) !important; outline-offset: 2px; }
+
+.btn { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+.btn:hover:not(:disabled) { background: var(--mint); border-color: var(--mint); }
+.btn.ghost { background: transparent; color: var(--cream); border-color: var(--cream); }
+.btn.ghost:hover:not(:disabled) { background: #f6efdc22; }
+.btn.go { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+.btn.go:hover:not(:disabled) { background: #d8f08e; }
+input[type="text"], input:not([type]) { background: var(--cream); color: var(--ink); border-color: var(--mint); }
+.wallet-adapter-button { background: var(--cream) !important; color: var(--ink) !important; }
+details > summary { color: var(--mint); }
+
+/* Light "paper" surfaces keep dark text */
+.card, .spec, .slip-print, .warn, .err, .ok, .toast { color: var(--ink); }
+.card { background: var(--cream); box-shadow: 0 6px 0 #0000002e; }
+.card h1, .card h2, .card h3, .spec h1, .spec h2, .spec h3, .slip-print h3 { color: var(--ink); }
+.card .muted, .spec .muted, .warn .muted, .err .muted, .ok .muted, .slip-print .muted, .toast .muted { color: #4f4a40; }
+.card a, .spec a, .warn a, .err a, .ok a, .slip-print a { color: var(--blue); }
+.card details > summary, .spec details > summary { color: var(--blue); }
+.card .btn, .spec .btn, .slip-print .btn { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.card .btn:hover:not(:disabled), .spec .btn:hover:not(:disabled) { background: #2a4036; }
+.card .btn.ghost, .spec .btn.ghost { background: transparent; color: var(--ink); }
+.card .btn.ghost:hover:not(:disabled), .spec .btn.ghost:hover:not(:disabled) { background: var(--lime); }
+.card .btn.go, .spec .btn.go { background: var(--lime); color: var(--ink); border-color: var(--ink); }
+.card :focus-visible, .spec :focus-visible, .slip-print :focus-visible { outline-color: var(--blue) !important; }
+.card input[type="text"], .spec input[type="text"] { border-color: var(--ink); }
+.skeleton { background: linear-gradient(90deg, #0f3a2b 25%, #17503b 50%, #0f3a2b 75%); background-size: 200% 100%; }
+.hero { background: radial-gradient(circle at 18% 78%, #1b6b4d 0 20%, transparent 21%), radial-gradient(circle at 86% 30%, #145a41 0 22%, transparent 23%), linear-gradient(180deg, #0c3b2c, #0a2f23); }
+.hero-tag { background: var(--cream); color: var(--ink); }
+
+/* Video scenes and glass */
+.glass { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 24px; color: var(--cream); }
+.scene-video { position: relative; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; background: #0a2f23; }
+.scene-video.rounded { border-radius: 20px; }
+.scene-video img, .scene-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.stage { position: relative; border-radius: 32px; overflow: hidden; padding: 28px 24px 24px; margin: 8px 0 12px; isolation: isolate; }
+.stage .scene-video { position: absolute; inset: 0; aspect-ratio: auto; height: 100%; z-index: -2; border-radius: 0; }
+.stage::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(6,35,26,.72) 0%, rgba(6,35,26,.55) 45%, rgba(6,35,26,.86) 100%); }
+.reel-h { font-size: clamp(24px, 4vw, 32px); font-weight: 800; letter-spacing: -0.03em; }
+.reel { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 16px; }
+.reel-item { margin: 0; padding: 10px; }
+.reel-item figcaption { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; padding: 10px 6px 4px; font-size: 14px; }
+.reel-n { grid-row: span 2; align-self: start; width: 26px; height: 26px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+.reel-t { grid-column: 2; color: #cfe6da; }
+@media (max-width: 520px) { .stage { padding: 20px 16px 18px; border-radius: 24px; } }
+details.card > summary { color: var(--blue); }
