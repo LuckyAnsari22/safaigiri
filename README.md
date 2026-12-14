@@ -96,3 +96,7 @@ _Pending: one real close and one real burn from a throwaway wallet, with explore
 ## Licence
 
 MIT. See `THIRD_PARTY_NOTICES.md` for dependencies and fonts.
+
+## Safai Chowk and the SIH research
+
+The story is Dusty the kabadiwala: weigh your junk fairly, sort it, hand it over on paper. `/chowk` holds the scam, privacy, label, attestation and sealing desks. [SIH_COVERAGE.md](SIH_COVERAGE.md) says honestly what each of 43 Smart India Hackathon statements became (12 built, 19 partial, 12 not built). Safaigiri borrows ideas from them; it does not solve them and is not affiliated with SIH.

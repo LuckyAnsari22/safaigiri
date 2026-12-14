@@ -9,6 +9,7 @@ import { fieldType, tidinessScore, tidyBucket, type FieldType, type TidyCounts }
 import { Cleanup } from "./cleanup";
 import { Attribution } from "./components/Attribution";
 import { Rent101 } from "./components/Rent101";
+import { DustCheck } from "./components/DustCheck";
 import { LangToggle } from "./components/Lang";
 import { CountUp } from "./components/CountUp";
 import { ScanSkeleton } from "./components/Skeleton";
@@ -102,6 +103,7 @@ export default function Home() {
       <p className="mono muted" style={{ fontSize: 13, margin: "4px 0 0" }}>Paste karo. Bhaav dekho. Safai karo.</p>
 
       <Rent101 />
+      <p className="muted" style={{ fontSize: 14, marginTop: 8 }}>Also in the market square: <Link href="/chowk">Safai Chowk</Link> (scam check, privacy check, seal papers, prove it is you) and <Link href="/verify">receipt check</Link>.</p>
 
       <div style={{ display: "flex", gap: 8, marginTop: 16, flexWrap: "wrap" }}>
         <div style={{ flex: "1 1 280px" }}>
@@ -154,6 +156,7 @@ export default function Home() {
             );
           })}
 
+          <DustCheck res={res} />
           <Cleanup key={res.scannedAt} res={res} />
         </section>
       )}

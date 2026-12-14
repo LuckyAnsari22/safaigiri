@@ -156,3 +156,16 @@ Record a demo scan for a wallet once you have its address: `npx tsx scripts/reco
 
 - **"Where did this come from?"** In each token's evidence drawer (tokens with a balance). It reads the account's oldest transaction through the RPC relay and reports who paid for it, when, and whether the wallet's owner signed it; if not, "this token arrived without you asking". It states that this is a fact about one transaction, not proof the sender is a scammer, and warns when an account has 1,000+ transactions (the oldest visible one may not be its first). Logic is unit-tested on hand-built transactions; **it has not been run against a real wallet's history**. Pays 5 XP once and unlocks Trail Follower (13 badges, maximum 190 XP).
 - Not built: automatic dust and address-poisoning scoring across all tokens (it would need this check for every account, which is many RPC calls per scan).
+
+### Added 14 Dec 2026 (build round 4: Safai Chowk)
+
+New page `/chowk`, all client-side, nothing uploaded, no new server routes:
+- **Thagi desk:** scam-pattern check for messages, links and token names (seed-phrase requests, wallet-connect bait, urgency, family-emergency, brand look-alike domains). It never says "safe".
+- **Privacy check:** Aadhaar (with Verhoeff checksum), PAN, phone, email, seed-phrase-shaped text, Solana-key-shaped strings.
+- **Address label:** about ten well-known programs; everything else is "unlabelled". No exchange or person is ever named.
+- **Pehchaan desk:** wallet-signed message and a verifier (ed25519, no transaction, no cost).
+- **Muhar desk:** SHA-256 fingerprints of files, hash-chained log in this browser, chain check, JSON download.
+- **Safe habits checklist.**
+- **Dust check** on the results page: up to 10 small tokens, reasons listed, patterns not proof.
+- 10 unit tests in `chowk.test.ts`. Checked in a browser: the Thagi desk on a bait message. The other desks were not clicked through by hand.
+- `SIH_COVERAGE.md` states, for all 43 statements, what is built, partial or refused. Twelve are not built, four of them on purpose.

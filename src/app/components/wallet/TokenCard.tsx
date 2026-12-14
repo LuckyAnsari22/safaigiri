@@ -9,6 +9,7 @@ import { useLang } from "../Lang";
 import { useState } from "react";
 import { useConnection } from "@solana/wallet-adapter-react";
 import { traceAccount, type Trace } from "@/lib/provenance";
+import { labelAddress } from "@/lib/chowk";
 
 type Row = ScanResult["rows"][number];
 const money = (n: number | null) => (n === null ? "unpriced" : n < 100 ? `$${n.toFixed(2)}` : `$${Math.round(n).toLocaleString("en-US")}`);
@@ -42,7 +43,7 @@ function Trail({ r, wallet }: { r: Row; wallet: string }) {
       {t === "none" && <p className="muted" style={{ fontSize: 13 }}>No transactions found for this account.</p>}
       {t && t !== "none" && (
         <p style={{ fontSize: 13 }} aria-live="polite">
-          First transaction {t.firstSeen ? `on ${new Date(t.firstSeen * 1000).toLocaleDateString()}` : "(time unknown)"}, paid for by <span className="mono">{short(t.payer)}</span>.{" "}
+          First transaction {t.firstSeen ? `on ${new Date(t.firstSeen * 1000).toLocaleDateString()}` : "(time unknown)"}, paid for by <span className="mono">{short(t.payer)}</span> ({labelAddress(t.payer).known ? labelAddress(t.payer).name : "an unlabelled address: we do not know whose it is"}).{" "}
           {t.unsolicited ? <strong>You did not sign it: this token arrived without you asking.</strong> : "You signed it yourself."}
           {t.truncated && " This account has 1,000+ transactions, so the oldest one we can see may not be its first."}{" "}
           <a href={`https://explorer.solana.com/tx/${t.signature}`} target="_blank" rel="noreferrer">See it on the explorer</a>
