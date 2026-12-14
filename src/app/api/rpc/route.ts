@@ -7,7 +7,7 @@ const UPSTREAM = process.env.SOLANA_RPC ?? "https://api.mainnet-beta.solana.com"
 const ALLOWED = new Set([
   "getLatestBlockhash", "getBlockHeight", "getSlot", "getBalance", "getAccountInfo", "getMultipleAccounts",
   "simulateTransaction", "sendTransaction", "getTransaction", "getSignatureStatuses", "getFeeForMessage",
-  "isBlockhashValid", "getMinimumBalanceForRentExemption",
+  "isBlockhashValid", "getMinimumBalanceForRentExemption", "getSignaturesForAddress",
 ]);
 
 export async function POST(request: Request) {

@@ -19,7 +19,7 @@ Tagline: *Paste karo. Bhaav dekho. Safai karo.*
 | Cleanup flow (decision board, practice run, final checkpoint, receipt) | Built; the real signing path is **untested with a real wallet** |
 | Liquidity Lab, token page, share card, validation page | Built, checked in a browser |
 | Brand, Dusty mascot, SVG jar, lazy 3D jar | Built, checked in a browser |
-| Gamification (XP, 7 levels, 12 badges, field guide, tidiness, success moment) | Built; the scan-driven path is unverified on screen because no scan fixture exists |
+| Gamification (XP, 7 levels, 13 badges, field guide, tidiness, success moment) | Built; the scan-driven path is unverified on screen because no scan fixture exists |
 | Motion tokens and design system | Tokens added; existing animations not yet migrated to them |
 | Quest cards, badge artwork, progress share card, sound | **Designed, not built** |
 | Mainnet proof (one close, one burn, explorer links) | **Not done: needs your throwaway wallet** |
@@ -87,7 +87,7 @@ Simulate before signing. Re-read accounts just before signing and abort if they 
 
 ## 8. Gamification (`src/lib/game.ts`, `src/app/game/*`)
 
-- **XP** only for learning and safe steps: scan, opening evidence, using the slider, seeing a refusal, checking Jupiter, a practice run, practising a close, keeping after review, reading every card, reviewing a receipt, meeting a new kind of token. Each event is capped. Maximum 185 XP.
+- **XP** only for learning and safe steps: scan, opening evidence, using the slider, seeing a refusal, checking Jupiter, a practice run, practising a close, keeping after review, reading every card, reviewing a receipt, meeting a new kind of token. Each event is capped. Maximum 190 XP.
 - **7 levels:** New Explorer 0, Archive Scout 20, Market Reader 40, Liquidity Analyst 65, Safety Specialist 90, Wallet Archivist 120, Cleanup Master 150.
 - **12 badges (the last, Rent Reader, was added 14 Dec):** First Discovery, Liquidity Detective, We Don't Guess, Safety First, Patient Investor, Empty Account Expert, Receipt Collector, Thin Ice, Frozen Fact, Field Naturalist, Wallet Archivist.
 - **Field guide:** healthy, thin, stuck, frozen, empty, classified from the engine's output.
@@ -149,5 +149,10 @@ Record a demo scan for a wallet once you have its address: `npx tsx scripts/reco
 - **Browser RPC relay (`/api/rpc`).** The free public Solana endpoint answers browsers with HTTP 403 (checked from a localhost page), so every practice run and signing step would have failed. The page now talks to a same-origin relay that forwards a short allow-list of methods to `SOLANA_RPC` on the server. The RPC key never reaches the browser. Set `NEXT_PUBLIC_SOLANA_RPC` only if you want the browser to call an RPC directly. Because the relay has no WebSocket, confirmation polls `getSignatureStatuses` (`confirmByPolling`, with tests).
 - **`/verify` page and receipt JSON.** After a cleanup the receipt offers "Download receipt (JSON)" and a "check it yourself" link. `/verify` asks the network about a signature and reports closes, burns, fee and the payer's SOL change, and warns if the transaction contains anything other than closes and burns. Checked in a browser only for the "no such transaction" path; **not yet checked against a real Safaigiri transaction**.
 - **Hinglish toggle** for each verdict sentence (Roman script; same numbers). Stored in this browser only.
-- **Rent 101** newcomer guide with a three-question check; answering all three right pays 10 XP once (total XP is now 185) and unlocks the Rent Reader badge.
+- **Rent 101** newcomer guide with a three-question check; answering all three right pays 10 XP once (total XP is now 185 after this, 190 with Trail Follower) and unlocks the Rent Reader badge.
 - **Devnet end-to-end test could not run today:** the devnet RPC faucet is closed (HTTP 410), and the test funds itself by airdrop. It needs a pre-funded devnet key from https://faucet.solana.com.
+
+### Added 14 Dec 2026 (build round 3)
+
+- **"Where did this come from?"** In each token's evidence drawer (tokens with a balance). It reads the account's oldest transaction through the RPC relay and reports who paid for it, when, and whether the wallet's owner signed it; if not, "this token arrived without you asking". It states that this is a fact about one transaction, not proof the sender is a scammer, and warns when an account has 1,000+ transactions (the oldest visible one may not be its first). Logic is unit-tested on hand-built transactions; **it has not been run against a real wallet's history**. Pays 5 XP once and unlocks Trail Follower (13 badges, maximum 190 XP).
+- Not built: automatic dust and address-poisoning scoring across all tokens (it would need this check for every account, which is many RPC calls per scan).

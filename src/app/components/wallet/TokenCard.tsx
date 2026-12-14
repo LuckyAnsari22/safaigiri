@@ -6,6 +6,9 @@ import { useGame } from "../../game/GameProvider";
 import { fieldType } from "@/lib/game";
 import { Attribution } from "../Attribution";
 import { useLang } from "../Lang";
+import { useState } from "react";
+import { useConnection } from "@solana/wallet-adapter-react";
+import { traceAccount, type Trace } from "@/lib/provenance";
 
 type Row = ScanResult["rows"][number];
 const money = (n: number | null) => (n === null ? "unpriced" : n < 100 ? `$${n.toFixed(2)}` : `$${Math.round(n).toLocaleString("en-US")}`);
@@ -15,7 +18,42 @@ const KIND: Record<string, string> = { sell: "Exit ticket", close: "Empty drawer
 export const rowType = (r: Row) => ({ balance: r.holding.balance, ruleId: r.decision.ruleId, freezeAuthority: r.token?.freezeAuthority ?? null, refusal: r.estimate?.refusal ?? null, haircut: r.estimate?.haircut ?? null });
 
 /** One token as a collectible specimen. Each verdict looks like a different object; unknowns are plainly incomplete. */
-export function TokenCard({ r, index, onEvidence, asOf, source }: { r: Row; index: number; onEvidence: (addr: string) => void; asOf?: string; source?: "live" | "fixture" }) {
+function Trail({ r, wallet }: { r: Row; wallet: string }) {
+  const { connection } = useConnection();
+  const { award } = useGame();
+  const [t, setT] = useState<Trace | null | "none">(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const account = r.accounts[0]?.pubkey;
+  if (!account) return null;
+  async function go() {
+    setBusy(true); setErr(null);
+    try {
+      const x = await traceAccount(connection, account!, wallet);
+      setT(x ?? "none");
+      award("trail_followed");
+    } catch { setErr("Could not read the history just now. Nothing was changed."); } finally { setBusy(false); }
+  }
+  const short = (s: string) => `${s.slice(0, 4)}…${s.slice(-4)}`;
+  return (
+    <div style={{ margin: "6px 0" }}>
+      {t === null && <button className="btn ghost" onClick={go} disabled={busy}>{busy ? "Reading the chain…" : "Where did this come from?"}</button>}
+      {err && <p className="err" role="alert" style={{ fontSize: 13 }}>{err}</p>}
+      {t === "none" && <p className="muted" style={{ fontSize: 13 }}>No transactions found for this account.</p>}
+      {t && t !== "none" && (
+        <p style={{ fontSize: 13 }} aria-live="polite">
+          First transaction {t.firstSeen ? `on ${new Date(t.firstSeen * 1000).toLocaleDateString()}` : "(time unknown)"}, paid for by <span className="mono">{short(t.payer)}</span>.{" "}
+          {t.unsolicited ? <strong>You did not sign it: this token arrived without you asking.</strong> : "You signed it yourself."}
+          {t.truncated && " This account has 1,000+ transactions, so the oldest one we can see may not be its first."}{" "}
+          <a href={`https://explorer.solana.com/tx/${t.signature}`} target="_blank" rel="noreferrer">See it on the explorer</a>
+          <span className="muted"> · An unsolicited arrival is a fact about one transaction, not proof the sender is a scammer.</span>
+        </p>
+      )}
+    </div>
+  );
+}
+
+export function TokenCard({ r, index, onEvidence, asOf, source, wallet }: { r: Row; index: number; onEvidence: (addr: string) => void; asOf?: string; source?: "live" | "fixture"; wallet?: string }) {
   const { award } = useGame();
   const [lang] = useLang();
   const v = r.decision.verdict;
@@ -47,6 +85,7 @@ export function TokenCard({ r, index, onEvidence, asOf, source }: { r: Row; inde
           <p className="muted mono" style={{ fontSize: 12 }}>
             data: CoinGecko wallet balances{r.token ? ", token pools, token price" : ""} · {source === "fixture" ? "recorded snapshot" : "live"}{asOf ? ` · ${new Date(asOf).toLocaleString()}` : ""} · rent from Solana RPC · <Attribution />
           </p>
+          {wallet && r.holding.balance > 0 && <Trail r={r} wallet={wallet} />}
           {r.estimate?.assumptions.map((a) => <p key={a} className="muted" style={{ fontSize: 12 }}>• {a}</p>)}
           {r.holding.balance > 0 && <Link href={`/token/${r.holding.address}`} style={{ fontSize: 13 }}>Open the Liquidity Lab for this token →</Link>}
         </details>

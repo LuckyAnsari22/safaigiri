@@ -149,7 +149,7 @@ export default function Home() {
               <div key={g.v} className="card">
                 <h2>{g.title} <span className="muted mono" style={{ fontWeight: 400 }}>({rows.length})</span></h2>
                 <p className="muted" style={{ fontSize: 14 }}>{g.blurb}</p>
-                {rows.map((r, i) => <TokenCard key={r.holding.address} r={r} index={i} onEvidence={evidence} asOf={res.scannedAt} source={res.source} />)}
+                {rows.map((r, i) => <TokenCard key={r.holding.address} r={r} index={i} onEvidence={evidence} asOf={res.scannedAt} source={res.source} wallet={res.wallet} />)}
               </div>
             );
           })}
