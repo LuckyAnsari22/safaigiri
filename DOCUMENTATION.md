@@ -169,3 +169,10 @@ New page `/chowk`, all client-side, nothing uploaded, no new server routes:
 - **Dust check** on the results page: up to 10 small tokens, reasons listed, patterns not proof.
 - 10 unit tests in `chowk.test.ts`. Checked in a browser: the Thagi desk on a bait message. The other desks were not clicked through by hand.
 - `SIH_COVERAGE.md` states, for all 43 statements, what is built, partial or refused. Twelve are not built, four of them on purpose.
+
+### Verified 14 Dec 2026 (final pass)
+
+- **Clean clone:** `git clone`, `npm i --legacy-peer-deps`, typecheck, 94 tests, and `DEMO_MODE=1 next dev` all work with no `.env`: home, `/chowk`, `/verify` and token pages return 200 and the token API serves recorded snapshots. (The first clone failed typechecking because `layout.tsx` used a type that Next generates only after the first build; fixed.)
+- **Wallet scan in demo mode still returns "no recorded snapshot"** until a wallet fixture is recorded (`npx tsx scripts/record.mts wallet <address>`) and `NEXT_PUBLIC_EXAMPLE_WALLET` is set. This needs a public address from the owner.
+- **Key leak check:** the CoinGecko key is absent from `.next/static`, `.next/server`, the working tree and all git history.
+- **Structure-only accessibility scan** of the home page in a browser: language set, one h1, skip link, one main landmark, every button, input and link named, no image without alt. Not checked: colour contrast, screen reader behaviour, keyboard order on every page.
