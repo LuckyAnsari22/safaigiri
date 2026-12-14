@@ -4,7 +4,7 @@ There are **no external 3D assets** in this project and no GLB file. Every visua
 
 | Asset | Origin | Location |
 |---|---|---|
-| Dusty (mascot, 5 states) | Original SVG drawn in code | `src/lib/brand/dusty.ts`, `public/assets/mascot/*.svg` |
+| Dusty (cream bear mascot, 5 states) | Original SVG drawn in code | `src/lib/brand/dusty.ts`, `public/assets/mascot/*.svg` |
 | SOL Recovery Jar (3D) | Original; lathe-turned glass, cylinders, torus and instanced spheres built in three.js at runtime | `src/app/components/hero/RecoveryJar3D.tsx` |
 | SOL Recovery Jar (SVG fallback) | Original SVG | `src/app/components/hero/JarSvg.tsx` |
 | Coin emblem | A plain ring and dot. It is not the Solana logo or any brand mark | same files |
@@ -23,4 +23,4 @@ Nine 10-second, 1280x720, 24 fps H.264 loops in `public/assets/video/` (names: a
 - **Origin:** provided by the project owner. Original filenames were `gemini_generated_video_*.mp4`, so they were generated with Google's Gemini video tool from the owner's prompts and reference art.
 - **Licence:** the project owner is responsible for confirming that the generator's terms allow this use (a public, commercial-style hackathon submission). Not verified here.
 - **Contents:** illustrations only: no real prices, tickers, logos or people. The UI states that they are illustrations, never data. The clips may carry an audio track; they are always played muted.
-- **Note:** the clips show a cream bear-like mascot, which differs from the SVG "Dusty" dust-ball in `public/assets/mascot/`.
+- **Mascot:** the clips show a cream bear. Dusty was redrawn on 14 Dec 2026 as an original SVG bear to match (`src/lib/brand/dusty.ts`); it is not traced from the clips.
