@@ -95,15 +95,15 @@ export default function Home() {
       <Passport />
 
       <ChapterHeader n={1} title="Enter the Archive" blurb="paste a wallet and Dusty starts exploring it" />
-      <h1>What would your tokens really sell for?</h1>
+      <h1>Know what you own. Know what it is worth. Know what you can safely do.</h1>
       <p className="muted" style={{ maxWidth: 560 }}>
-        Paste a Solana wallet address. For each token you get a verdict (sell, close, burn or keep) and the evidence behind it.
-        Reading a wallet needs no signing, and we never hold your keys.
+        A wallet shows a balance, not whether you can sell it, where it came from, or what it costs to keep. Paste a Solana wallet address and every token gets a verdict
+        (sell, close, burn or keep, or &ldquo;not enough evidence&rdquo;) with the evidence behind it. Reading a wallet needs no signing, and we never hold your keys.
       </p>
       <p className="mono muted" style={{ fontSize: 13, margin: "4px 0 0" }}>Paste karo. Bhaav dekho. Safai karo.</p>
 
       <Rent101 />
-      <p className="muted" style={{ fontSize: 14, marginTop: 8 }}>Also in the market square: <Link href="/chowk">Safai Chowk</Link> (scam check, privacy check, seal papers, prove it is you) and <Link href="/verify">receipt check</Link>.</p>
+      <p className="muted" style={{ fontSize: 14, marginTop: 8 }}>Check a past receipt on the chain: <Link href="/verify">receipt check</Link>. Extra tools (scam and privacy checks, file sealing): <Link href="/chowk">Safai Chowk</Link>.</p>
 
       <div style={{ display: "flex", gap: 8, marginTop: 16, flexWrap: "wrap" }}>
         <div style={{ flex: "1 1 280px" }}>

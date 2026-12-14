@@ -1,6 +1,12 @@
 # Safaigiri
 
-**Paste a Solana wallet. For every token, see whether to sell, close, burn or keep it, with the evidence. Then clean up with your own wallet.**
+**The asset accountability layer for Solana wallets. Know what you own. Know what it is worth. Know what you can safely do about it.**
+
+A wallet shows a balance. It does not tell you whether you could sell that balance, where the token came from, or what an empty account is costing you. Safaigiri reads a wallet, tests every token against real liquidity from CoinGecko, gives each one a decision with its evidence (or says it does not know), and lets you act with your own wallet: simulate first, sign yourself, then verify the receipt on the chain.
+
+One lifecycle, five stages: **Reality** (executable value, not spot price) → **Provenance** (where it came from) → **Decision** (sell, close, burn, keep, not enough evidence) → **Assurance** (practice run, simulation, re-read, hold-to-confirm) → **Ledger** (receipt you can re-check by signature).
+
+**Honest scope:** shipped today is wallet hygiene. Portfolio intelligence is direction, not a feature. No mainnet transaction has been run by the author yet; see Known limits in DOCUMENTATION.md.
 
 Built for the Long Tail hackathon (Consumer track). Market data provided by [CoinGecko](https://www.coingecko.com/en/api); on-chain pool data provided by [GeckoTerminal](https://www.geckoterminal.com). Not affiliated with CoinGecko, Jupiter or Solana Foundation.
 
@@ -8,7 +14,7 @@ Built for the Long Tail hackathon (Consumer track). Market data provided by [Coi
 
 ## The experience
 
-Safaigiri is a small game world around a serious tool. A little dust explorer called **Dusty** reacts to what the app finds, next to a **SOL Recovery Jar**. The jar shows a solid coin only after a transaction is confirmed on chain; a practice run shows a dashed ghost coin labelled as a simulation; the app is seven chapters (Enter the Archive, Discover, Liquidity Lab, Decision Board, Practice Room, Final Checkpoint, Grand Receipt). XP and badges are earned only for learning and safe steps: **never for selling, burning, spending or doing more transactions**, and there are no streaks, random rewards, tokens or leaderboards. Progress is stored only in your browser, and every rule is visible in the app (expedition log). A **Quiet mode** switch removes all decoration and animation but keeps every number and control. The 3D scene is built from code (no model files), loads lazily, and renders on demand (no idle animation loop), and is replaced by an equivalent static SVG with reduced motion, low-memory or data-saver devices, or when WebGL is unavailable.
+The tool is serious; the interface is friendly. A small mascot, **Dusty**, reacts to what the app finds, next to a **SOL Recovery Jar**. The jar shows a solid coin only after a transaction is confirmed on chain; a practice run shows a dashed ghost coin labelled as a simulation; the app is seven chapters (Enter the Archive, Discover, Liquidity Lab, Decision Board, Practice Room, Final Checkpoint, Grand Receipt). XP and badges are earned only for learning and safe steps: **never for selling, burning, spending or doing more transactions**, and there are no streaks, random rewards, tokens or leaderboards. Progress is stored only in your browser, and every rule is visible in the app (expedition log). A **Quiet mode** switch removes all decoration and animation but keeps every number and control. The 3D scene is built from code (no model files), loads lazily, and renders on demand (no idle animation loop), and is replaced by an equivalent static SVG with reduced motion, low-memory or data-saver devices, or when WebGL is unavailable.
 
 ## What it does
 
@@ -97,6 +103,6 @@ _Pending: one real close and one real burn from a throwaway wallet, with explore
 
 MIT. See `THIRD_PARTY_NOTICES.md` for dependencies and fonts.
 
-## Safai Chowk and the SIH research
+## Appendix: extra tools and the SIH research (not the product thesis)
 
 The story is Dusty the kabadiwala: weigh your junk fairly, sort it, hand it over on paper. `/chowk` holds the scam, privacy, label, attestation and sealing desks. [SIH_COVERAGE.md](SIH_COVERAGE.md) says honestly what each of 43 Smart India Hackathon statements became (12 built, 19 partial, 12 not built). Safaigiri borrows ideas from them; it does not solve them and is not affiliated with SIH.

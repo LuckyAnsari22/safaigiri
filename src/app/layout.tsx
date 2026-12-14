@@ -8,8 +8,8 @@ const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"] });
 const plexMono = IBM_Plex_Mono({ variable: "--font-plexmono", subsets: ["latin"], weight: ["400", "600"] });
 
 export const metadata: Metadata = {
-  title: "Safaigiri: what would your tokens really sell for?",
-  description: "Paste a Solana wallet. See what to keep, sell, close or burn, with the evidence. Data provided by CoinGecko.",
+  title: "Safaigiri: know what you own, what it is worth, what you can safely do",
+  description: "The asset accountability layer for Solana wallets: for every token, what it would really sell for, where it came from, and a safe, verifiable way to act. Data by Coingecko API.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
