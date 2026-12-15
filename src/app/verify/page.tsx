@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useConnection } from "@solana/wallet-adapter-react";
 import { TopBar } from "../components/TopBar";
+import { explorerTx } from "@/lib/cluster";
 import { summarizeTx, type TxSummary } from "@/lib/receipt";
 
 const sol = (l: number) => (l / 1e9).toFixed(6);
@@ -77,7 +78,7 @@ export default function VerifyPage() {
                 : "No closes or burns were found in this transaction."}
           </p>
           <p className="muted mono" style={{ fontSize: 12 }}>
-            <a href={`https://explorer.solana.com/tx/${out.signature}`} target="_blank" rel="noreferrer">Open in the Solana explorer</a> · read directly from the Solana RPC
+            <a href={explorerTx(out.signature)} target="_blank" rel="noreferrer">Open in the Solana explorer</a> · read directly from the Solana RPC
           </p>
         </section>
       )}

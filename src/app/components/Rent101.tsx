@@ -22,7 +22,7 @@ export function Rent101() {
   }
 
   return (
-    <details className="card" style={{ marginTop: 12 }}>
+    <details id="rent101" className="card" style={{ marginTop: 12 }}>
       <summary>New to Solana? A 60-second guide (and a 3-question check)</summary>
       <ul style={{ margin: "8px 0 8px 18px", fontSize: 14, lineHeight: 1.5 }}>
         <li>Every token you hold lives in its own <strong>token account</strong>. Opening one costs a small deposit, called <strong>rent</strong>: about 0.002 SOL. Safaigiri reads the exact amount from each account.</li>

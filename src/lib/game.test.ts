@@ -34,8 +34,8 @@ describe("game rules", () => {
     expect(max).toBeGreaterThanOrEqual(LEVELS[LEVELS.length - 1].at);
   });
   it("levels step up with XP", () => {
-    expect(levelOf(0).name).toBe("New Explorer");
-    expect(levelOf(20).name).toBe("Archive Scout");
+    expect(levelOf(0).name).toBe("Walk-in");
+    expect(levelOf(20).name).toBe("Helper");
     expect(levelOf(10_000).next).toBeNull();
   });
   it("tidiness follows the published formula", () => {
@@ -81,7 +81,7 @@ describe("field guide", () => {
   it("says nothing when it cannot tell", () => {
     expect(fieldType({ ...base, haircut: null })).toBeNull();
   });
-  it("pays XP once per new kind, nothing for empty, and unlocks Field Naturalist at four", () => {
+  it("pays XP once per new kind, nothing for empty, and unlocks Four Kinds at four", () => {
     let s = initialState();
     s = meetTypes(s, ["empty", "empty"]).state;
     expect(s.xp).toBe(0);

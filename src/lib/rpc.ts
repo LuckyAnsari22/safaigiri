@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- parses untyped third-party JSON (CoinGecko, Solana RPC); every field is read defensively */
 // Reads token accounts straight from Solana, so empty accounts and the REAL rent (lamports) are known.
-const RPC = process.env.SOLANA_RPC ?? "https://api.mainnet-beta.solana.com";
+import { appRpc } from "./cluster";
+const RPC = appRpc();
 const TOKEN_PROGRAMS = [
   "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", // SPL Token
   "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb", // Token-2022

@@ -10,6 +10,7 @@ import { Dusty } from "./components/brand/Brand";
 import { Attribution } from "./components/Attribution";
 import { SuccessMoment } from "./components/SuccessMoment";
 import { buildCleanupTxs, confirmByPolling, simulate, type CleanupItem, type SimResult } from "@/lib/tx";
+import { explorerTx } from "@/lib/cluster";
 import { RECEIPT_NOTE, type ReceiptFile } from "@/lib/receipt";
 
 const FEE_PER_TX_LAMPORTS = 5000; // one signature
@@ -26,6 +27,7 @@ interface Review {
   expectedNet: number;
   balanceBefore: number;
   rehearsal: boolean;
+  txCount: number;
 }
 
 /** Hold-to-confirm: the only way to start a burn. Keyboard: hold Space or Enter. Release cancels. */
@@ -83,7 +85,7 @@ export function Cleanup({ res }: { res: ScanResult }) {
     else if (review?.rehearsal) setScene({ dusty: "thinking", jar: "preview" });
     else if (review) setScene({ dusty: "warning", jar: "discovery" });
   }, [done, review, setScene]);
-  const demo = res.source === "fixture";
+  const demo = res.source !== "live";
   const chosen = actionable.filter((r) => picked.has(r.holding.address));
   const needsAck = chosen.some((r) => r.decision.needsSecondConfirm);
   const hasBurn = chosen.some((r) => r.decision.verdict === "burn");
@@ -97,7 +99,6 @@ export function Cleanup({ res }: { res: ScanResult }) {
   async function prepare(rehearsal: boolean) {
     setBusy(true); setErr(null); setDone(null);
     try {
-      const owner = publicKey ?? new PublicKey(res.wallet); // a practice run needs no wallet at all
       const items = chosen.flatMap((r) =>
         r.accounts.map((a) => ({
           action: r.decision.verdict as "close" | "burn",
@@ -106,12 +107,21 @@ export function Cleanup({ res }: { res: ScanResult }) {
         })),
       );
       if (items.length === 0) throw new Error("Nothing selected.");
+      if (res.source === "sample") {
+        // The built-in sample wallet has no real accounts: rehearse locally, with no network at all.
+        const rent = items.reduce((s, i) => s + i.lamports, 0);
+        award("practice_run"); if (items.some((i) => i.action === "close")) award("practice_run_with_close");
+        const n = Math.ceil(items.length / 8);
+        setReview({ txs: [], sims: [{ ok: true, error: null, unitsConsumed: null, logs: [] }], items, rehearsal: true, txCount: n, expectedNet: rent - FEE_PER_TX_LAMPORTS * n, balanceBefore: 0 });
+        return;
+      }
+      const owner = publicKey ?? new PublicKey(res.wallet); // a practice run needs no wallet at all
       const txs = await buildCleanupTxs(connection, owner, items);
       const sims = await Promise.all(txs.map((t) => simulate(connection, t)));
       const rent = items.reduce((s, i) => s + i.lamports, 0);
       if (rehearsal) { award("practice_run"); if (items.some((i) => i.action === "close")) award("practice_run_with_close"); }
       setReview({
-        txs, sims, items, rehearsal,
+        txs, sims, items, rehearsal, txCount: txs.length,
         expectedNet: rent - FEE_PER_TX_LAMPORTS * txs.length,
         balanceBefore: await connection.getBalance(owner, "confirmed"),
       });
@@ -229,7 +239,7 @@ export function Cleanup({ res }: { res: ScanResult }) {
           {busy && !review ? "Preparing…" : "Go to the final checkpoint"}
         </button>
       </div>
-      {demo && <p className="muted" style={{ fontSize: 13, marginTop: 6 }}>Recorded snapshot: signing is switched off. The practice run still builds and simulates the real transactions.</p>}
+      {demo && <p className="muted" style={{ fontSize: 13, marginTop: 6 }}>{res.source === "sample" ? "SIMULATED sample wallet: nothing here is real, so signing is off. The practice run rehearses the whole flow on your device." : "Recorded snapshot: signing is switched off. The practice run still builds and simulates the real transactions."}</p>}
       {!mine && !demo && <p className="muted" style={{ fontSize: 13, marginTop: 6 }}>To sign, connect the wallet you scanned ({short(res.wallet)}). Practice runs work without it.</p>}
       {err && <p className="err" role="alert" style={{ marginTop: 8 }}>{err}</p>}
 
@@ -255,7 +265,7 @@ export function Cleanup({ res }: { res: ScanResult }) {
                   </tr>
                 );
               })}
-              <tr><td colSpan={3}>Network fee ({review.txs.length} transaction{review.txs.length === 1 ? "" : "s"}, estimated)</td><td className="mono" style={{ textAlign: "right" }}>−{sol(FEE_PER_TX_LAMPORTS * review.txs.length)}</td></tr>
+              <tr><td colSpan={3}>Network fee ({review.txCount} transaction{review.txCount === 1 ? "" : "s"}, estimated)</td><td className="mono" style={{ textAlign: "right" }}>−{sol(FEE_PER_TX_LAMPORTS * review.txCount)}</td></tr>
               <tr><td colSpan={3}><strong>Expected net to you</strong> <span className="muted">(an estimate until confirmed)</span></td><td className="mono" style={{ textAlign: "right" }}><strong>{sol(review.expectedNet)}</strong></td></tr>
             </tbody>
           </table>
@@ -312,7 +322,7 @@ export function Cleanup({ res }: { res: ScanResult }) {
                   ? <><strong style={{ color: "var(--red)" }}>{done.unresolved} transaction{done.unresolved === 1 ? "" : "s"} did not confirm</strong>{done.failure ? <> ({done.failure})</> : null}. Scan again to see the current state of your wallet.</>
                   : <><span className="confirmed">CONFIRMED</span> · {done.actualNet === done.expectedNet ? "matches the expected amount to the lamport." : "differs from expected; this can come from other activity in the wallet."}</>}
               </p>
-              {done.sigs.map((s) => <div className="line" key={s}><a href={`https://explorer.solana.com/tx/${s}`} target="_blank" rel="noreferrer">{short(s)}</a><a href={`/verify?sig=${s}`}>check it yourself</a></div>)}
+              {done.sigs.map((s) => <div className="line" key={s}><a href={explorerTx(s)} target="_blank" rel="noreferrer">{short(s)}</a><a href={`/verify?sig=${s}`}>check it yourself</a></div>)}
               <button className="btn ghost" style={{ marginTop: 8 }} onClick={downloadReceipt}>Download receipt (JSON)</button>
             </div>
             </div>

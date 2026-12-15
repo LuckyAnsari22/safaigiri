@@ -1,11 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- parses untyped third-party JSON (CoinGecko, Solana RPC); every field is read defensively */
 // Turns CoinGecko + Solana RPC responses into the engine's input. Server-side only.
+import { mainnetRpc } from "./cluster";
 import { dexKindOf, STABLE_OR_SOL } from "./engine/dexmap";
 import type { EngineToken, PoolInfo } from "./engine/types";
 
 const BASE = process.env.COINGECKO_BASE ?? "https://pro-api.coingecko.com/api/v3";
 const HEADER = process.env.COINGECKO_KEY_HEADER ?? "x-cg-pro-api-key";
-const RPC = process.env.SOLANA_RPC ?? "https://api.mainnet-beta.solana.com";
+const RPC = mainnetRpc();
 
 // Small in-memory cache: repeated views of one token do not spend credits, and concurrent calls share one request.
 const CACHE_MS = 45_000;

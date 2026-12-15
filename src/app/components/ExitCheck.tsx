@@ -6,6 +6,8 @@ import type { ExitPayload } from "@/lib/exitservice";
 import type { ExitEstimate } from "@/lib/engine/types";
 import { ExitCurveChart } from "./ExitCurveChart";
 import { HaircutMeter } from "./HaircutMeter";
+import { GravityWell } from "./GravityWell";
+import { Heartbeat } from "./Heartbeat";
 import { ExitSkeleton } from "./Skeleton";
 import { Dusty } from "./brand/Brand";
 import { ChapterHeader } from "../game/GameUI";
@@ -91,7 +93,7 @@ export function ExitCheck({ mint }: { mint: string }) {
 
   return (
     <div>
-      <ChapterHeader n={3} title="The Liquidity Lab" blurb="drag the size and watch the price move" />
+      <ChapterHeader n={3} title="The Liquidity Lab" blurb="drag the size" />
       <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
         <Dusty state={mood} size={72} />
         <div>
@@ -114,12 +116,17 @@ export function ExitCheck({ mint }: { mint: string }) {
             {est.method === "R3_interval" && est.exitLowUsd !== null && est.exitHighUsd !== null && <p className="muted mono" style={{ fontSize: 14, margin: "0 0 8px" }}>range {money(est.exitLowUsd)} to {money(est.exitHighUsd)}</p>}
             <p className="mono" style={{ fontSize: 14, margin: "0 0 10px" }}>Market price says <strong>{money(size)}</strong> · estimated exit <strong>{money(est.exitValueUsd)}</strong> · gap <strong>{money(Math.max(0, size - est.exitValueUsd))}</strong></p>
             <HaircutMeter haircut={est.haircut} />
-            <p style={{ marginTop: 8 }}>Confidence <Confidence level={est.confidence} /> <span className="muted" style={{ fontSize: 13 }}>({est.confidence}; an estimate from pool reserves, not a promise)</span></p>
+            <p style={{ marginTop: 8 }}>Confidence <Confidence level={est.confidence} /> <span className="muted" style={{ fontSize: 13 }}>({est.confidence})</span></p>
           </>
         ) : est ? (
           <div className="warn" role="status"><strong>We will not guess.</strong> {est.refusalText}</div>
         ) : <p className="muted">Working it out…</p>}
-        {est?.assumptions.map((a) => <p key={a} className="muted" style={{ fontSize: 13 }}>• {a}</p>)}
+        {!!est?.assumptions.length && <details><summary>assumptions</summary>{est.assumptions.map((a) => <p key={a} className="muted" style={{ fontSize: 13 }}>• {a}</p>)}</details>}
+      </div>
+
+      <div className="lab-visuals">
+        <GravityWell est={est} sizeUsd={size} poolUsd={data.pools.filter((p) => p.isExitGrade).reduce((s, p) => s + (p.reserveUsd ?? 0), 0) || null} />
+        <Heartbeat pools={data.pools} est={est} />
       </div>
 
       <div className="card">

@@ -21,7 +21,7 @@ export function XPIndicator() {
   return (
     <div className="xp" aria-label={`Level ${lv.index + 1}, ${lv.name}, ${state.xp} experience points`}>
       <span className="xp-name">{lv.name}</span>
-      <span className="xp-bar" aria-hidden><i style={{ width: `${pct}%` }} /></span>
+      <span className="xp-bar" aria-hidden><i className="ghost" style={{ width: `${pct}%` }} /><i style={{ width: `${pct}%` }} /></span>
       <span className="mono xp-n">{state.xp} XP</span>
       {lastGain && <span key={lastGain.at} className="xp-pop mono" aria-hidden>+{lastGain.n}</span>}
     </div>
@@ -32,7 +32,7 @@ export function ExpeditionProgress() {
   const { chapter, game } = useGame();
   if (!game) return null;
   return (
-    <ol className="chapters" aria-label="Expedition chapters">
+    <ol className="chapters" aria-label="Steps">
       {CHAPTERS.map((c, i) => (
         <li key={c} className={i === chapter ? "now" : i < chapter ? "past" : ""} aria-current={i === chapter ? "step" : undefined}>
           <span className="mono">{String(i + 1).padStart(2, "0")}</span><em>{c}</em>
@@ -46,7 +46,7 @@ export function ChapterHeader({ n, title, blurb }: { n: number; title: string; b
   const { game } = useGame();
   if (!game) return null;
   return (
-    <p className="chapter-head"><span className="mono">CHAPTER {String(n).padStart(2, "0")}</span> {title}{blurb ? <span className="muted"> · {blurb}</span> : null}</p>
+    <p className="chapter-head"><span className="mono">SEC {String(n).padStart(2, "0")}</span> {title}{blurb ? <span className="muted"> · {blurb}</span> : null}</p>
   );
 }
 

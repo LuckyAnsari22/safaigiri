@@ -29,7 +29,13 @@ export async function getExitPayload(mint: string): Promise<ExitPayload> {
       throw new Error("Demo mode: no recorded snapshot for this token. Try one of the example tokens.");
     }
   }
-  const d = await fetchExitData(mint);
+  let d;
+  try {
+    d = await fetchExitData(mint);
+  } catch (e) {
+    // A flaky upstream should not break a recorded example token: fall back to its snapshot, and say so (source: "fixture").
+    try { return { ...JSON.parse(await fs.readFile(fixturePath(mint), "utf8")), source: "fixture" }; } catch { throw e; }
+  }
   const payload: ExitPayload = {
     token: d.token,
     pools: d.pools,

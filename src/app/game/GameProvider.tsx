@@ -83,14 +83,17 @@ export function GameProvider({ children }: { children: ReactNode }) {
     }
   }, [toast]);
 
+  // Stable identities: effects that depend on these (the page and the cleanup panel both set Dusty's scene) must not re-run
+  // every time the game state changes, or they undo each other forever.
+  const setChapter = useCallback((n: number) => setChapterState(n), []);
+  const setMode = useCallback((m: GameState["mode"]) => setState((s) => ({ ...s, mode: m })), []);
+  const reset = useCallback(() => { try { localStorage.removeItem(KEY); } catch { /* ignore */ } ref.current = initialState(); setState(initialState()); }, []);
+  const dismiss = useCallback((id: number) => setToasts((t) => t.filter((x) => x.id !== id)), []);
+  const setScene = useCallback((p: Partial<SceneState>) => setSceneState((s) => (Object.entries(p).every(([k, v]) => s[k as keyof SceneState] === v) ? s : { ...s, ...p })), []);
+
   const value = useMemo<Ctx>(() => ({
-    state, game: state.mode === "game", award, meet, chapter,
-    setChapter: (n) => setChapterState(n),
-    setMode: (m) => setState((s) => ({ ...s, mode: m })),
-    reset: () => { try { localStorage.removeItem(KEY); } catch {} ref.current = initialState(); setState(initialState()); },
-    toasts, dismiss: (id) => setToasts((t) => t.filter((x) => x.id !== id)), lastGain,
-    scene, setScene: (p) => setSceneState((s) => (Object.entries(p).every(([k, v]) => s[k as keyof SceneState] === v) ? s : { ...s, ...p })),
-  }), [state, award, meet, chapter, toasts, lastGain, scene]);
+    state, game: state.mode === "game", award, meet, chapter, setChapter, setMode, reset, toasts, dismiss, lastGain, scene, setScene,
+  }), [state, award, meet, chapter, setChapter, setMode, reset, toasts, dismiss, lastGain, scene, setScene]);
 
   return <GameCtx.Provider value={value}>{children}</GameCtx.Provider>;
 }

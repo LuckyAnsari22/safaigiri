@@ -10,7 +10,7 @@ export function Logo({ href = "/" }: { href?: string }) {
   return (
     <Link href={href} className="logo" aria-label="Safaigiri home">
       <span className="logo-mark" dangerouslySetInnerHTML={{ __html: markSvg() }} />
-      <span className="logo-word">safai<b>giri</b></span>
+      <span className="logo-word">safai<b>giri</b><span className="logo-deva" lang="hi" aria-hidden>सफ़ाईगिरी</span></span>
     </Link>
   );
 }

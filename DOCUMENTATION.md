@@ -110,7 +110,7 @@ Simulate before signing. Re-read accounts just before signing and abort if they 
 | `/validation` | Accuracy report page |
 | `/api/scan`, `/api/exit/[mint]`, `/api/jupiter`, `/api/og/[mint]` | Server routes |
 
-Other docs in the repo: `README.md`, `SUBMISSION.md`, `VALIDATION.md`, `VALIDATION_PROTOCOL.md`, `GAMIFICATION_DESIGN.md`, `MOTION.md`, `VIDEO_PLAN.md`, `PROMPTS.md`, `THIRD_PARTY_NOTICES.md`, `ASSET_MANIFEST.md`.
+Other docs: `README.md`, `VALIDATION.md`, `VALIDATION_PROTOCOL.md`, `THIRD_PARTY_NOTICES.md`, `ASSET_MANIFEST.md`. Working notes (submission checklist, game rules, motion, video plan) are in `docs/notes/`.
 
 ## 11. Run, test, check
 
@@ -141,7 +141,7 @@ Record a demo scan for a wallet once you have its address: `npx tsx scripts/reco
 - Tokens with 0 decimals (NFTs and whole-unit tokens) are always kept (`KEEP_NFT_LIKE`); only their empty accounts can be closed. LP and receipt tokens with decimals are still not recognised; they stay unpriced and need the extra burn confirmation.
 - Transactions are rebuilt with a fresh blockhash and re-simulated immediately before signing. Wallets that offer only `signTransaction` are signed one at a time; wallets with neither get a plain message.
 - `/api/scan`, `/api/exit` and `/api/jupiter` have a per-IP limit and a daily call cap (`src/lib/guard.ts`). The counters live in server memory, so on serverless hosting each warm instance counts separately: this is best effort, not a hard global limit.
-- Every screen that shows CoinGecko data carries "Powered by Coingecko API". Each verdict's "Why this verdict?" drawer names its data sources and capture time.
+- Every screen that shows CoinGecko data carries "Data by Coingecko API" (the wording the hackathon rules require). Each verdict's "Why this verdict?" drawer names its data sources and capture time.
 - Still not done: no mainnet transaction, no real-wallet test, no wallet fixture for demo mode.
 
 ### Added 14 Dec 2026 (build round 2)
@@ -178,7 +178,7 @@ New page `/chowk`, all client-side, nothing uploaded, no new server routes:
 - **Structure-only accessibility scan** of the home page in a browser: language set, one h1, skip link, one main landmark, every button, input and link named, no image without alt. Not checked: colour contrast, screen reader behaviour, keyboard order on every page.
 
 ### Attribution wording (14 Dec 2026)
-CoinGecko's attribution guide (brand.coingecko.com/resources/attribution-guide) accepts the text "Powered by Coingecko API" or "Data provided by Coingecko", and for on-chain data "On-chain data provided by GeckoTerminal" or "Powered by GeckoTerminal", visible near the data and linked. Earlier builds used "Data by Coingecko API", which is not on that list; the shared `Attribution` component now reads "Powered by Coingecko API" and links to coingecko.com/en/api with a utm tag. The guide also forbids implying a partnership or endorsement; no copy here does.
+The Long Tail rules require the exact words "Data by Coingecko API" on every screen that shows CoinGecko data; the shared `Attribution` component renders that text and links to coingecko.com/en/api with a utm tag. On-chain pool data also credits GeckoTerminal. No copy here implies a partnership or endorsement.
 
 ### Verdict vocabulary (14 Dec 2026)
 Five verdicts: **keep** (protected on purpose: core assets, NFT-like, high value), **exit** (was "sell": a real exit exists; Safaigiri never swaps), **close** (empty account, rent returns), **burn** (permanent, hold-to-confirm), **review** (we could not decide safely: no price or no data, freeze authority, token-2022 extension, or a hard exit). Only close and burn can ever build a transaction; exit, keep and review never touch the wallet. Review also no longer counts toward "reclaimable SOL". Rule ids renamed to match (EXIT_OK, REVIEW_*).

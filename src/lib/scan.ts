@@ -5,7 +5,8 @@ import { fetchBalances } from "./coingecko";
 import { estimateExit } from "./engine/exit";
 import { fetchExitData } from "./exitdata";
 import { fetchTokenAccounts, type TokenAccount } from "./rpc";
-import type { Holding, ScanRow, TokenView } from "./types";
+import type { Decision, Holding, ScanRow, TokenView } from "./types";
+import { CLUSTER, IS_DEVNET } from "./cluster";
 import { decide, T } from "./verdict";
 
 export interface CleanupAccount {
@@ -29,10 +30,18 @@ export interface ScanResult {
     estSellUsd: number; // sum of OUR estimated exit values for "sell" rows
     refused: number; // rows where the engine said "we will not guess"
   };
-  source: "live" | "fixture";
+  source: "live" | "fixture" | "sample";
+  cluster?: "devnet" | "mainnet-beta";
 }
 
 const MAX_CANDIDATES = 80;
+
+/** On devnet a token with a balance has no market by definition, so it is test clutter. Still needs the hold-to-confirm. */
+const DEVNET_TEST_TOKEN: Decision = {
+  verdict: "burn", ruleId: "BURN_DEVNET_TEST", flags: ["devnet"], estExitUsd: null, needsSecondConfirm: true,
+  reason: "Devnet test token: there is no market on devnet, so it has no price and no exit. Safe to burn while testing.",
+  reasonHi: "Devnet test token: devnet par koi market nahi, isliye na keemat na exit. Testing ke liye burn karna safe hai.",
+};
 const fixturePath = (w: string) => path.join(process.cwd(), "fixtures", `scan-${w}.json`);
 
 async function pool<A, B>(items: A[], size: number, fn: (a: A) => Promise<B>): Promise<B[]> {
@@ -52,7 +61,7 @@ async function pool<A, B>(items: A[], size: number, fn: (a: A) => Promise<B>): P
 export async function scanWallet(wallet: string): Promise<ScanResult> {
   new PublicKey(wallet); // throws on an invalid address
 
-  if (process.env.DEMO_MODE === "1" || !process.env.COINGECKO_API_KEY) {
+  if (process.env.DEMO_MODE === "1" || (!IS_DEVNET && !process.env.COINGECKO_API_KEY)) {
     try {
       return { ...JSON.parse(await fs.readFile(fixturePath(wallet), "utf8")), source: "fixture" };
     } catch {
@@ -60,7 +69,8 @@ export async function scanWallet(wallet: string): Promise<ScanResult> {
     }
   }
 
-  const [balances, accounts] = await Promise.all([fetchBalances(wallet), fetchTokenAccounts(wallet)]);
+  // On devnet nothing has a market (CoinGecko only knows mainnet), so only the chain is read.
+  const [balances, accounts] = await Promise.all([IS_DEVNET ? Promise.resolve([] as Holding[]) : fetchBalances(wallet), fetchTokenAccounts(wallet)]);
 
   const byMint = new Map<string, TokenAccount[]>();
   for (const a of accounts) byMint.set(a.mint, [...(byMint.get(a.mint) ?? []), a]);
@@ -77,7 +87,7 @@ export async function scanWallet(wallet: string): Promise<ScanResult> {
   }
 
   // Only look up market data for tokens that could be touched (cheap in API credits).
-  const candidates = [...holdings.values()]
+  const candidates = IS_DEVNET ? [] : [...holdings.values()]
     .filter((h) => h.balance > 0 && (h.valueUsd === null || h.valueUsd < T.protectedMinUsd))
     .slice(0, MAX_CANDIDATES);
   const looked = new Map<string, { token: TokenView; estimate: ReturnType<typeof estimateExit> }>();
@@ -100,7 +110,9 @@ export async function scanWallet(wallet: string): Promise<ScanResult> {
     const accs: CleanupAccount[] = (byMint.get(holding.address) ?? []).map((a) => ({
       pubkey: a.pubkey, mint: a.mint, program: a.program, amountRaw: a.amountRaw, decimals: a.decimals, lamports: a.lamports,
     }));
-    return { holding, token: l?.token ?? null, estimate: l?.estimate ?? null, decision: decide(holding, l?.token ?? null, l?.estimate ?? null), accounts: accs };
+    let decision = decide(holding, l?.token ?? null, l?.estimate ?? null);
+    if (IS_DEVNET && decision.ruleId === "REVIEW_NO_DATA") decision = DEVNET_TEST_TOKEN;
+    return { holding, token: l?.token ?? null, estimate: l?.estimate ?? null, decision, accounts: accs };
   });
 
   const byVerdict: Record<string, number> = { close: 0, exit: 0, burn: 0, keep: 0, review: 0 };
@@ -118,6 +130,7 @@ export async function scanWallet(wallet: string): Promise<ScanResult> {
     rows,
     summary: { total: rows.length, byVerdict, reclaimableLamports, estSellUsd, refused },
     source: "live",
+    cluster: CLUSTER,
   };
 
   if (process.env.RECORD_FIXTURES === "1") {

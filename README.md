@@ -1,24 +1,49 @@
-# Safaigiri
+# Safaigiri (सफ़ाईगिरी)
 
-**The asset accountability layer for Solana wallets. Know what you own. Know what it is worth. Know what you can safely do about it.**
+**A price tag is not a buyer.** Paste a Solana wallet and Safaigiri works out what each token would really fetch if you sold today, after the pool moves against you, and tells you plainly when the honest answer is "we can't tell".
 
-A wallet shows a balance. It does not tell you whether you could sell that balance, where the token came from, or what an empty account is costing you. Safaigiri reads a wallet, tests every token against real liquidity from CoinGecko, gives each one a decision with its evidence (or says it does not know), and lets you act with your own wallet: simulate first, sign yourself, then verify the receipt on the chain.
+Wallets show a number next to every token. They don't show whether anyone would pay it. On Solana's long tail, selling a few hundred dollars of a token with a "$10M market cap" can move the price by half, or fail outright because the issuer can freeze it. Safaigiri is built around that exit question first. For each token it gives one of five decisions (keep, sell, close, burn, or look closer) with the evidence behind it, then lets you act with your own wallet: practice run first, simulate, sign yourself, and check the receipt on chain.
 
-One lifecycle, five stages: **Reality** (executable value, not spot price) → **Provenance** (where it came from) → **Decision** (keep, exit, close, burn, or review when we cannot decide safely) → **Assurance** (practice run, simulation, re-read, hold-to-confirm) → **Ledger** (receipt you can re-check by signature).
+**Honest scope:** what ships today is the exit estimate, the five decisions, rent recovery from empty token accounts, and the receipt check. Portfolio intelligence is direction, not a feature. No mainnet transaction has been run by the author yet; see Known limits in DOCUMENTATION.md.
 
-**Honest scope:** shipped today is wallet hygiene. Portfolio intelligence is direction, not a feature. No mainnet transaction has been run by the author yet; see Known limits in DOCUMENTATION.md.
+Built for the Long Tail hackathon (Trading & Financial Markets track). Team: Lucky Ansari ([@LuckyAnsari22](https://github.com/LuckyAnsari22)), solo. Data by [Coingecko API](https://www.coingecko.com/en/api); on-chain pool data from [GeckoTerminal](https://www.geckoterminal.com). Not affiliated with CoinGecko, Jupiter or the Solana Foundation.
 
-Built for the Long Tail hackathon (Consumer track). Market data provided by [CoinGecko](https://www.coingecko.com/en/api); on-chain pool data provided by [GeckoTerminal](https://www.geckoterminal.com). Not affiliated with CoinGecko, Jupiter or Solana Foundation.
+| | |
+|---|---|
+| Live demo | https://safaigiri.vercel.app |
+| Demo video (3 min) | _add the public video link here_ |
+| Hype vs reality scout (megafilter) | https://safaigiri.vercel.app/scout |
+| 3-minute demo cases | https://safaigiri.vercel.app/demo |
+| Submission pack (script, form answers, claims) | [`docs/submission/`](docs/submission/README.md) |
+| Mainnet proof | see [Mainnet proof](#mainnet-proof) |
 
-<!-- TODO before submitting: add 2-4 screenshots/GIFs from the live build (docs/), live demo link, demo video link, and the mainnet proof link below. -->
+## Screenshots
+
+![Front page](docs/screens/01-front.jpg)
+![A wallet scan: health gauge and summary tiles](docs/screens/02-verdicts.jpg)
+![Liquidity Lab: size versus what you get back](docs/screens/03-lab.jpg)
+![Archive HUD: missions, badges, field guide and settings](docs/screens/04-passbook.jpg)
 
 ## The experience
 
-The tool is serious; the interface is friendly. A small mascot, **Dusty**, reacts to what the app finds, next to a **SOL Recovery Jar**. The jar shows a solid coin only after a transaction is confirmed on chain; a practice run shows a dashed ghost coin labelled as a simulation; the app is seven chapters (Enter the Archive, Discover, Liquidity Lab, Decision Board, Practice Room, Final Checkpoint, Grand Receipt). XP and badges are earned only for learning and safe steps: **never for selling, burning, spending or doing more transactions**, and there are no streaks, random rewards, tokens or leaderboards. Progress is stored only in your browser, and every rule is visible in the app (expedition log). A **Quiet mode** switch removes all decoration and animation but keeps every number and control. The 3D scene is built from code (no model files), loads lazily, and renders on demand (no idle animation loop), and is replaced by an equivalent static SVG with reduced motion, low-memory or data-saver devices, or when WebGL is unavailable.
+The tool is serious; the interface is a game HUD. Shades of green only, chunky outlined panels with hard shadows, a scanner that sweeps while you decide what to paste, bouncing stat tiles, a scan readout while it works, and a bottom dock that opens the **Archive HUD** (missions, badges, a field guide of token kinds, settings). A small bear, **Dusty**, reacts to what the app finds beside a jar that fills with the rent you recover; the jar shows a solid coin only after a transaction is confirmed on chain, and a practice run shows a dashed ghost coin labelled as a simulation.
+
+Points are given only for learning and for safe steps, **never for selling, burning, spending or doing more transactions**. There are no streaks, random rewards, tokens or leaderboards. Progress lives only in your browser. **Quiet mode** removes all decoration and motion but keeps every number and control. Sound is off until you switch it on, and the 3D background (floating low-poly coins and gems that follow your scroll) is skipped under reduced motion, on weak devices and without WebGL. No wallet to hand? **Play sample** runs the whole flow on made-up holdings, clearly marked SIMULATED.
+
+## See it work in one minute
+
+Open **`/demo`**. It states the problem (the liquidity illusion), then runs six real test cases against the live CoinGecko data: a deep pool, a famous-but-thin token, a day-old pool, a small bag in a thin pool, the same token with a bigger bag (refused: no buyer that deep) and a token with no usable market (refused). Each case shows what the chart says next to what a sale returns, and passes or flags drift against an expected range. The page also carries the 3-minute recording script. Cases are real tokens with recorded snapshots in `fixtures/`, so they still run if the API is down (the result is then labelled "recorded snapshot").
+
+The site opens with a short sniper-scope film: a reticle hops across a blizzard of tokens while red labels reject almost all of them (illustrative, using the engine's real rule names), then snaps onto one target the moment a real request to our API resolves and prints what a $5,000 sale of it returns. It plays once per session, has a Skip button and is skipped under reduced motion.
+
+Other interactive pieces, all driven by real data and labelled where they are illustrative:
+- **Spot the trap** (home page): two real tokens, same $1,000 on the chart; pick the one you can sell, then flip the cards.
+- **Gravity well and heartbeat** (Liquidity Lab): your position orbits a pool; the closer to the event horizon, the bigger the haircut. The heartbeat is drawn from 24h trade counts and pool depth, and flatlines when there is no pool to sell into.
+- **X-ray shields and survival grade** (token page): four layers (creator powers, whale spread, pool depth, sell pressure) scored S to REKT. The scoring rule and thresholds are printed on the card; they are ours, not CoinGecko fields.
 
 ## Built during the hackathon
 
-This is a new project, started for this hackathon. Its git history begins on 12 Dec 2026 (scaffold), and everything in the repository was written on or after that date, including the exit-value engine, the wallet scan, the verdict rules, the transaction builder, the Before-you-buy check, the receipt verifier and the interface. It is not a template, starter or Builder Kit recipe with a new skin. Third-party assets (3D models, video clips) keep their own licences, listed in `public/assets/3d/ASSET-LICENSES.md`.
+This is a new project, started for this hackathon. Its git history begins on 12 Dec 2026 (scaffold), and everything in the repository was written on or after that date: the exit-value engine, the wallet scan, the verdict rules, the transaction builder, the Before-you-buy check, the receipt verifier and the interface. It is not a template, starter or Builder Kit recipe with a new skin. Third-party assets (3D models, video clips) keep their own licences, listed in `public/assets/3d/ASSET-LICENSES.md`.
 
 ## What it does
 
@@ -34,6 +59,8 @@ All market data comes from the CoinGecko Onchain (GeckoTerminal) API, server sid
 
 | Endpoint | Used for |
 |---|---|
+| `/onchain/pools/megafilter` (Analyst) | **Hype vs reality scout** (`/scout`): Solana pools up 20%+ in 24h with real volume, each re-priced for a $1,000 sale |
+| `/onchain/search/pools` | Tokenized stocks on Solana (NVDAx, TSLAx, SPYx, AAPLx) run through the same exit engine |
 | `/onchain/wallets/{address}/balances?networks=solana` | Priced view of the wallet (price, value per token) |
 | `/onchain/networks/solana/tokens/{mint}/pools` | Pool reserves, DEX, fee, 24h volume and trades, pool age: the inputs of the exit model |
 | `/onchain/simple/networks/solana/token_price/{mint}` | Token price used as the model's reference |
@@ -94,7 +121,13 @@ npm run dev
 
 Other commands: `npm test`, `npm run typecheck`, `npm run validate` then `npm run report` (re-creates `VALIDATION.md` from fresh Jupiter quotes), `npm run record:tokens` (re-records demo fixtures).
 
+Network: set `NEXT_PUBLIC_CLUSTER` to `mainnet-beta` (production default) or `devnet`. Devnet has no market, so the scan reads the chain only; the **Try the sample wallet** button works in every mode and needs no network.
+
 In demo mode every screen is labelled "Recorded snapshot" and signing is switched off; the practice run still builds and simulates real transactions.
+
+## Deploying
+
+Vercel: set `COINGECKO_API_KEY`, `COINGECKO_BASE`, `COINGECKO_KEY_HEADER`, `SOLANA_RPC`, `NEXT_PUBLIC_CLUSTER=mainnet-beta`, `NEXT_PUBLIC_EXAMPLE_WALLET` as environment variables (the `COINGECKO_API_KEY` as sensitive). Leave `DEMO_MODE` unset. `.npmrc` sets `legacy-peer-deps` so the install resolves on Vercel.
 
 ## Safety rules (tested)
 
@@ -112,7 +145,7 @@ MIT. See `THIRD_PARTY_NOTICES.md` for dependencies and fonts.
 
 ## Appendix: extra tools and the SIH research (not the product thesis)
 
-The story is Dusty the kabadiwala: weigh your junk fairly, sort it, hand it over on paper. `/chowk` holds the scam, privacy, label, attestation and sealing desks. [SIH_COVERAGE.md](SIH_COVERAGE.md) says honestly what each of 43 Smart India Hackathon statements became (12 built, 19 partial, 12 not built). Safaigiri borrows ideas from them; it does not solve them and is not affiliated with SIH.
+The story is Dusty the kabadiwala: weigh your junk fairly, sort it, hand it over on paper. `/chowk` holds the scam, privacy, label, attestation and sealing desks. [SIH_COVERAGE.md](docs/notes/SIH_COVERAGE.md) says honestly what each of 43 Smart India Hackathon statements became (12 built, 19 partial, 12 not built). Safaigiri borrows ideas from them; it does not solve them and is not affiliated with SIH.
 
 ## Before you buy (token check)
 

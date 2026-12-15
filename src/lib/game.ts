@@ -39,35 +39,35 @@ export const XP_RULES: Record<GameEvent, { xp: number; max: number; why: string 
 };
 
 export const LEVELS = [
-  { name: "New Explorer", at: 0 },
-  { name: "Archive Scout", at: 20 },
-  { name: "Market Reader", at: 40 },
-  { name: "Liquidity Analyst", at: 65 },
-  { name: "Safety Specialist", at: 90 },
-  { name: "Wallet Archivist", at: 120 },
-  { name: "Cleanup Master", at: 150 },
+  { name: "Walk-in", at: 0 },
+  { name: "Helper", at: 20 },
+  { name: "Rate Reader", at: 40 },
+  { name: "Pool Watcher", at: 65 },
+  { name: "Munshi", at: 90 },
+  { name: "Head Munshi", at: 120 },
+  { name: "Seth", at: 150 },
 ] as const;
 
 export interface Achievement { id: string; name: string; rule: string; icon: string; when: (c: Record<GameEvent, number>) => boolean }
 
 export const ACHIEVEMENTS: Achievement[] = [
-  { id: "first-discovery", name: "First Discovery", icon: "🔍", rule: "Read your first wallet.", when: (c) => c.scan_done >= 1 },
-  { id: "liquidity-detective", name: "Liquidity Detective", icon: "📈", rule: "Check one estimate against a live Jupiter quote.", when: (c) => c.jupiter_checked >= 1 },
-  { id: "we-dont-guess", name: "We Don't Guess", icon: "🛑", rule: "Meet a token where Safaigiri refuses to give a number, and read why.", when: (c) => c.refusal_seen >= 1 },
-  { id: "safety-first", name: "Safety First", icon: "🛟", rule: "Complete a practice run before anything real.", when: (c) => c.practice_run >= 1 },
-  { id: "patient-investor", name: "Patient Investor", icon: "🕰️", rule: "Read the evidence, then choose to keep a token.", when: (c) => c.kept_after_review >= 1 },
-  { id: "empty-account-expert", name: "Empty Account Expert", icon: "🗄️", rule: "Practise closing empty accounts.", when: (c) => c.practice_run_with_close >= 1 },
-  { id: "receipt-collector", name: "Receipt Collector", icon: "🧾", rule: "Review a confirmed on-chain receipt.", when: (c) => c.receipt_viewed >= 1 },
-  { id: "thin-ice", name: "Thin Ice", icon: "🧊", rule: "See a sale size where the market takes 10% or more.", when: (c) => c.thin_ice >= 1 },
-  { id: "frozen-fact", name: "Frozen Fact", icon: "❄️", rule: "Open the evidence on a token the issuer can freeze.", when: (c) => c.frozen_read >= 1 },
-  { id: "field-naturalist", name: "Field Naturalist", icon: "🔭", rule: "Meet four kinds of token: healthy, thin, stuck and frozen.", when: (c) => c.field_type_found >= 4 },
-  { id: "rent-reader", name: "Rent Reader", icon: "🏷️", rule: "Answer the three newcomer questions about rent and burning.", when: (c) => c.rent_101 >= 1 },
-  { id: "trail-follower", name: "Trail Follower", icon: "👣", rule: "Trace where one of your token accounts came from.", when: (c) => c.trail_followed >= 1 },
-  { id: "wallet-archivist", name: "Wallet Archivist", icon: "📚", rule: "Read the evidence for every token in one wallet.", when: (c) => c.all_evidence_reviewed >= 1 },
+  { id: "first-discovery", name: "First Discovery", icon: "I", rule: "Read your first wallet.", when: (c) => c.scan_done >= 1 },
+  { id: "liquidity-detective", name: "Second Opinion", icon: "II", rule: "Check one estimate against a live Jupiter quote.", when: (c) => c.jupiter_checked >= 1 },
+  { id: "we-dont-guess", name: "We Don't Guess", icon: "III", rule: "Meet a token where Safaigiri refuses to give a number, and read why.", when: (c) => c.refusal_seen >= 1 },
+  { id: "safety-first", name: "Safety First", icon: "IV", rule: "Complete a practice run before anything real.", when: (c) => c.practice_run >= 1 },
+  { id: "patient-investor", name: "Patient Investor", icon: "V", rule: "Read the evidence, then choose to keep a token.", when: (c) => c.kept_after_review >= 1 },
+  { id: "empty-account-expert", name: "Empty Drawers", icon: "VI", rule: "Practise closing empty accounts.", when: (c) => c.practice_run_with_close >= 1 },
+  { id: "receipt-collector", name: "Receipt Collector", icon: "VII", rule: "Review a confirmed on-chain receipt.", when: (c) => c.receipt_viewed >= 1 },
+  { id: "thin-ice", name: "Thin Ice", icon: "VIII", rule: "See a sale size where the market takes 10% or more.", when: (c) => c.thin_ice >= 1 },
+  { id: "frozen-fact", name: "Frozen Stiff", icon: "IX", rule: "Open the evidence on a token the issuer can freeze.", when: (c) => c.frozen_read >= 1 },
+  { id: "field-naturalist", name: "Four Kinds", icon: "X", rule: "Meet four kinds of token: healthy, thin, stuck and frozen.", when: (c) => c.field_type_found >= 4 },
+  { id: "rent-reader", name: "Rent Reader", icon: "XI", rule: "Answer the three newcomer questions about rent and burning.", when: (c) => c.rent_101 >= 1 },
+  { id: "trail-follower", name: "Trail Follower", icon: "XII", rule: "Trace where one of your token accounts came from.", when: (c) => c.trail_followed >= 1 },
+  { id: "wallet-archivist", name: "Every Last One", icon: "XIII", rule: "Read the evidence for every token in one wallet.", when: (c) => c.all_evidence_reviewed >= 1 },
 ];
 
 export const CHAPTERS = [
-  "Enter the Archive", "Discover", "Liquidity Lab", "Decision Board", "Practice Room", "Final Checkpoint", "Grand Receipt",
+  "Paste", "Read", "Test sale", "Decide", "Practise", "Confirm", "Receipt",
 ] as const;
 
 export interface GameState {

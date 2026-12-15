@@ -2,8 +2,9 @@
 // must not be shipped to the browser, so the page talks to this route and the server holds SOLANA_RPC.
 // Only the read and send methods the app needs are allowed; everything else is refused.
 import { limit } from "@/lib/guard";
+import { appRpc } from "@/lib/cluster";
 
-const UPSTREAM = process.env.SOLANA_RPC ?? "https://api.mainnet-beta.solana.com";
+const UPSTREAM = appRpc();
 const ALLOWED = new Set([
   "getLatestBlockhash", "getBlockHeight", "getSlot", "getBalance", "getAccountInfo", "getMultipleAccounts",
   "simulateTransaction", "sendTransaction", "getTransaction", "getSignatureStatuses", "getFeeForMessage",

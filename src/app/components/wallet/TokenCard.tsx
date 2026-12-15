@@ -10,15 +10,16 @@ import { useState } from "react";
 import { useConnection } from "@solana/wallet-adapter-react";
 import { traceAccount, type Trace } from "@/lib/provenance";
 import { labelAddress } from "@/lib/chowk";
+import { explorerTx } from "@/lib/cluster";
 
 type Row = ScanResult["rows"][number];
 const money = (n: number | null) => (n === null ? "unpriced" : n < 100 ? `$${n.toFixed(2)}` : `$${Math.round(n).toLocaleString("en-US")}`);
 
-const KIND: Record<string, string> = { exit: "Exit ticket", close: "Empty drawer", burn: "Permanent", keep: "Archive specimen", review: "Needs a human look" };
+const KIND: Record<string, string> = { exit: "Has a buyer", close: "Empty", burn: "No takers", keep: "Left alone", review: "Needs a human look" };
 
 export const rowType = (r: Row) => ({ balance: r.holding.balance, ruleId: r.decision.ruleId, freezeAuthority: r.token?.freezeAuthority ?? null, refusal: r.estimate?.refusal ?? null, haircut: r.estimate?.haircut ?? null });
 
-/** One token as a collectible specimen. Each verdict looks like a different object; unknowns are plainly incomplete. */
+/** One token as a ledger line. Each verdict is marked differently; unknowns are plainly incomplete. */
 function Trail({ r, wallet }: { r: Row; wallet: string }) {
   const { connection } = useConnection();
   const { award } = useGame();
@@ -46,7 +47,7 @@ function Trail({ r, wallet }: { r: Row; wallet: string }) {
           First transaction {t.firstSeen ? `on ${new Date(t.firstSeen * 1000).toLocaleDateString()}` : "(time unknown)"}, paid for by <span className="mono">{short(t.payer)}</span> ({labelAddress(t.payer).known ? labelAddress(t.payer).name : "an unlabelled address: we do not know whose it is"}).{" "}
           {t.unsolicited ? <strong>You did not sign it: this token arrived without you asking.</strong> : "You signed it yourself."}
           {t.truncated && " This account has 1,000+ transactions, so the oldest one we can see may not be its first."}{" "}
-          <a href={`https://explorer.solana.com/tx/${t.signature}`} target="_blank" rel="noreferrer">See it on the explorer</a>
+          <a href={explorerTx(t.signature)} target="_blank" rel="noreferrer">See it on the explorer</a>
           <span className="muted"> · An unsolicited arrival is a fact about one transaction, not proof the sender is a scammer.</span>
         </p>
       )}
@@ -54,7 +55,7 @@ function Trail({ r, wallet }: { r: Row; wallet: string }) {
   );
 }
 
-export function TokenCard({ r, index, onEvidence, asOf, source, wallet }: { r: Row; index: number; onEvidence: (addr: string) => void; asOf?: string; source?: "live" | "fixture"; wallet?: string }) {
+export function TokenCard({ r, index, onEvidence, asOf, source, wallet }: { r: Row; index: number; onEvidence: (addr: string) => void; asOf?: string; source?: "live" | "fixture" | "sample"; wallet?: string }) {
   const { award } = useGame();
   const [lang] = useLang();
   const v = r.decision.verdict;
@@ -68,7 +69,7 @@ export function TokenCard({ r, index, onEvidence, asOf, source, wallet }: { r: R
       <div>
         <span className="kind">
           {v === "close" && <span className="drawer" aria-hidden />}
-          {unknown ? "Incomplete specimen" : KIND[v]} · <span className={`chip ${v}`}>{v}</span>
+          {unknown ? "Not enough to go on" : KIND[v]} · <span className={`chip ${v}`}>{v}</span>
         </span>
         <p style={{ margin: "6px 0 0" }}><strong>{sym}</strong>{" "}
           <span className="muted mono" style={{ fontSize: 12 }}>{r.holding.address.slice(0, 4)}…{r.holding.address.slice(-4)}</span>
@@ -84,7 +85,7 @@ export function TokenCard({ r, index, onEvidence, asOf, source, wallet }: { r: R
             {r.decision.flags.length > 0 && ` · flags: ${r.decision.flags.join(", ")}`}
           </p>
           <p className="muted mono" style={{ fontSize: 12 }}>
-            data: CoinGecko wallet balances{r.token ? ", token pools, token price" : ""} · {source === "fixture" ? "recorded snapshot" : "live"}{asOf ? ` · ${new Date(asOf).toLocaleString()}` : ""} · rent from Solana RPC · <Attribution />
+            data: CoinGecko wallet balances{r.token ? ", token pools, token price" : ""} · {source === "fixture" ? "recorded snapshot" : source === "sample" ? "built-in sample (simulated)" : "live"}{asOf ? ` · ${new Date(asOf).toLocaleString()}` : ""} · rent from Solana RPC · <Attribution />
           </p>
           {wallet && r.holding.balance > 0 && <Trail r={r} wallet={wallet} />}
           {r.estimate?.assumptions.map((a) => <p key={a} className="muted" style={{ fontSize: 12 }}>• {a}</p>)}

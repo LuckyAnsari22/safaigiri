@@ -9,8 +9,8 @@ import { fieldType, tidinessScore, tidyBucket, type FieldType, type TidyCounts }
 import { Cleanup } from "./cleanup";
 import { Attribution } from "./components/Attribution";
 import { Rent101 } from "./components/Rent101";
-import { SceneVideo } from "./components/SceneVideo";
 import { StoryReel } from "./components/StoryReel";
+import { VideoDeck } from "./components/VideoDeck";
 import { DustCheck } from "./components/DustCheck";
 import { LangToggle } from "./components/Lang";
 import { CountUp } from "./components/CountUp";
@@ -20,16 +20,20 @@ import { TokenCard, rowType } from "./components/wallet/TokenCard";
 import { Hero } from "./components/hero/Hero";
 import { BadgeCollection, ChapterHeader, FieldGuide, Passport } from "./game/GameUI";
 import { useGame } from "./game/GameProvider";
+import { GhostBar, Objectives, ScanTerminal } from "./components/hud/Hud";
+import { sampleScan } from "@/lib/sample";
+import { SpotTheTrap } from "./components/SpotTheTrap";
+import { SceneVideo } from "./components/SceneVideo";
 
 // The wallet button renders differently on server and client: load it client-side only.
 const WalletMultiButton = dynamic(() => import("@solana/wallet-adapter-react-ui").then((m) => m.WalletMultiButton), { ssr: false });
 
 const GROUPS: { v: "exit" | "close" | "burn" | "keep" | "review"; title: string; blurb: string }[] = [
-  { v: "exit", title: "Exit", blurb: "A real exit exists at this size. Safaigiri does not swap for you: check the price in the Liquidity Lab, then sell in the wallet or exchange you use." },
-  { v: "close", title: "Close", blurb: "Empty accounts. Closing returns their rent. Nothing is lost." },
-  { v: "burn", title: "Burn", blurb: "No exit worth taking. Burning is permanent." },
-  { v: "keep", title: "Keep", blurb: "Protected on purpose, with the reason: core assets, NFTs, anything worth real money." },
-  { v: "review", title: "Review", blurb: "We could not decide safely: no price, a freeze power, or a hard exit. Nothing here is ever changed for you. Read the evidence." },
+  { v: "exit", title: "Sell", blurb: "A buyer exists at this size." },
+  { v: "close", title: "Close", blurb: "Empty. Closing returns the rent." },
+  { v: "burn", title: "Burn", blurb: "No buyer worth the fee. Permanent, so it asks twice." },
+  { v: "keep", title: "Keep", blurb: "Left alone on purpose." },
+  { v: "review", title: "Look closer", blurb: "Not safe to call. We never touch these." },
 ];
 const money = (n: number | null) => (n === null ? "unpriced" : n < 100 ? `$${n.toFixed(2)}` : `$${Math.round(n).toLocaleString("en-US")}`);
 const example = process.env.NEXT_PUBLIC_EXAMPLE_WALLET;
@@ -59,7 +63,34 @@ export default function Home() {
     else setScene({ dusty: "idle", jar: "idle" });
   }, [busy, err, res, setScene]);
 
+  function accept(j: ScanResult) {
+    setRes(j);
+    award("scan_done");
+    meet(j.rows.map((r) => fieldType(rowType(r))).filter((t): t is FieldType => t !== null));
+    setTimeout(() => document.getElementById("results")?.scrollIntoView({ behavior: "smooth", block: "start" }), 250);
+  }
+
+  /** The built-in simulated wallet: every control works with no wallet, no network and no key. */
+  function playSample() {
+    setErr(null); setBusy(false); reviewed.current = new Set();
+    accept(sampleScan());
+  }
+  const playRef = useRef(playSample);
+  useEffect(() => { playRef.current = playSample; });
+  useEffect(() => {
+    const on = () => playRef.current();
+    window.addEventListener("safaigiri:sample", on);
+    if (new URLSearchParams(window.location.search).get("sample")) { on(); window.history.replaceState(null, "", "/"); }
+    return () => window.removeEventListener("safaigiri:sample", on);
+  }, []);
+
+  async function paste() {
+    try { const t = (await navigator.clipboard.readText()).trim(); if (t) { setWallet(t); setErr(null); } else setErr("Your clipboard is empty. Copy a wallet address first."); }
+    catch { setErr("The browser blocked clipboard access. Paste with Ctrl+V into the box instead."); }
+  }
+
   async function scan(addr = wallet) {
+    if (!addr.trim()) { setErr("Paste a wallet address first, or tap “Play sample wallet” to try everything with no wallet."); return; }
     setBusy(true); setErr(null); setRes(null); reviewed.current = new Set();
     setStage("Reading token accounts and balances");
     const t = setTimeout(() => setStage("Checking liquidity token by token"), 1500); // the server does these two steps in this order
@@ -67,9 +98,7 @@ export default function Home() {
       const r = await fetch(`/api/scan?wallet=${encodeURIComponent(addr.trim())}`);
       const j = await r.json();
       if (!r.ok) throw new Error(j.error ?? "Scan failed");
-      setRes(j);
-      award("scan_done");
-      meet((j.rows as ScanResult["rows"]).map((r) => fieldType(rowType(r))).filter((t): t is FieldType => t !== null));
+      accept(j);
     } catch (e) {
       setErr(e instanceof Error ? e.message : "We could not reach the price service. Nothing was changed. Try again.");
     } finally {
@@ -94,89 +123,98 @@ export default function Home() {
       <TopBar right={<WalletMultiButton />} />
       <hr className="tear" />
 
-      <Passport />
+      <section className="front">
+        <div className="front-copy">
+          <p className="kicker mono"><i className="live-dot" aria-hidden /> solana wallet audit</p>
+          <h1 className="glitch" data-text="Can you actually sell it?">Can you actually <em>sell it?</em></h1>
+          <p className="lede">Every token, priced by what a sale really returns.</p>
 
-      <section className="stage">
-      <SceneVideo name="ambient-landscape" label="Illustration: layered green paper hills with soft glowing discs falling" rounded={false} />
-      <ChapterHeader n={1} title="Enter the Archive" blurb="paste a wallet and Dusty starts exploring it" />
-      <h1>Know what you <em>own</em>. Know what it is <em>worth</em>. Know what you can <em>safely do</em>.</h1>
-      <p className="muted" style={{ maxWidth: 560 }}>
-        A wallet shows a balance, not whether you can sell it, where it came from, or what it costs to keep. Paste a Solana wallet address and every token gets a verdict
-        (keep, exit, close, burn or review) with the evidence behind it. Reading a wallet needs no signing, and we never hold your keys.
-      </p>
-      <p className="mono muted" style={{ fontSize: 13, margin: "4px 0 0" }}>Paste karo. Bhaav dekho. Safai karo.</p>
-      <p style={{ marginTop: 12 }}><a href="#how" className="btn ghost" style={{ textDecoration: "none", display: "inline-block" }}>See how it works</a></p>
+          <div className="slip">
+            <label htmlFor="addr" className="slip-label mono">wallet</label>
+            <input id="addr" type="text" value={wallet} onChange={(e) => setWallet(e.target.value)} placeholder="paste an address" autoComplete="off" spellCheck={false} onKeyDown={(e) => e.key === "Enter" && !busy && scan()} />
+            <div className="slip-actions">
+              <button className="btn" onClick={() => scan()} disabled={busy}>{busy ? "scanning…" : "Scan wallet"}</button>
+              <button className="btn go" onClick={playSample} disabled={busy}>Play sample</button>
+              <button className="btn ghost" onClick={paste} disabled={busy}>Paste</button>
+              {publicKey && wallet !== publicKey.toBase58() && <button className="btn ghost" onClick={() => setWallet(publicKey.toBase58())}>Use mine</button>}
+              {example && <button className="btn ghost" onClick={() => { setWallet(example); scan(example); }}>Example</button>}
+            </div>
+          </div>
+
+          <ul className="pills mono" aria-label="Guarantees"><li>read-only</li><li>no keys</li><li>practice first</li></ul>
+          <p className="one-token mono">tokens: {EXAMPLE_TOKENS.map(([n, m]) => <Link key={m} href={`/token/${m}`}>{n}</Link>)}</p>
+        </div>
+
+        <div className="front-video" aria-hidden="true">
+          <SceneVideo name="ambient-landscape" label="Illustration: paper hills at dusk" />
+          <span className="fv-tag mono">illustration</span>
+        </div>
       </section>
 
-      <Rent101 />
-      <p className="muted" style={{ fontSize: 14, marginTop: 8 }}>Check a past receipt on the chain: <Link href="/verify">receipt check</Link>. Extra tools (scam and privacy checks, file sealing): <Link href="/chowk">Safai Chowk</Link>.</p>
-
-      <div style={{ display: "flex", gap: 8, marginTop: 16, flexWrap: "wrap" }}>
-        <div style={{ flex: "1 1 280px" }}>
-          <label htmlFor="addr" className="sr-only">Wallet address</label>
-          <input id="addr" type="text" value={wallet} onChange={(e) => setWallet(e.target.value)} placeholder="Paste a wallet address" onKeyDown={(e) => e.key === "Enter" && !busy && scan()} />
+      <div className="ticker" aria-hidden="true">
+        <div className="ticker-track">
+          {[0, 1].map((k) => <span key={k}><b>LIVE</b> scan<em>◆</em>verdict<em>◆</em>practice<em>◆</em>sign<em>◆</em>receipt<em>◆</em></span>)}
         </div>
-        <button className="btn" onClick={() => scan()} disabled={busy || !wallet.trim()}>{busy ? "Reading…" : "Audit my wallet"}</button>
-        {publicKey && wallet !== publicKey.toBase58() && <button className="btn ghost" onClick={() => setWallet(publicKey.toBase58())}>Use my wallet</button>}
-        {example && <button className="btn ghost" onClick={() => { setWallet(example); scan(example); }}>Try an example</button>}
       </div>
-      <p className="muted" style={{ marginTop: 10, fontSize: 14 }}>
-        Or check one token: {EXAMPLE_TOKENS.map(([n, m]) => <Link key={m} href={`/token/${m}`} style={{ marginRight: 10 }}>{n}</Link>)}
-      </p>
-      <div style={{ marginTop: 14 }}><Hero /></div>
-      {busy && <><p className="mono muted" aria-live="polite" style={{ marginTop: 12 }}>{stage}…</p><ScanSkeleton /></>}
+      <div className="hero-slot"><Hero /></div>
+      {busy && <><ScanTerminal stage={stage} /><ScanSkeleton /></>}
       {err && <p className="err" role="alert" style={{ marginTop: 12 }}>{err}</p>}
 
       {res && (
-        <section style={{ marginTop: 24 }}>
+        <section id="results" style={{ marginTop: 24, scrollMarginTop: 16 }}>
+          {res.cluster === "devnet" && <p className="ok">Test network: no market, no prices. Test SOL only.</p>}
+          {res.source === "sample" && <p className="warn"><strong className="mono">SIMULATED</strong> Made-up wallet, real rules. Nothing on chain; signing is off.</p>}
           {res.source === "fixture" && <p className="warn">Recorded snapshot from {new Date(res.scannedAt).toLocaleString()}. Live data needs an API key.</p>}
-          <ChapterHeader n={2} title="Discover your collection" blurb={`${res.rows.length} specimens found`} />
+          <ChapterHeader n={2} title="Scan result" blurb={`${res.rows.length} tokens`} />
           <div className="card">
             <div style={{ float: "right" }}><LangToggle /></div>
-            <p className="muted" style={{ fontSize: 14 }}>Dust budget</p>
-            <p className="big"><CountUp value={res.summary.reclaimableLamports / 1e9} /> SOL</p>
-            <p>
-              is locked in token accounts that sell, close or burn would free. {res.summary.byVerdict.exit > 0 && <>About <strong className="mono">{money(res.summary.estSellUsd)}</strong> of tokens have a real exit. </>}
-              {res.summary.refused > 0 && <>{res.summary.refused} token{res.summary.refused === 1 ? "" : "s"} we will not guess about.</>}
-            </p>
-            <p className="mono" style={{ marginTop: 6 }}>
-              Tidiness <strong>{tidy.score === null ? "n/a" : `${tidy.score}/100`}</strong> <span className="muted" style={{ fontSize: 12 }}>(Safaigiri&apos;s own score, a snapshot of this wallet)</span>
-            </p>
+            {tidy.score !== null && <GhostBar label="Wallet health" value={tidy.score} />}
+            <div className="tiles">
+              <div className="tile"><span className="tile-k mono">rent locked</span><span className="tile-v"><CountUp value={res.summary.reclaimableLamports / 1e9} /> <small>SOL</small></span></div>
+              <div className="tile"><span className="tile-k mono">has a buyer</span><span className="tile-v">{money(res.summary.estSellUsd)}</span></div>
+              <div className="tile"><span className="tile-k mono">won&apos;t price</span><span className="tile-v">{res.summary.refused}<small> tokens</small></span></div>
+              <div className="tile"><span className="tile-k mono">tidiness</span><span className="tile-v">{tidy.score === null ? "n/a" : tidy.score}<small>/100</small></span></div>
+            </div>
             <details style={{ fontSize: 13 }}>
-              <summary>How this is worked out</summary>
+              <summary>how the score works</summary>
               <p className="mono" style={{ margin: "6px 0 2px" }}>healthy {tidy.c.healthy} · empty {tidy.c.empty} · small or unsellable {tidy.c.dust} · we will not guess {tidy.c.unknown}</p>
               <p className="mono muted" style={{ margin: "0 0 4px" }}>score = 100 × (1 − (empty + small + ½ × unguessed) ÷ all tokens)</p>
               <p className="muted" style={{ margin: 0 }}>Tokens we will not guess about count half, because we do not know they are clutter. A tidy wallet is not a better wallet: keeping tokens is fine, the score earns no XP, and new spam airdrops can lower it through no fault of yours.</p>
             </details>
-            <p className="muted mono" style={{ fontSize: 12 }}>rent read from each account on chain · {res.summary.total} tokens · <Attribution /></p>
+            <p className="muted mono" style={{ fontSize: 12 }}>rent read from each account on chain · {res.summary.total} tokens · {res.source === "sample" ? "made-up sample, no live data" : <Attribution />}</p>
           </div>
 
           {GROUPS.map((g) => {
             const rows = res.rows.filter((r) => r.decision.verdict === g.v);
             if (!rows.length) return null;
             return (
-              <div key={g.v} className="card">
+              <div key={g.v} className={`card group-${g.v}`}>
                 <h2>{g.title} <span className="muted mono" style={{ fontWeight: 400 }}>({rows.length})</span></h2>
                 <p className="muted" style={{ fontSize: 14 }}>{g.blurb}</p>
-                {rows.map((r, i) => <TokenCard key={r.holding.address} r={r} index={i} onEvidence={evidence} asOf={res.scannedAt} source={res.source} wallet={res.wallet} />)}
+                {rows.map((r, i) => <TokenCard key={r.holding.address} r={r} index={i} onEvidence={evidence} asOf={res.scannedAt} source={res.source} wallet={res.source === "sample" ? undefined : res.wallet} />)}
               </div>
             );
           })}
 
-          <DustCheck res={res} />
+          {res.source !== "sample" && <DustCheck res={res} />}
           <Cleanup key={res.scannedAt} res={res} />
         </section>
       )}
 
       <StoryReel />
+      <SpotTheTrap />
+      <VideoDeck />
+      <Rent101 />
+      <Passport />
+      <Objectives />
+      <p className="more-links"><Link href="/verify">Check a receipt</Link> · <Link href="/chowk">Safai Chowk</Link> · <Link href="/demo">Demo</Link></p>
 
-      <div style={{ marginTop: 24, display: "grid", gap: 12 }}><FieldGuide /><BadgeCollection /></div>
+      <div className="two-up"><FieldGuide /><BadgeCollection /></div>
 
-      <p className="footer">
-        <Attribution /> · Market data provided by <a href="https://www.coingecko.com/en/api">CoinGecko</a>; on-chain pool data provided by <a href="https://www.geckoterminal.com">GeckoTerminal</a>.
-        Verdicts, estimates, scores and labels are Safaigiri&apos;s own, not CoinGecko fields. Quotes from Jupiter are indicative. Not affiliated with CoinGecko, Jupiter or Solana Foundation.{" "}
-        <Link href="/validation">How accurate are the estimates?</Link>
-      </p>
+      <footer className="footer">
+        <Attribution /> <span className="mono">·</span> pool data from <a href="https://www.geckoterminal.com">GeckoTerminal</a> <span className="mono">·</span> <Link href="/validation">how accurate are the estimates?</Link>
+        <details><summary>fine print</summary><p>Verdicts and estimates are ours, not CoinGecko fields. Not affiliated with CoinGecko, Jupiter or Solana Foundation.</p></details>
+      </footer>
     </main>
   );
 }

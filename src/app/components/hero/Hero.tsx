@@ -5,6 +5,7 @@ import { Component, useEffect, useRef, useState, type ReactNode } from "react";
 import { Dusty } from "../brand/Brand";
 import { useGame } from "../../game/GameProvider";
 import { JarSvg } from "./JarSvg";
+import { SceneVideo } from "../SceneVideo";
 
 // The 3D code is a separate chunk: it is never imported by the page itself.
 const RecoveryJar3D = dynamic(() => import("./RecoveryJar3D"), { ssr: false, loading: () => null });
@@ -74,6 +75,7 @@ export function Hero() {
 
   return (
     <div ref={box} className="hero" role="group" aria-label="Dusty the dust explorer and the SOL recovery jar">
+      <SceneVideo name="final-state" label="Illustration: items sit in neat slots beside a glowing jar" className="hero-bg" rounded={false} />
       <div className="hero-row">
         <Dusty state={scene.dusty} size={120} />
         <div className="hero-jar">
