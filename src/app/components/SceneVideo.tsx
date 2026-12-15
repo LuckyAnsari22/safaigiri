@@ -1,33 +1,43 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
-/** True only in Quiet mode. Reduced-motion and data-saver no longer hide these muted decorative loops (many Windows PCs report
- *  reduced motion because "animation effects" are off, which made every video look broken); a pause button is always shown instead. */
-function useCalm() {
-  const [calm, setCalm] = useState(false);
+/** Quiet mode only. Reduced-motion and data-saver no longer hide these muted decorative loops. */
+function useQuiet() {
+  const [quiet, setQuiet] = useState(false);
   useEffect(() => {
-    const decide = () => setCalm(document.documentElement.dataset.mode === "quiet");
+    const decide = () => setQuiet(document.documentElement.dataset.mode === "quiet");
     decide();
     const mo = new MutationObserver(decide);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-mode"] });
     return () => mo.disconnect();
   }, []);
-  return calm;
+  return quiet;
 }
 
 /**
- * An illustrative loop from /assets/video. Lazy: nothing downloads until it is near the screen, it pauses when off-screen,
- * and under reduced motion, Quiet mode or data-saver it stays a still image. Muted, never autoplays sound.
- * These are illustrations, never live data: callers must not overlay numbers as if they were measured.
+ * An illustrative loop from /assets/video. It loads only when near the screen and pauses when off-screen.
+ * It never relies on autoplay alone: if the browser refuses to autoplay (policy, battery saver, embedded browser, Quiet mode),
+ * a big Play button appears and one click starts it. A small pause button is always available while it plays.
+ * Illustrations only: callers must not overlay numbers as if they were measured.
  */
 export function SceneVideo({ name, label, className = "", loop = true, rounded = true }: { name: string; label: string; className?: string; loop?: boolean; rounded?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
-  const vid = useRef<HTMLVideoElement>(null);
-  const calm = useCalm();
-  const pausedRef = useRef(false);
+  const vid = useRef<HTMLVideoElement | null>(null);
+  const quiet = useQuiet();
   const [near, setNear] = useState(false);
-  const [paused, setPaused] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [needsTap, setNeedsTap] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const userPaused = useRef(false);
+
+  const attempt = useCallback(() => {
+    const v = vid.current;
+    if (!v || userPaused.current) return;
+    v.muted = true; v.defaultMuted = true; v.playsInline = true; // React does not reliably reflect these as attributes
+    const p = v.play();
+    if (p) p.then(() => setNeedsTap(false)).catch(() => setNeedsTap(true));
+  }, []);
 
   useEffect(() => {
     if (!box.current) return;
@@ -35,25 +45,43 @@ export function SceneVideo({ name, label, className = "", loop = true, rounded =
       setNear(e.isIntersecting);
       const v = vid.current;
       if (!v) return;
-      if (e.isIntersecting && !pausedRef.current) void v.play().catch(() => undefined); else v.pause();
-    }, { rootMargin: "150px", threshold: 0.15 });
+      if (e.isIntersecting) { if (!quiet) attempt(); } else v.pause();
+    }, { rootMargin: "200px", threshold: 0.1 });
     io.observe(box.current);
     return () => io.disconnect();
-  }, [calm]);
+  }, [attempt, quiet]);
+
+  // When the element first mounts after scrolling near, start it.
+  useEffect(() => { if (near && !quiet) attempt(); }, [near, quiet, attempt]);
+
+  const toggle = () => {
+    const v = vid.current;
+    if (!v) return;
+    if (v.paused) { userPaused.current = false; v.muted = true; void v.play().then(() => setNeedsTap(false)).catch(() => setNeedsTap(true)); }
+    else { userPaused.current = true; v.pause(); }
+  };
 
   const poster = `/assets/video/${name}.webp`;
   return (
     <div ref={box} className={`scene-video ${rounded ? "rounded" : ""} ${className}`} role="img" aria-label={label}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={poster} alt="" width={960} height={540} loading="lazy" decoding="async" />
-      {!calm && near && (
-        <video ref={vid} src={`/assets/video/${name}.mp4`} poster={poster} muted loop={loop} playsInline preload="none" autoPlay aria-hidden="true" tabIndex={-1} width={1280} height={720} />
+      {near && !failed && (
+        <video
+          ref={(el) => { vid.current = el; if (el) { el.muted = true; el.defaultMuted = true; } }}
+          src={`/assets/video/${name}.mp4`} poster={poster} muted loop={loop} playsInline preload="auto" autoPlay={!quiet}
+          aria-hidden="true" tabIndex={-1} width={1280} height={720}
+          onCanPlay={() => { if (!quiet) attempt(); }}
+          onPlaying={() => { setPlaying(true); setNeedsTap(false); }}
+          onPause={() => setPlaying(false)}
+          onError={() => setFailed(true)}
+        />
       )}
-      {!calm && near && (
-        <button type="button" className="sv-pause mono" aria-label={paused ? "Play illustration" : "Pause illustration"}
-          onClick={() => { const v = vid.current; if (!v) return; if (v.paused) { pausedRef.current = false; setPaused(false); void v.play(); } else { pausedRef.current = true; setPaused(true); v.pause(); } }}>
-          {paused ? "▶" : "❚❚"}
-        </button>
+      {near && !failed && (needsTap || quiet) && !playing && (
+        <button type="button" className="sv-play" aria-label="Play illustration" onClick={toggle}>▶ Play</button>
+      )}
+      {near && !failed && playing && (
+        <button type="button" className="sv-pause mono" aria-label="Pause illustration" onClick={toggle}>❚❚</button>
       )}
     </div>
   );

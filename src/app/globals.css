@@ -742,3 +742,5 @@ details > summary { list-style-position: inside; }
 @media (max-width: 880px) { .front { grid-template-columns: 1fr; } }
 .scene-video{position:relative}
 .sv-pause{position:absolute;right:10px;bottom:10px;z-index:3;border:3px solid #052e16;background:#ecfdf5;color:#052e16;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer;box-shadow:3px 3px 0 #052e16}
+.sv-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;border:3px solid #052e16;background:#4ade80;color:#052e16;border-radius:999px;padding:12px 26px;font:800 18px var(--font-head),system-ui,sans-serif;cursor:pointer;box-shadow:4px 4px 0 #052e16}
+.sv-play:hover{background:#86efac}
