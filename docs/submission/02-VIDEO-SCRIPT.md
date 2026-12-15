@@ -1,81 +1,76 @@
-# 3-minute demo video: script
+# 3-minute demo video: script (v2, synced to the live build)
 
-**Title card / description line:** *Safaigiri: a price tag is not a buyer. Exit-first wallet intelligence on Solana, powered by CoinGecko's Analyst onchain API.*
+**Title (YouTube/Loom):** *Safaigiri: a price tag is not a buyer. See what a Solana token really sells for, powered by CoinGecko's Analyst onchain API.*
 
-**Register:** a consultant's cold open. Claim, number, so-what. Short sentences. Never apologise, never hedge on what is built, never claim what is not (see `07-CLAIMS-LEDGER.md`). Pace: about 135 words per minute, which gives ~400 words for 2:55.
+**Structure (a pitch, not a tour):** Problem → Insight → Proof (3 live demos) → Action on Solana → Why CoinGecko → Business → Call to action. Every spoken line is matched to a screen that exists in https://safaigiri.vercel.app. Read live numbers off the screen; the numbers in [brackets] are 15 Dec examples.
 
-**Numbers in [brackets] are examples from 15 Dec. Read the live number off the screen when you record, and say that one.**
-
----
-
-## 0:00–0:12 · The hook (visual payoff first)
-
-**On screen:** Open `https://safaigiri.vercel.app` fresh (clear `sessionStorage` so the sniper-scope film plays). The scope hops across dots, red *[REJECTED]* labels, then locks: *TARGET LOCKED · JUP · $5,000 sale returns $4,963 · 0.7% lost · live*.
-
-**Say:**
-> "Every Solana wallet shows you a number next to your token. None of them shows whether anyone will pay it. That gap is a multi-million-dollar blind spot, and I'll expose it live."
-
-*(Do not talk over the lock-on; start speaking as the first reticle appears, finish as it locks.)*
-
-## 0:12–0:50 · The Gap: expose a lie (side-by-side)
-
-**On screen:** Open `/token/A3H3i6NApqJhuW17dXV6jdfKcJPmrRdz9dyAufWBXqnD` (token *pat*). Left: the surface (price, listed pools). Right: the **X-ray shields** card, grade **D**. Drag the Exit Check slider from $100 to $300 to $2,000.
-
-**Say:**
-> "Here is a real token, pat. On the surface: a price, twenty pools, a thousand holders. CoinGecko's data is accurate. Our engine asks the next question: if I press Sell now, what do I get?
-> Three hundred dollars returns about **$275**. The other eight percent does not exist. Push to two thousand and the engine says: **'We will not guess. There is no buyer.'**
-> Why: only about **$6,700** of that token's pool depth is deep enough to sell into. The top ten holders own **sixty-four percent**. Creator powers are clean, so this is not a rug. It is a liquidity illusion. Paper value versus realizable cash."
-
-*(Pause one beat on "does not exist". Point the cursor at the grade D tile.)*
-
-## 0:50–1:35 · Chained Analyst endpoints (technical depth)
-
-**On screen:** `/scout` → click **Scan pumping tokens**. The table fills: 24h %, market cap, pool reserve, "Sell $1,000 returns", Lost %. Linger on a row where *Lost* is high or *no buyer* appears.
-
-**Say:**
-> "That was one token. To find them at scale, we chain CoinGecko's Analyst API. **Step one, megafilter**: every Solana pool up more than twenty percent in a day, with real volume. **Step two**, per token: pools, price, creator authorities, top holders and the last three hundred trades. **Step three**, our model prices a one-thousand-dollar exit.
-> Left columns are hype. Right columns are reality. [HAMX] is up [875] percent and there is **no buyer**. Normally this takes four indexers, one each for DEX pools, holder concentration, token security and trade flow. CoinGecko's unified API made it one pipeline, in seconds."
-
-*(If the table shows no refused row, say the highest Lost % row instead. Never invent a row.)*
-
-## 1:35–2:00 · Real tokenized stocks, zero mock-ups
-
-**On screen:** Click **Scan tokenized stocks**. NVDAx, TSLAx, SPYx, QQQx rows appear. Then open NVDAx and slide to $50,000.
-
-**Say:**
-> "Same engine on Wall Street tokens. NVDAx, live: a **fifty-thousand-dollar** sale loses about **three percent**. Deep pools, so it passes. The point is the contrast. Same rules, same data, and the engine tells you which one you can leave and which one is a trap."
-
-## 2:00–2:35 · Active protection (not read-only)
-
-**On screen:** Home → paste `CVMoX6HjEE9UfGrLRC42KvJidz9nVnZFgHKpE6N6AFaS` → Scan. Verdicts appear (close / exit / keep). Click **Practice run**; show the simulated transactions and the SOL reclaimed.
-
-**Say:**
-> "Warnings are cheap. So we act on Solana. This real public wallet has twenty-one token accounts. Eighteen are empty. We build the close-account transactions and **simulate them against the live chain**. The user's own wallet signs; we never see a key.
-> Guardrails are hard rules: no position above twenty-five dollars is touched, never SOL or USDC, and anything we cannot price is refused, not guessed. Click once, rent comes back."
-
-## 2:35–3:00 · Next-week utility + attribution
-
-**On screen:** Scroll to the footer: **Data by Coingecko API**. Then the repo page with README and `.env.example`.
-
-**Say:**
-> "Who uses this next week? Solana traders and treasuries sizing an exit before they buy, and AI trading agents that need a pre-trade safety check they can call as an API. Every swap on a long-tail token starts with the question we answer.
-> Safaigiri: a price tag is not a buyer. Data by CoinGecko API. Code and README in the repo."
+**Rules for the voice:** one idea per sentence. Say the number, then the consequence. No filler ("so basically", "um"), no apologies, no hedges on what is built. Pace ~140 wpm. Total spoken: ~410 words.
 
 ---
 
-## Word budget
+## Run sheet (time · screen · say)
 
-About 400 spoken words. If you run over, cut in this order: (1) the "Normally this takes four indexers" sentence, (2) the guardrails list in 2:00–2:35, (3) the TSLAx/SPYx mention. Never cut: the $275 / "no buyer" moment, the attribution, the next-week close.
+### 0:00–0:15 · PROBLEM + HOOK
+**Screen:** Fresh load of the site. The sniper-scope film hops across thousands of dots, red `[REJECTED]` labels, locks on the target: *TARGET LOCKED · JUP · $5,000 sale returns $4,963 · live*. (Clear `safaigiri.booted` first.)
+**Say:**
+> "Your Solana wallet says your token is worth a number. That number assumes someone will pay it. On the long tail, nobody does. Wallets show price. We show **what a sale actually returns**."
 
-## Attribution on screen
+### 0:15–0:55 · THE GAP (one token, side by side)
+**Screen:** `/token/A3H3…` (pat). Top: price and pools (the surface). Scroll to **X-ray shields**: *Whale trap · top 10 hold 64%*, *Puddle · $6.7k pool depth*, *Leaning sell · 54%*, *Unbreakable · mint and freeze gone*, **grade D**. Then **Liquidity Lab**: drag the slider $100 → $300 → $2,000. The **gravity well** ship spirals in; the **heartbeat** goes jagged; at $2,000 the card reads *We will not guess*.
+**Say:**
+> "Here's a real token. On the surface: a price, twenty pools, over a thousand holders. All accurate CoinGecko data. Now the reality. Four shields: the creator can't rug it. But ten wallets own **sixty-four percent**, and only about **six thousand seven hundred dollars** of pool is deep enough to sell into.
+> Sell **three hundred dollars**: you get **$275**. Sell **two thousand**: **no buyer**. The engine says, 'We will not guess.' Paper value versus cash you can actually take out."
 
-"Data by Coingecko API" is in the footer of every data page (home, `/token/*`, `/scout`, `/demo`). Pause one second on it at 2:35 so it is legible in the final cut.
+### 0:55–1:35 · SCALE: THE CHAINED ANALYST PIPELINE
+**Screen:** `/scout` → **Scan pumping tokens**. Table fills: *24h %, market cap, pool reserve, Sell $1,000 returns, Lost*. Stop the cursor on a *no buyer* row [HAMX +837%].
+**Say:**
+> "One token is a story. Now the whole market, live. We chain CoinGecko's Analyst API: **megafilter** finds every Solana pool pumping over twenty percent with real volume. Then per token: **pools, price, creator authorities, top holders and trade flow**. Our model prices a one-thousand-dollar exit.
+> Left side, hype. Right side, reality. [HAMX] is up [eight hundred and thirty-seven] percent, and **there is no buyer**. That's four indexers' worth of data, from one key."
 
-## Delivery notes
+### 1:35–2:00 · REAL TOKENIZED STOCKS
+**Screen:** **Scan tokenized stocks** → rows NVDAx, TSLAx, SPYx, QQQx. Open NVDAx, slider to $50,000 [≈3% lost].
+**Say:**
+> "Same engine, Wall Street tokens, live: NVDAx, TSLAx, SPYx. A **fifty-thousand-dollar** NVDAx sale loses about **three percent**. Deep pools. Pass. Same rules, so you can see which token you can leave, and which one is a trap."
 
-- Open on the visual, not on your face. No intro, no "hi, my name is".
-- Say the **dollar figure** and the **haircut** every time. Numbers are the credibility.
-- Contrast pairs the judges will remember: **$300 → $275, $2,000 → no buyer** (pat), **sixty-four percent** (top ten holders), **NVDAx $50,000 → about 3% lost**.
-- Keep the cursor still while you talk about a number; move only when you change screens.
-- Record at 1920×1080, browser zoom 100%, system notifications off. Hide the Archive HUD dock (click the ▲) so nothing covers the table.
-- Upload to YouTube (Unlisted is fine if the listing accepts "viewable by anyone with the link") or Loom/X. Test the link in a private window.
+### 2:00–2:30 · ACTION ON SOLANA (not read-only)
+**Screen:** Home → paste `CVMoX6Hj…` (public wallet) → **Scan wallet** → verdict chips (close / exit / keep) → **Practice run (nothing is signed)** → simulated transactions + SOL reclaimed. Brief cut to **Spot the trap** (flip two cards) as a one-second gamified beat.
+**Say:**
+> "Warnings are cheap, so we act. This real wallet has twenty-one token accounts. Eighteen are empty. Safaigiri builds the close-account transactions and **simulates them on the live chain**. Your wallet signs; we never see a key. Hard rules: nothing over twenty-five dollars, never SOL or USDC, unpriced burns need a second confirmation. One click: rent back."
+
+### 2:30–2:45 · TRUST
+**Screen:** `VALIDATION.md` on GitHub (the error table), then back.
+**Say:**
+> "And the numbers are tested: against live Jupiter quotes, median error is **zero point one points at a thousand dollars, half a point at ten thousand.** We published where we're wrong."
+
+### 2:45–3:00 · WHO USES IT + CLOSE
+**Screen:** Footer: **Data by Coingecko API**. Then the repo/README.
+**Say:**
+> "Next week: Solana traders and treasuries sizing an exit before they buy, and AI trading agents that need a pre-trade safety check they can call. **A price tag is not a buyer.** Safaigiri. Data by CoinGecko API."
+
+---
+
+## Feature coverage (what the video proves)
+
+| Judge criterion | Where it lands | Time |
+|---|---|---|
+| Usefulness: "would someone use it next week?" | Problem hook, exit-before-buy, agent API close | 0:00, 2:45 |
+| CoinGecko data at work | Shields, Lab slider, megafilter chain, stocks | 0:15–2:00 |
+| Execution: works end to end | Live scan → verdicts → practice run | 2:00 |
+| Solana integration | Real token accounts, simulated close/burn, wallet signs | 2:00 |
+| Design and demo | Scope film, gravity well, heartbeat, grade D, flip cards | 0:00–2:30 |
+| Compliance | "Data by Coingecko API" shown + spoken at the end | 2:45 |
+
+## If you run long, cut in this order
+1. The trust beat (2:30–2:45), but keep one sentence on `VALIDATION.md`.
+2. The Spot-the-trap flip.
+3. TSLAx/SPYx names (keep NVDAx).
+**Never cut:** the $275 → "no buyer" moment, the megafilter chain, the practice run, the attribution line.
+
+## Do not say (not built)
+Wallet PnL / trade-history analytics, tokenized-stock peg drift, Jupiter safe-routing, Blinks, "GT Score", "mainnet proof" (unless you ran it). See `07-CLAIMS-LEDGER.md`.
+
+## Delivery
+- Start on the visual, no face-cam intro. Say the dollar figure and the percentage every time.
+- Pause 0.5 s after "no buyer" (twice). Smile-voice on the hook, flat and certain on numbers.
+- 1920×1080, zoom 100%, HUD dock collapsed (▲), sound effects off, notifications off. Voice live over the screen.
+- Practise twice with a timer; target 2:50, never above 3:00.
