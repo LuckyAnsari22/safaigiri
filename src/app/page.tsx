@@ -143,6 +143,7 @@ export default function Home() {
           </div>
 
           <ul className="pills mono" aria-label="Guarantees"><li>read-only</li><li>no keys</li><li>practice first</li></ul>
+          <p className="mono" style={{ margin: "10px 0 0", fontSize: 14 }}>No wallet handy? <Link href="/scout" style={{ fontWeight: 700 }}>See live hype vs reality →</Link> · <Link href="/demo" style={{ fontWeight: 700 }}>Run the 6 demo cases →</Link></p>
           <p className="one-token mono">tokens: {EXAMPLE_TOKENS.map(([n, m]) => <Link key={m} href={`/token/${m}`}>{n}</Link>)}</p>
         </div>
 
