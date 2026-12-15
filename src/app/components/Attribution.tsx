@@ -3,6 +3,8 @@ export function Attribution({ className = "muted" }: { className?: string }) {
   return (
     <span className={className} style={{ fontSize: 12 }}>
       <a href="https://www.coingecko.com/en/api?utm_source=safaigiri&utm_medium=referral" target="_blank" rel="noreferrer">Data by Coingecko API</a>
+      <span aria-hidden="true"> · </span>
+      <a href="https://www.geckoterminal.com" target="_blank" rel="noreferrer">On-chain data provided by GeckoTerminal</a>
     </span>
   );
 }

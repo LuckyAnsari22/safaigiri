@@ -15,6 +15,7 @@ Status as of 15 Dec 2026 (re-run the commands before submitting).
 | Live demo link | PASS | https://safaigiri.vercel.app |
 | Demo video ≤ 3:00, public link | TODO (you) | see `03-RECORDING-RUNBOOK.md` |
 | No mock-ups presented as real | PASS | sample wallet is labelled SIMULATED; video uses live data; fixtures are labelled `source: fixture` in the UI |
+| Attribution follows the guide (approved wording, linked, near the data, no partnership claims) | PASS | `Attribution.tsx`; `grep -ri "official partner\|endorsed by" src README.md` → nothing |
 | Not a Builder Kit recipe with a new skin | PASS | engine, validation, tx builder are original |
 | One project, one track | PASS | enter Trading only |
 | Seed phrase / private key never requested | PASS | no code path asks for one |

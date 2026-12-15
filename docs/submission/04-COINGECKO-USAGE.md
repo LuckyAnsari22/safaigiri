@@ -27,6 +27,7 @@ Wallet entry point: `/onchain/wallets/{address}/balances?networks=solana` (price
 |---|---|---|
 | `/onchain/pools/megafilter` (Analyst plan) | `/scout` "pumping tokens" (24h ≥ +20%, reserve ≥ $3k, volume ≥ $20k, sorted by volume, `include=base_token`) | `src/app/api/scout/route.ts` |
 | `/onchain/search/pools` | `/scout` "tokenized stocks" (NVDAx, TSLAx, SPYx, AAPLx on Solana) | same |
+| `/onchain/wallets/{address}/pnl`, `/onchain/networks/solana/wallets/{address}/trades` | Wallet record: realized vs paper PnL, top tokens, recent swaps | `src/app/api/wallet-record/route.ts` |
 | `/onchain/wallets/{address}/balances` | Wallet scan, priced holdings | `src/lib/coingecko.ts` |
 | `/onchain/networks/solana/tokens/{mint}/pools` | Reserves and DEX mix → exit model, gravity well, X-ray "pool depth" | `src/lib/exitdata.ts` |
 | `/onchain/simple/networks/solana/token_price/{mint}` | Reference price | `src/lib/exitdata.ts` |
@@ -34,7 +35,7 @@ Wallet entry point: `/onchain/wallets/{address}/balances?networks=solana` (price
 | `/onchain/networks/solana/tokens/{mint}/top_holders` | Whale spread → X-ray shield 2 | same |
 | `/onchain/networks/solana/tokens/{mint}/trades`, `/pools/{pool}/trades` | Sell pressure → shield 4; one-wallet wash-trade rule | same |
 
-Not used (so we do not claim them): `/onchain/wallets/*` PnL or trade history, GT Score fields, webhooks, websockets.
+Not used (so we do not claim them): wallet transfers, GT Score fields, RWA reference-price endpoints, webhooks, websockets.
 
 ## Why CoinGecko, specifically
 
@@ -46,7 +47,7 @@ The exit model, the verdict rules, the shield thresholds, the grades (S 8 · A 7
 
 ## Attribution
 
-"Data by Coingecko API" (with link to https://www.coingecko.com/en/api) appears in the footer of every page that shows market or onchain data: `src/app/components/Attribution.tsx`. GeckoTerminal is credited as the pool-data source.
+"Data by Coingecko API" (linked to https://www.coingecko.com/en/api with `utm_source=safaigiri&utm_medium=referral`) and "On-chain data provided by GeckoTerminal" (the guide's approved wording for onchain data) appear in the footer of every page that shows market or onchain data: `src/app/components/Attribution.tsx`. GeckoTerminal is credited as the pool-data source.
 
 ## Cost control
 

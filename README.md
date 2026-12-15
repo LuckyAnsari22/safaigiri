@@ -61,6 +61,7 @@ All market data comes from the CoinGecko Onchain (GeckoTerminal) API, server sid
 |---|---|
 | `/onchain/pools/megafilter` (Analyst) | **Hype vs reality scout** (`/scout`): Solana pools up 20%+ in 24h with real volume, each re-priced for a $1,000 sale |
 | `/onchain/search/pools` | Tokenized stocks on Solana (NVDAx, TSLAx, SPYx, AAPLx) run through the same exit engine |
+| `/onchain/wallets/{address}/pnl`, `/onchain/networks/solana/wallets/{address}/trades` | **Wallet record**: realized vs paper PnL and recent swaps, shown above the verdicts |
 | `/onchain/wallets/{address}/balances?networks=solana` | Priced view of the wallet (price, value per token) |
 | `/onchain/networks/solana/tokens/{mint}/pools` | Pool reserves, DEX, fee, 24h volume and trades, pool age: the inputs of the exit model |
 | `/onchain/simple/networks/solana/token_price/{mint}` | Token price used as the model's reference |

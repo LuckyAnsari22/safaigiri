@@ -11,5 +11,6 @@ Everything needed for the CoinGecko × Superteam **Long Tail** hackathon (Earn).
 | [`05-PITCH-AND-QA.md`](05-PITCH-AND-QA.md) | The business thesis and answers to the hard questions | Pitch, comments, follow-ups |
 | [`06-COMPLIANCE-CHECKLIST.md`](06-COMPLIANCE-CHECKLIST.md) | Disqualification traps, each with a pass/fail | Last hour |
 | [`07-CLAIMS-LEDGER.md`](07-CLAIMS-LEDGER.md) | What you may say, and what you must not | Always |
+| [`08-BUILD-IN-PUBLIC.md`](08-BUILD-IN-PUBLIC.md) | X posts tagging @coingecko_api and @superteam (the listing asks for them) | Before submitting |
 
 Live app: https://safaigiri.vercel.app · Repo: https://github.com/LuckyAnsari22/safaigiri

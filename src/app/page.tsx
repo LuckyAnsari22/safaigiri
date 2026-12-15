@@ -23,6 +23,7 @@ import { useGame } from "./game/GameProvider";
 import { GhostBar, Objectives, ScanTerminal } from "./components/hud/Hud";
 import { sampleScan } from "@/lib/sample";
 import { SpotTheTrap } from "./components/SpotTheTrap";
+import { WalletRecord } from "./components/WalletRecord";
 import { SceneVideo } from "./components/SceneVideo";
 
 // The wallet button renders differently on server and client: load it client-side only.
@@ -183,6 +184,8 @@ export default function Home() {
             </details>
             <p className="muted mono" style={{ fontSize: 12 }}>rent read from each account on chain · {res.summary.total} tokens · {res.source === "sample" ? "made-up sample, no live data" : <Attribution />}</p>
           </div>
+
+          {res.source === "live" && res.wallet && <WalletRecord wallet={res.wallet} />}
 
           {GROUPS.map((g) => {
             const rows = res.rows.filter((r) => r.decision.verdict === g.v);

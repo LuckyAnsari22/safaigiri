@@ -24,7 +24,7 @@
 ### 0:55–1:35 · SCALE: THE CHAINED ANALYST PIPELINE
 **Screen:** `/scout` → **Scan pumping tokens**. Table fills: *24h %, market cap, pool reserve, Sell $1,000 returns, Lost*. Stop the cursor on a *no buyer* row [HAMX +837%].
 **Say:**
-> "One token is a story. Now the whole market, live. We chain CoinGecko's Analyst API: **megafilter** finds every Solana pool pumping over twenty percent with real volume. Then per token: **pools, price, creator authorities, top holders and trade flow**. Our model prices a one-thousand-dollar exit.
+> "One token is a story. Now the whole market, live. We chain CoinGecko's Analyst API: **megafilter** finds every Solana pool pumping over twenty percent with real volume. Then per token: **pools, price, creator authorities, top holders and trade flow**, plus the wallet's own PnL and trades. Our model prices a one-thousand-dollar exit.
 > Left side, hype. Right side, reality. [HAMX] is up [eight hundred and thirty-seven] percent, and **there is no buyer**. That's four indexers' worth of data, from one key."
 
 ### 1:35–2:00 · REAL TOKENIZED STOCKS
@@ -33,9 +33,9 @@
 > "Same engine, Wall Street tokens, live: NVDAx, TSLAx, SPYx. A **fifty-thousand-dollar** NVDAx sale loses about **three percent**. Deep pools. Pass. Same rules, so you can see which token you can leave, and which one is a trap."
 
 ### 2:00–2:30 · ACTION ON SOLANA (not read-only)
-**Screen:** Home → paste `CVMoX6Hj…` (public wallet) → **Scan wallet** → verdict chips (close / exit / keep) → **Practice run (nothing is signed)** → simulated transactions + SOL reclaimed. Brief cut to **Spot the trap** (flip two cards) as a one-second gamified beat.
+**Screen:** Home → paste `CVMoX6Hj…` (public wallet) → **Scan wallet** → **Wallet record** tiles (realized vs paper PnL from CoinGecko's wallet PnL endpoint) → verdict chips (close / exit / keep) → **Practice run (nothing is signed)** → simulated transactions + SOL reclaimed. Brief cut to **Spot the trap** (flip two cards) as a one-second gamified beat.
 **Say:**
-> "Warnings are cheap, so we act. This real wallet has twenty-one token accounts. Eighteen are empty. Safaigiri builds the close-account transactions and **simulates them on the live chain**. Your wallet signs; we never see a key. Hard rules: nothing over twenty-five dollars, never SOL or USDC, unpriced burns need a second confirmation. One click: rent back."
+> "Here is that wallet's CoinGecko record: **realized profit, plus four thousand nine hundred ninety-one dollars. Paper loss, minus three thousand eight hundred.** Paper again. Warnings are cheap, so we act. This real wallet has twenty-one token accounts. Eighteen are empty. Safaigiri builds the close-account transactions and **simulates them on the live chain**. Your wallet signs; we never see a key. Hard rules: nothing over twenty-five dollars, never SOL or USDC, unpriced burns need a second confirmation. One click: rent back."
 
 ### 2:30–2:45 · TRUST
 **Screen:** `VALIDATION.md` on GitHub (the error table), then back.
@@ -67,7 +67,7 @@
 **Never cut:** the $275 → "no buyer" moment, the megafilter chain, the practice run, the attribution line.
 
 ## Do not say (not built)
-Wallet PnL / trade-history analytics, tokenized-stock peg drift, Jupiter safe-routing, Blinks, "GT Score", "mainnet proof" (unless you ran it). See `07-CLAIMS-LEDGER.md`.
+Execution-quality (fill vs market) analytics, cross-wallet tracing, tokenized-stock peg drift, Jupiter safe-routing, Blinks, "GT Score", "mainnet proof" (unless you ran it). See `07-CLAIMS-LEDGER.md`.
 
 ## Delivery
 - Start on the visual, no face-cam intro. Say the dollar figure and the percentage every time.
