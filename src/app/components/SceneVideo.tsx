@@ -46,7 +46,7 @@ export function SceneVideo({ name, label, className = "", loop = true, rounded =
       const v = vid.current;
       if (!v) return;
       if (e.isIntersecting) { if (!quiet) attempt(); } else v.pause();
-    }, { rootMargin: "200px", threshold: 0.1 });
+    }, { rootMargin: "80px", threshold: 0.25 });
     io.observe(box.current);
     return () => io.disconnect();
   }, [attempt, quiet]);
@@ -69,7 +69,7 @@ export function SceneVideo({ name, label, className = "", loop = true, rounded =
       {near && !failed && (
         <video
           ref={(el) => { vid.current = el; if (el) { el.muted = true; el.defaultMuted = true; } }}
-          src={`/assets/video/${name}.mp4`} poster={poster} muted loop={loop} playsInline preload="auto" autoPlay={!quiet}
+          src={`/assets/video/${name}.mp4`} poster={poster} muted loop={loop} playsInline preload="metadata" autoPlay={!quiet}
           aria-hidden="true" tabIndex={-1} width={1280} height={720}
           onCanPlay={() => { if (!quiet) attempt(); }}
           onPlaying={() => { setPlaying(true); setNeedsTap(false); }}
