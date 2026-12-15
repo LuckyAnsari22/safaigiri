@@ -10,7 +10,7 @@ Status as of 15 Dec 2026 (re-run the commands before submitting).
 | `.env.example` has no real values | PASS | open it; every value blank or a public URL |
 | "Data by Coingecko API" on every data screen | PASS | footer of `/`, `/token/*`, `/scout`, `/demo`; scope film also shows it |
 | README: setup, "How Coingecko API is used", "How Solana is used" | PASS | `README.md` |
-| README: 2–4 screenshots/GIFs | CHECK | `docs/screens/*.jpg`; retake after final UI (instructions below) |
+| README: 2–4 screenshots/GIFs | PASS | `docs/screens/` (4 images, retaken 15 Dec from the live site) |
 | README: what was built from 1 Dec | PASS | "Built during the hackathon" |
 | Live demo link | PASS | https://safaigiri.vercel.app |
 | Demo video ≤ 3:00, public link | TODO (you) | see `03-RECORDING-RUNBOOK.md` |

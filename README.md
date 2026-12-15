@@ -20,8 +20,8 @@ Built for the Long Tail hackathon (Trading & Financial Markets track). Team: Luc
 ## Screenshots
 
 ![Front page](docs/screens/01-front.jpg)
-![A wallet scan: health gauge and summary tiles](docs/screens/02-verdicts.jpg)
-![Liquidity Lab: size versus what you get back](docs/screens/03-lab.jpg)
+![Hype vs reality scout: CoinGecko megafilter pumps next to what a $1,000 sale returns](docs/screens/02-scout.jpg)
+![X-ray shields and survival grade for a real token](docs/screens/03-xray.jpg)
 ![Archive HUD: missions, badges, field guide and settings](docs/screens/04-passbook.jpg)
 
 ## The experience
