@@ -48,3 +48,8 @@ Do **not** burn anything you care about. Never paste a seed phrase or private ke
 1. Upload; set visibility so anyone with the link can watch; open the link in a private window.
 2. Paste the link into README (links table) and into the Earn form.
 3. Submit on Earn **before 23:59 UTC** (aim for 20:00 UTC to leave buffer). See `01-EARN-FORM-ANSWERS.md`.
+
+## F. Script v2 additions to the shot list
+- Shot 2 now also includes scrolling to the **Liquidity Lab** on the same token page (gravity well + heartbeat react to the slider).
+- Shot 5 ends with one second of **Spot the trap** (home page, below "How it works").
+- New shot 5b (15 s): open `VALIDATION.md` on GitHub, scroll to the "By trade size" table.
