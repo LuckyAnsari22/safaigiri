@@ -52,5 +52,5 @@ export function sampleScan(): ScanResult {
     if (r.decision.verdict === "exit") estSellUsd += r.decision.estExitUsd ?? 0;
     if (r.estimate?.refusal) refused++;
   }
-  return { wallet: SAMPLE_WALLET, scannedAt: new Date().toISOString(), rows, summary: { total: rows.length, byVerdict, reclaimableLamports, estSellUsd, refused }, source: "sample", cluster: "devnet" };
+  return { wallet: SAMPLE_WALLET, scannedAt: new Date().toISOString(), rows, summary: { total: rows.length, byVerdict, reclaimableLamports, estSellUsd, refused, marketDataSkipped: 0, marketDataFailed: 0 }, source: "sample", cluster: "devnet" };
 }

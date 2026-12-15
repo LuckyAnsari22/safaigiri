@@ -113,7 +113,7 @@ export function Objectives() {
   const done = QUESTS.filter((q) => state.counts[q.ev] > 0).length;
   const next = QUESTS.find((q) => state.counts[q.ev] === 0);
   return (
-    <button className="objectives mono" onClick={() => openHud("missions")} aria-label={`Objectives: ${done} of ${QUESTS.length} complete. Open the mission log.`}>
+    <button className="objectives mono" onClick={() => openHud("missions")}>
       <span className="obj-label">OBJECTIVES</span>
       <span className="obj-dots" aria-hidden>{QUESTS.map((q) => <i key={q.file} className={state.counts[q.ev] > 0 ? "on" : ""} />)}</span>
       <span>{done}/{QUESTS.length}</span>

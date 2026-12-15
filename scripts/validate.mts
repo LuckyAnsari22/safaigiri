@@ -41,7 +41,7 @@ async function jupiterOut(mint: string, decimals: number, priceUsd: number, size
     const res = await fetch(url);
     if (res.status === 429) { await sleep(2000 * (i + 1)); continue; }
     if (!res.ok) return null;
-    const j: any = await res.json();
+    const j: { outAmount?: string | number; routePlan?: unknown[] } = await res.json();
     if (!j.outAmount) return null;
     return { usd: Number(j.outAmount) / 1e6, hops: (j.routePlan ?? []).length };
   }

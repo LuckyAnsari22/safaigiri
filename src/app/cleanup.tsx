@@ -23,6 +23,7 @@ type Row = ScanResult["rows"][number];
 interface Review {
   txs: Transaction[];
   sims: SimResult[];
+  simulation: "local" | "rpc";
   items: (CleanupItem & { symbol: string })[];
   expectedNet: number;
   balanceBefore: number;
@@ -112,7 +113,7 @@ export function Cleanup({ res }: { res: ScanResult }) {
         const rent = items.reduce((s, i) => s + i.lamports, 0);
         award("practice_run"); if (items.some((i) => i.action === "close")) award("practice_run_with_close");
         const n = Math.ceil(items.length / 8);
-        setReview({ txs: [], sims: [{ ok: true, error: null, unitsConsumed: null, logs: [] }], items, rehearsal: true, txCount: n, expectedNet: rent - FEE_PER_TX_LAMPORTS * n, balanceBefore: 0 });
+        setReview({ txs: [], sims: [], simulation: "local", items, rehearsal: true, txCount: n, expectedNet: rent - FEE_PER_TX_LAMPORTS * n, balanceBefore: 0 });
         return;
       }
       const owner = publicKey ?? new PublicKey(res.wallet); // a practice run needs no wallet at all
@@ -121,7 +122,7 @@ export function Cleanup({ res }: { res: ScanResult }) {
       const rent = items.reduce((s, i) => s + i.lamports, 0);
       if (rehearsal) { award("practice_run"); if (items.some((i) => i.action === "close")) award("practice_run_with_close"); }
       setReview({
-        txs, sims, items, rehearsal, txCount: txs.length,
+        txs, sims, simulation: "rpc", items, rehearsal, txCount: txs.length,
         expectedNet: rent - FEE_PER_TX_LAMPORTS * txs.length,
         balanceBefore: await connection.getBalance(owner, "confirmed"),
       });
@@ -198,7 +199,7 @@ export function Cleanup({ res }: { res: ScanResult }) {
   }
 
   if (actionable.length === 0) return <p className="card">Nothing to close or burn in this wallet.</p>;
-  const allOk = review?.sims.every((s) => s.ok) ?? false;
+  const allOk = review ? review.simulation === "local" || review.sims.every((s) => s.ok) : false;
   const burnCount = review?.items.filter((i) => i.action === "burn" && i.amountRaw !== "0").length ?? 0;
   const canSign = !!review && !review.rehearsal && allOk && mine && !demo;
 
@@ -270,7 +271,7 @@ export function Cleanup({ res }: { res: ScanResult }) {
             </tbody>
           </table>
           <p style={{ marginTop: 8 }}>
-            Simulation: {allOk ? <strong style={{ color: "var(--green)" }}>all passed</strong> : <strong style={{ color: "var(--red)" }}>FAILED, do not send</strong>}
+            {review.simulation === "local" ? <>Chain simulation: <strong>not run</strong> (sample walkthrough; no RPC request)</> : <>Simulation: {allOk ? <strong style={{ color: "var(--green)" }}>all passed</strong> : <strong style={{ color: "var(--red)" }}>FAILED, do not send</strong>}</>}
           </p>
           {!allOk && <pre className="mono" style={{ fontSize: 12, whiteSpace: "pre-wrap" }}>{review.sims.filter((s) => !s.ok).map((s) => s.error).join("\n")}</pre>}
 

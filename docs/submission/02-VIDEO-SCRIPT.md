@@ -1,76 +1,79 @@
-# 3-minute demo video: script (v2, synced to the live build)
+# Three-Minute Demo Script
 
-**Title (YouTube/Loom):** *Safaigiri: a price tag is not a buyer. See what a Solana token really sells for, powered by CoinGecko's Analyst onchain API.*
+**Title:** *The Wallet Says $300. The Pool Says Otherwise.*
 
-**Structure (a pitch, not a tour):** Problem → Insight → Proof (3 live demos) → Action on Solana → Why CoinGecko → Business → Call to action. Every spoken line is matched to a screen that exists in https://safaigiri.vercel.app. Read live numbers off the screen; the numbers in [brackets] are 15 Dec examples.
+**Core reveal:** Same token, two intended sale sizes. The smaller size gets an estimate; the larger one gets a refusal. The model is useful because it knows when the data stops being enough.
 
-**Rules for the voice:** one idea per sentence. Say the number, then the consequence. No filler ("so basically", "um"), no apologies, no hedges on what is built. Pace ~140 wpm. Total spoken: ~410 words.
+**Style:** Start with the result, not a greeting. Cut on the change in sale size. Use restrained sound: one low click on the estimate, silence on the refusal. Keep labels and source status on screen. No fake numbers, cursor circling, or dramatic market claims.
 
----
+**Timing:** Target 2:45. Hard stop at 3:00. Say "estimate," not "quote" or "fill." Read live values from the page during the take.
 
-## Run sheet (time · screen · say)
+## Exact Shot List
 
-### 0:00–0:15 · PROBLEM + HOOK
-**Screen:** Fresh load of the site. The sniper-scope film hops across thousands of dots, red `[REJECTED]` labels, locks on the target: *TARGET LOCKED · JUP · $5,000 sale returns $4,963 · live*. (Clear `safaigiri.booted` first.)
+### 0:00–0:20 | Cold open: break the price illusion
+**Show:** `/demo`, case D already loaded. Crop tight to the position size, estimated return, and source label. Hold the chart value for one beat, then reveal the returned estimate. Add a simple edit caption: **SPOT VALUE ≠ EXIT VALUE**. Do not cover the page's live/recorded label.
+
 **Say:**
-> "Your Solana wallet says your token is worth a number. That number assumes someone will pay it. On the long tail, nobody does. Wallets show price. We show **what a sale actually returns**."
+> "The screen says three hundred dollars. But can the pool pay three hundred dollars back? Safaigiri checks the sale size against the market instead of trusting the wallet's spot-price math."
 
-### 0:15–0:55 · THE GAP (one token, side by side)
-**Screen:** `/token/A3H3…` (pat). Top: price and pools (the surface). Scroll to **X-ray shields**: *Whale trap · top 10 hold 64%*, *Puddle · $6.7k pool depth*, *Leaning sell · 54%*, *Unbreakable · mint and freeze gone*, **grade D**. Then **Liquidity Lab**: drag the slider $100 → $300 → $2,000. The **gravity well** ship spirals in; the **heartbeat** goes jagged; at $2,000 the card reads *We will not guess*.
+Read the exact estimate shown. If it says recorded snapshot, say so aloud.
+
+### 0:20–0:48 | Same mint. Bigger order. No guess.
+**Show:** Case E for the same mint. Cut directly from D to E. Put **SAME TOKEN / LARGER SALE** in a small edit caption. Hold on the refusal reason for two seconds; let the silence do the work.
+
 **Say:**
-> "Here's a real token. On the surface: a price, twenty pools, over a thousand holders. All accurate CoinGecko data. Now the reality. Four shields: the creator can't rug it. But ten wallets own **sixty-four percent**, and only about **six thousand seven hundred dollars** of pool is deep enough to sell into.
-> Sell **three hundred dollars**: you get **$275**. Sell **two thousand**: **no buyer**. The engine says, 'We will not guess.' Paper value versus cash you can actually take out."
+> "Same token. A larger sale. Now the model refuses. It will not turn thin pool data into a confident-looking number. That is the point: a token can have a price and still have no reliable exit at your size."
 
-### 0:55–1:35 · SCALE: THE CHAINED ANALYST PIPELINE
-**Screen:** `/scout` → **Scan pumping tokens**. Table fills: *24h %, market cap, pool reserve, Sell $1,000 returns, Lost*. Stop the cursor on a *no buyer* row [HAMX +837%].
+### 0:48–1:15 | Let the viewer inspect the evidence
+**Show:** Open the case token page. Move the Exit Check slider between two sizes. Pause on the pool depth and timestamp, then open **Why this verdict?** Show the CoinGecko attribution in frame.
+
 **Say:**
-> "One token is a story. Now the whole market, live. We chain CoinGecko's Analyst API: **megafilter** finds every Solana pool pumping over twenty percent with real volume. Then per token: **pools, price, creator authorities, top holders and trade flow**, plus the wallet's own PnL and trades. Our model prices a one-thousand-dollar exit.
-> Left side, hype. Right side, reality. [HAMX] is up [eight hundred and thirty-seven] percent, and **there is no buyer**. That's four indexers' worth of data, from one key."
+> "CoinGecko provides the onchain pool and price data. Our model applies the size-impact calculation and the refusal rules. Here are the inputs, the timestamp, and the estimate. It is not a Jupiter quote and it cannot guarantee a fill."
 
-### 1:35–2:00 · REAL TOKENIZED STOCKS
-**Screen:** **Scan tokenized stocks** → rows NVDAx, TSLAx, SPYx, QQQx. Open NVDAx, slider to $50,000 [≈3% lost].
+### 1:15–1:38 | Zoom out to the market
+**Show:** `/scout` → **Scan pumping tokens**. Let the table populate on camera. Pick one row that is readable at recording time; show its current pool reserve beside its estimated exit. Don't rely on a memorized ticker or percentage.
+
 **Say:**
-> "Same engine, Wall Street tokens, live: NVDAx, TSLAx, SPYx. A **fifty-thousand-dollar** NVDAx sale loses about **three percent**. Deep pools. Pass. Same rules, so you can see which token you can leave, and which one is a trap."
+> "This isn't only one token. CoinGecko helps surface active Solana pools; Safaigiri puts a chosen sale size beside the pool evidence. The chart is the beginning of the question, not the answer."
 
-### 2:00–2:30 · ACTION ON SOLANA (not read-only)
-**Screen:** Home → paste `CVMoX6Hj…` (public wallet) → **Scan wallet** → **Wallet record** tiles (realized vs paper PnL from CoinGecko's wallet PnL endpoint) → verdict chips (close / exit / keep) → **Practice run (nothing is signed)** → simulated transactions + SOL reclaimed. Brief cut to **Spot the trap** (flip two cards) as a one-second gamified beat.
+If the API is down, use a clearly labelled snapshot or skip this shot. Never call a snapshot live.
+
+### 1:38–2:08 | Solana, with the safety steps visible
+**Show:** Use a wallet you own or have permission to inspect. Show the scan result and exact rent read from chain. Click **Practice run**; show the RPC simulation result and the transaction review. Stop before signing. Keep the address shortened or blurred in the edit. Never show a seed phrase, private key, or wallet approval popup.
+
 **Say:**
-> "Here is that wallet's CoinGecko record: **realized profit, plus four thousand nine hundred ninety-one dollars. Paper loss, minus three thousand eight hundred.** Paper again. Warnings are cheap, so we act. This real wallet has twenty-one token accounts. Eighteen are empty. Safaigiri builds the close-account transactions and **simulates them on the live chain**. Your wallet signs; we never see a key. Hard rules: nothing over twenty-five dollars, never SOL or USDC, unpriced burns need a second confirmation. One click: rent back."
+> "The wallet scan reads token accounts and rent from Solana. For a live wallet, Safaigiri builds the cleanup transaction, simulates it, and checks the accounts again before asking for a signature. This is the practice checkpoint. Nothing is signed here."
 
-### 2:30–2:45 · TRUST
-**Screen:** `VALIDATION.md` on GitHub (the error table), then back.
+**No-authorized-wallet fallback:** use **Play sample**. Keep **SIMULATED** and **Chain simulation: not run** visible. Say: "These holdings are made up. This is a local walkthrough; it does not call Solana RPC." Do not narrate it as chain execution.
+
+### 2:08–2:34 | Prove the model, show the caveat
+**Show:** Open `VALIDATION.md` to the size table, then the refusal-rate section. Use a gentle zoom; do not scroll too fast to read.
+
 **Say:**
-> "And the numbers are tested: against live Jupiter quotes, median error is **zero point one points at a thousand dollars, half a point at ten thousand.** We published where we're wrong."
+> "We compared a frozen-rules sample with Jupiter's indicative quotes: median absolute error was zero point one percentage points at one thousand dollars and half a point at ten thousand. We publish the misses and refusal rate too. These are snapshot estimates, not executed trades or a promise of future accuracy."
 
-### 2:45–3:00 · WHO USES IT + CLOSE
-**Screen:** Footer: **Data by Coingecko API**. Then the repo/README.
+### 2:34–2:50 | Close with the user problem
+**Show:** Return to the app with **Data by Coingecko API** visible. Finish on the repo name and preview/live URL for two seconds.
+
 **Say:**
-> "Next week: Solana traders and treasuries sizing an exit before they buy, and AI trading agents that need a pre-trade safety check they can call. **A price tag is not a buyer.** Safaigiri. Data by CoinGecko API."
+> "For a Solana trader, the question is simple: can this pool support my exit size? Safaigiri shows the evidence, estimates what it can, and refuses to bluff. A price tag is not a buyer."
 
----
+### 2:50–3:00 | Buffer
+Leave a clean final frame with the app URL and public repository. Do not add a new claim or rush extra narration into the last seconds.
 
-## Feature coverage (what the video proves)
+## Prep and Capture
 
-| Judge criterion | Where it lands | Time |
-|---|---|---|
-| Usefulness: "would someone use it next week?" | Problem hook, exit-before-buy, agent API close | 0:00, 2:45 |
-| CoinGecko data at work | Shields, Lab slider, megafilter chain, stocks | 0:15–2:00 |
-| Execution: works end to end | Live scan → verdicts → practice run | 2:00 |
-| Solana integration | Real token accounts, simulated close/burn, wallet signs | 2:00 |
-| Design and demo | Scope film, gravity well, heartbeat, grade D, flip cards | 0:00–2:30 |
-| Compliance | "Data by Coingecko API" shown + spoken at the end | 2:45 |
+- Warm `/demo` cases D and E, `/scout`, and the token page before recording. Confirm whether each is live or a fixture.
+- Record one clean take of the main sequence and one backup. Use screen capture at 1080p, readable zoom, notifications off, mic close, and captions for narration.
+- Make the reveal legible on a phone-sized player: large estimate/refusal captions, no tiny API text, no rapid scrolling.
+- Keep the source label and CoinGecko attribution visible whenever market data is shown.
+- Use a wallet only with authorization. Mainnet is not required; do not sign a transaction solely for the video.
+- Upload so judges can view without signing in, test the video link in a private window, and verify duration is under three minutes.
 
-## If you run long, cut in this order
-1. The trust beat (2:30–2:45), but keep one sentence on `VALIDATION.md`.
-2. The Spot-the-trap flip.
-3. TSLAx/SPYx names (keep NVDAx).
-**Never cut:** the $275 → "no buyer" moment, the megafilter chain, the practice run, the attribution line.
+## Cut Order If It Runs Long
 
-## Do not say (not built)
-Execution-quality (fill vs market) analytics, cross-wallet tracing, tokenized-stock peg drift, Jupiter safe-routing, Blinks, "GT Score", "mainnet proof" (unless you ran it). See `07-CLAIMS-LEDGER.md`.
+Trim the scout shot first, then shorten the validation shot to one sentence. Keep the same-token estimate/refusal reveal, CoinGecko attribution, and accurate Solana/sample disclosure.
 
-## Delivery
-- Start on the visual, no face-cam intro. Say the dollar figure and the percentage every time.
-- Pause 0.5 s after "no buyer" (twice). Smile-voice on the hook, flat and certain on numbers.
-- 1920×1080, zoom 100%, HUD dock collapsed (▲), sound effects off, notifications off. Voice live over the screen.
-- Practise twice with a timer; target 2:50, never above 3:00.
+## Claims to Avoid
+
+Do not call an estimate a quote, fill, guaranteed exit, or profit. Do not claim mainnet proof, a paid agent API, automatic Jupiter routing, execution-quality analysis, or tokenized-stock premium tracking unless the implemented feature is actually demonstrated. See `07-CLAIMS-LEDGER.md`.

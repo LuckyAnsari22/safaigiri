@@ -15,7 +15,7 @@ export const DEMO_CASES: DemoCase[] = [
   { id: "C", title: "Day-old pool", why: "A new pool prices fine until you try to leave.", mint: "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump", sizeUsd: 20000, expect: { refuse: false, minHaircut: 0.05, maxHaircut: 0.15 } },
   { id: "D", title: "Small bag, thin pool", why: "Even $300 of it loses roughly a tenth on the way out.", mint: "A3H3i6NApqJhuW17dXV6jdfKcJPmrRdz9dyAufWBXqnD", sizeUsd: 300, expect: { refuse: false, minHaircut: 0.04, maxHaircut: 0.2 } },
   { id: "E", title: "Same token, bigger bag", why: "Seven times the size: there is no buyer that deep. We refuse to guess.", mint: "A3H3i6NApqJhuW17dXV6jdfKcJPmrRdz9dyAufWBXqnD", sizeUsd: 2000, expect: { refuse: true } },
-  { id: "F", title: "No usable market", why: "Listed, held, priced by someone, sellable by nobody.", mint: "7PS3hXEvq7qNJwC6oDUB941cjfkvqiw3MmeHf7isCxGP", sizeUsd: 1000, expect: { refuse: true } },
+  { id: "F", title: "No exit at this size", why: "A $1,000 sale exceeds the pool's safe estimate range, so we refuse.", mint: "7PS3hXEvq7qNJwC6oDUB941cjfkvqiw3MmeHf7isCxGP", sizeUsd: 1000, expect: { refuse: true } },
 ];
 
 export interface DemoOutcome { pass: boolean; label: string }

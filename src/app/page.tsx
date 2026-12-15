@@ -167,6 +167,7 @@ export default function Home() {
           {res.cluster === "devnet" && <p className="ok">Test network: no market, no prices. Test SOL only.</p>}
           {res.source === "sample" && <p className="warn"><strong className="mono">SIMULATED</strong> Made-up wallet, real rules. Nothing on chain; signing is off.</p>}
           {res.source === "fixture" && <p className="warn">Recorded snapshot from {new Date(res.scannedAt).toLocaleString()}. Live data needs an API key.</p>}
+          {((res.summary.marketDataSkipped ?? 0) > 0 || (res.summary.marketDataFailed ?? 0) > 0) && <p className="warn" role="status">{(res.summary.marketDataFailed ?? 0) > 0 && `Market lookup failed for ${res.summary.marketDataFailed} eligible tokens. `}{(res.summary.marketDataSkipped ?? 0) > 0 && `The 80-token lookup cap left ${res.summary.marketDataSkipped} eligible tokens unpriced. `}Affected tokens remain untouched.</p>}
           <ChapterHeader n={2} title="Scan result" blurb={`${res.rows.length} tokens`} />
           <div className="card">
             <div style={{ float: "right" }}><LangToggle /></div>

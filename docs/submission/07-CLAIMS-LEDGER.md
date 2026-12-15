@@ -14,7 +14,7 @@ The listing disqualifies "fabricated results" and "mock-ups without a working bu
 | The engine refuses to guess when no buyer exists ("We will not guess") | `pat` at $2,000, `VYN` at $1,000 |
 | Exit-estimate accuracy was tested against Jupiter quotes: median error 0.0 / 0.0 / 0.1 / 0.5 points at $10 / $100 / $1k / $10k; published weak spots included | `VALIDATION.md` |
 | Wallet record: CoinGecko's own realized PnL and unrealized ("paper") PnL per wallet and token, plus recent swaps, shown above the verdict cards | Home → scan a live wallet → "Wallet record" (`/onchain/wallets/{address}/pnl`, `/onchain/networks/solana/wallets/{address}/trades`) |
-| Cleanup is real Solana execution: close empty accounts, burn dust; transactions are built, **simulated**, re-checked, then signed by the user's own wallet; Safaigiri never sees keys | `src/lib/tx.ts`, practice run in the app |
+| For a live or recorded-wallet flow, cleanup transactions are built and RPC-simulated, then re-checked before the user's wallet can sign; Safaigiri never sees keys | `src/lib/tx.ts`, live/recorded-wallet practice run |
 | Hard guardrails: never touches positions ≥ $25, never SOL/USDC/USDT, wallet that signs = wallet scanned | `src/lib/verdict.ts`, tests |
 | Sells are handed to Jupiter with a prefilled link | `src/app/api/jupiter/route.ts` |
 
@@ -28,7 +28,7 @@ The listing disqualifies "fabricated results" and "mock-ups without a working bu
 | "Ghost Cartel / cross-wallet dump trace" | Needs wallet trade-history endpoints we don't use. | Skip it. |
 | "GT Score" | Not read by the app. | Skip it. We read mint/freeze authority and holder concentration. |
 | "51 million tokens" as a number you verified | Not verified in this repo. | "CoinGecko's index of millions of tokens" and keep the attribution. |
-| "Mainnet proof done" | Not done until you run it (see runbook, optional shot). | Show the practice-run simulation instead, which is real. |
+| "Mainnet proof done" | Not done until you run it (see runbook, optional shot). | Show a live/recorded-wallet RPC simulation only if it ran. The built-in sample is a local walkthrough, not a chain simulation. |
 | Any live number you did not just see on screen | Data drifts. | Read the number from the screen at record time. |
 
 ## Phrases that are exactly true

@@ -1,8 +1,8 @@
 # Safaigiri (सफ़ाईगिरी)
 
-**A price tag is not a buyer.** Paste a Solana wallet and Safaigiri works out what each token would really fetch if you sold today, after the pool moves against you, and tells you plainly when the honest answer is "we can't tell".
+**A price tag is not a buyer.** Paste a Solana wallet and Safaigiri estimates what each token might return at a chosen sale size, accounting for pool impact. When the data cannot support a reliable estimate, it says "we can't tell".
 
-Wallets show a number next to every token. They don't show whether anyone would pay it. On Solana's long tail, selling a few hundred dollars of a token with a "$10M market cap" can move the price by half, or fail outright because the issuer can freeze it. Safaigiri is built around that exit question first. For each token it gives one of five decisions (keep, sell, close, burn, or look closer) with the evidence behind it, then lets you act with your own wallet: practice run first, simulate, sign yourself, and check the receipt on chain.
+Wallets show a number next to every token. They don't show whether anyone would pay it. On Solana's long tail, selling a few hundred dollars of a token with a "$10M market cap" can move the price by half, or fail outright because the issuer can freeze it. Safaigiri is built around that exit question first. For each token it gives one of five decisions (keep, sell, close, burn, or look closer) with the evidence behind it. For a live wallet, cleanup can be reviewed and simulated before you decide whether to sign; the app never holds keys.
 
 **Honest scope:** what ships today is the exit estimate, the five decisions, rent recovery from empty token accounts, and the receipt check. Portfolio intelligence is direction, not a feature. No mainnet transaction has been run by the author yet; see Known limits in DOCUMENTATION.md.
 
@@ -11,7 +11,7 @@ Built for the Long Tail hackathon (Trading & Financial Markets track). Team: Luc
 | | |
 |---|---|
 | Live demo | https://safaigiri.vercel.app |
-| Demo video (3 min) | _add the public video link here_ |
+| Demo video (required, ≤3 min) | _Outstanding: add the public recording link before submitting_ |
 | Hype vs reality scout (megafilter) | https://safaigiri.vercel.app/scout |
 | 3-minute demo cases | https://safaigiri.vercel.app/demo |
 | Submission pack (script, form answers, claims) | [`docs/submission/`](docs/submission/README.md) |
@@ -32,7 +32,7 @@ Points are given only for learning and for safe steps, **never for selling, burn
 
 ## See it work in one minute
 
-Open **`/demo`**. It states the problem (the liquidity illusion), then runs six real test cases against the live CoinGecko data: a deep pool, a famous-but-thin token, a day-old pool, a small bag in a thin pool, the same token with a bigger bag (refused: no buyer that deep) and a token with no usable market (refused). Each case shows what the chart says next to what a sale returns, and passes or flags drift against an expected range. The page also carries the 3-minute recording script. Cases are real tokens with recorded snapshots in `fixtures/`, so they still run if the API is down (the result is then labelled "recorded snapshot").
+Open **`/demo`**. It states the problem (the liquidity illusion), then runs six real-token cases against live CoinGecko data or clearly labelled recorded snapshots: a deep pool, a famous-but-thin token, a day-old pool, a small bag in a thin pool, a larger sale that exceeds the pool's safe estimate range, and a $1,000 sale the model refuses to price. Each case shows what the chart says next to the estimate or refusal, and passes or flags drift against an expected range. The page also carries the 3-minute recording script. Snapshots in `fixtures/` keep the cases explorable when the API key is unavailable; those results are labelled "recorded snapshot".
 
 The site opens with a short sniper-scope film: a reticle hops across a blizzard of tokens while red labels reject almost all of them (illustrative, using the engine's real rule names), then snaps onto one target the moment a real request to our API resolves and prints what a $5,000 sale of it returns. It plays once per session, has a Skip button and is skipped under reduced motion.
 
@@ -124,7 +124,7 @@ Other commands: `npm test`, `npm run typecheck`, `npm run validate` then `npm ru
 
 Network: set `NEXT_PUBLIC_CLUSTER` to `mainnet-beta` (production default) or `devnet`. Devnet has no market, so the scan reads the chain only; the **Try the sample wallet** button works in every mode and needs no network.
 
-In demo mode every screen is labelled "Recorded snapshot" and signing is switched off; the practice run still builds and simulates real transactions.
+In demo mode market screens use labelled recorded snapshots and signing is switched off. The built-in sample wallet uses made-up holdings and a local walkthrough only; it does not make an RPC simulation request. A recorded wallet fixture's practice run builds and simulates the real transactions but cannot sign.
 
 ## Deploying
 

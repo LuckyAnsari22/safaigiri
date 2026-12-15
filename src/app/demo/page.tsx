@@ -15,10 +15,10 @@ const BEATS = [
 const SCRIPT = [
   ["0:00", "Opening film plays. Say: “Every wallet shows a price. Nobody shows the exit.”"],
   ["0:20", "Run case A, then B. Deep pool vs famous-but-thin: same $20,000, very different cost."],
-  ["0:55", "Run D, then E. $300 already loses about a tenth; $2,000 of the same token is refused. Open the lab and drag the slider."],
-  ["1:30", "Run F. A token with no usable market. “We do not guess.”"],
-  ["1:50", "Back on the home page, Play sample wallet. Show verdicts, then a practice cleanup."],
-  ["2:30", "Show the mainnet receipt, the Data by Coingecko API line and close: “A price tag is not a buyer.”"],
+  ["0:55", "Run D, then E. Read the current estimate and refusal reason. Open the lab and drag the slider."],
+  ["1:30", "Run F. The $1,000 sale is refused at this size. Read the reason; do not generalize beyond it."],
+  ["1:50", "Back on the home page, Play sample wallet. State that its cleanup walkthrough is local and does not run an RPC simulation."],
+  ["2:30", "Show the validation table, the Data by Coingecko API line and close. Do not imply a mainnet transaction was performed."],
 ];
 
 export default function Demo() {
@@ -31,7 +31,7 @@ export default function Demo() {
 
       <ol className="beats">
         {BEATS.map(([n, h, t]) => (
-          <li key={n}><span className="mono beat-n">{n}</span><h3>{h}</h3><p>{t}</p></li>
+          <li key={n}><span className="mono beat-n">{n}</span><h2>{h}</h2><p>{t}</p></li>
         ))}
       </ol>
 

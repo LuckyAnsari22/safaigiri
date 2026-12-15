@@ -22,7 +22,7 @@ Do this in order. Total prep: 20 minutes. Recording: 2–3 takes.
 | 2 | `/token/A3H3…` | Surface values + X-ray grade, then slider $300 → $2,000 | If live data drifted (pat now refused at $300), use the `/demo` case E; say the new numbers you see |
 | 3 | `/scout` → **Scan pumping tokens** | Table with 24h %, mcap, reserve, Lost % | If 429 (rate limit), wait 60 s. If a stale row, re-scan |
 | 4 | `/scout` → **Scan tokenized stocks** → open NVDAx → $50,000 | NVDAx loses ~3% | Use TSLAx or SPYx rows |
-| 5 | Home → paste `CVMoX6Hj…` → Scan → **Practice run** | Verdict chips, simulated close transactions, SOL reclaimed | Use the **Play sample wallet** button (`/?sample=1`); say "simulated sample wallet" on camera |
+| 5 | Home → scan a wallet you are authorized to inspect → **Practice run** | Verdict chips and RPC simulation results; nothing signed | Use **Play sample wallet** (`/?sample=1`) only as an explicitly simulated local walkthrough; say that no chain simulation ran |
 | 6 | Footer (Data by Coingecko API) → GitHub repo → README top | Attribution visible ≥ 1 s | n/a |
 
 ## C. Recording

@@ -120,8 +120,8 @@ export interface ExitData { token: EngineToken; pools: PoolInfo[] }
 /** Pools + price from CoinGecko; decimals, program, extensions and authorities read from the chain. */
 export async function fetchExitData(mint: string): Promise<ExitData> {
   const [poolsRaw, priceRaw, m] = await Promise.all([
-    cgGet(`/onchain/networks/solana/tokens/${mint}/pools`).catch(() => ({ data: [] })),
-    cgGet(`/onchain/simple/networks/solana/token_price/${mint}`).catch(() => null),
+    cgGet(`/onchain/networks/solana/tokens/${mint}/pools`),
+    cgGet(`/onchain/simple/networks/solana/token_price/${mint}`),
     rpcMint(mint).catch(() => null),
   ]);
   const pools = parsePools(mint, poolsRaw?.data ?? []);

@@ -7,7 +7,7 @@
 | Field | Answer |
 |---|---|
 | Project name | **Safaigiri** (सफ़ाईगिरी) |
-| One-liner | A price tag is not a buyer: Safaigiri shows what a Solana token would really return if you sold it today, and cleans up what can't be sold. |
+| One-liner | A price tag is not a buyer: Safaigiri estimates what a Solana token might return at a chosen sale size, then helps you review and clean up wallet dust. |
 | Live demo | https://safaigiri.vercel.app |
 | GitHub (public) | https://github.com/LuckyAnsari22/safaigiri |
 | Demo video (≤3 min) | **`<paste public link>`** |
@@ -15,7 +15,7 @@
 
 ## Role of the CoinGecko API (paste)
 
-> CoinGecko's Analyst onchain API is the product's data layer, not a decoration. A chain of calls runs per token: **`/onchain/pools/megafilter`** finds Solana pools that are pumping and trading; **`/tokens/{mint}/pools`** and **`token_price`** give reserve depth across DEXs; **`/info`** gives mint and freeze authority and holder count; **`/top_holders`** gives concentration (liquidity pools excluded); **`/trades`** gives which way recent flow leans; and **`/wallets/{address}/balances`** prices a whole wallet. Safaigiri's model turns those into one number: what a sale of a given size actually returns, or "we will not guess" when no buyer exists. Tokenized stocks (NVDAx, TSLAx, SPYx) run through the same pipeline. Without one unified API this would need four separate indexers. "Data by Coingecko API" is shown on every data page.
+> CoinGecko's Analyst onchain API is the product's data layer, not a decoration. A chain of calls runs per token: **`/onchain/pools/megafilter`** finds Solana pools with strong recent activity; **`/tokens/{mint}/pools`** and **`token_price`** give reserve depth across DEXs; **`/info`** gives mint and freeze authority and holder count; **`/top_holders`** gives concentration (liquidity pools excluded); **`/trades`** gives recent flow; and **`/wallets/{address}/balances`** prices a whole wallet. Safaigiri's model estimates what a sale might return at a chosen size, or says "we will not guess" when the available data is insufficient. Tokenized assets on Solana can be inspected with the same exit model. "Data by Coingecko API" is shown on every data page.
 
 ## How Solana is used (paste)
 
@@ -27,7 +27,7 @@
 
 ## Next-week utility (paste, 2 sentences)
 
-> Solana traders and treasuries sizing an exit before they buy a long-tail token, and AI trading agents that need a callable pre-trade safety check, will use it next week: every swap on a thin token starts with "can I get out?", and no wallet answers it. Safaigiri answers it with CoinGecko's pool depth, holder and creator data, and then acts on-chain to clean up what can't be sold.
+> Solana traders evaluating long-tail tokens can compare estimated exits at different sizes before deciding what to do. Safaigiri shows CoinGecko pool evidence and refuses estimates when the data is too weak; it does not guarantee a fill or automate trades.
 
 ## Before you press Submit
 

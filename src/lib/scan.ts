@@ -29,6 +29,8 @@ export interface ScanResult {
     reclaimableLamports: number;
     estSellUsd: number; // sum of OUR estimated exit values for "sell" rows
     refused: number; // rows where the engine said "we will not guess"
+    marketDataSkipped?: number;
+    marketDataFailed?: number;
   };
   source: "live" | "fixture" | "sample";
   cluster?: "devnet" | "mainnet-beta";
@@ -88,10 +90,11 @@ export async function scanWallet(wallet: string): Promise<ScanResult> {
 
   // Only look up market data for tokens that could be touched (cheap in API credits).
   const candidates = IS_DEVNET ? [] : [...holdings.values()]
-    .filter((h) => h.balance > 0 && (h.valueUsd === null || h.valueUsd < T.protectedMinUsd))
-    .slice(0, MAX_CANDIDATES);
+    .filter((h) => h.balance > 0 && (h.valueUsd === null || h.valueUsd < T.protectedMinUsd));
+  const marketDataCandidates = candidates.slice(0, MAX_CANDIDATES);
   const looked = new Map<string, { token: TokenView; estimate: ReturnType<typeof estimateExit> }>();
-  await pool(candidates, 5, async (h) => {
+  let marketDataFailed = 0;
+  await pool(marketDataCandidates, 5, async (h) => {
     try {
       const d = await fetchExitData(h.address);
       const value = h.valueUsd ?? (d.token.priceUsd ? d.token.priceUsd * h.balance : null);
@@ -102,7 +105,7 @@ export async function scanWallet(wallet: string): Promise<ScanResult> {
         estimate,
         token: { priceUsd: d.token.priceUsd, freezeAuthority: d.token.freezeAuthority, extensions: d.token.extensions, liquidityUsd: best, poolCount: d.pools.length },
       });
-    } catch { /* leave it out: the verdict falls back to "no data, keep" */ }
+    } catch { marketDataFailed++; }
   });
 
   const rows = [...holdings.values()].map((holding) => {
@@ -128,7 +131,10 @@ export async function scanWallet(wallet: string): Promise<ScanResult> {
     wallet,
     scannedAt: new Date().toISOString(),
     rows,
-    summary: { total: rows.length, byVerdict, reclaimableLamports, estSellUsd, refused },
+    summary: {
+      total: rows.length, byVerdict, reclaimableLamports, estSellUsd, refused,
+      marketDataSkipped: candidates.length - marketDataCandidates.length, marketDataFailed,
+    },
     source: "live",
     cluster: CLUSTER,
   };

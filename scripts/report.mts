@@ -2,21 +2,36 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const file = process.argv[2] ?? "validation/" + readdirSync("validation").filter((f) => f.startsWith("raw-")).sort().pop();
-const raw = JSON.parse(readFileSync(file, "utf8"));
-const rows: any[] = raw.rows;
+interface ValidationRow {
+  mint: string;
+  sizeUsd: number;
+  predictedHaircut: number | null;
+  predictedLow: number | null;
+  predictedHigh: number | null;
+  method: string;
+  dexKind: string;
+  dexId: string;
+  band: string;
+  jupiterBaselineGap?: number | null;
+  jupiterOk: boolean;
+  jupiterHaircut: number | null;
+  refusal: string | null;
+}
+const raw = JSON.parse(readFileSync(file, "utf8")) as { rows: ValidationRow[]; ranAt: string };
+const rows = raw.rows;
 
 const q = (xs: number[], p: number) => { if (!xs.length) return NaN; const s = [...xs].sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.floor(p * (s.length - 1) + 0.5))]; };
 const f = (x: number, d = 1) => (Number.isFinite(x) ? x.toFixed(d) : "n/a");
 
 // Amended protocol: a row is "reliable" only if Jupiter's own $10 quote is within 25% of CoinGecko's spot value.
 // Otherwise Jupiter did not route the token sensibly and the relative haircut is meaningless.
-const reliable = (r: any) => r.jupiterBaselineGap === undefined || (r.jupiterBaselineGap !== null && r.jupiterBaselineGap <= 0.25);
+const reliable = (r: ValidationRow) => r.jupiterBaselineGap === undefined || (r.jupiterBaselineGap !== null && r.jupiterBaselineGap <= 0.25);
 const scoredAll = rows.filter((r) => r.predictedHaircut !== null && r.jupiterOk && r.jupiterHaircut !== null);
 const scored = scoredAll.filter(reliable);
 const excluded = scoredAll.filter((r) => !reliable(r));
-const err = (r: any) => (r.predictedHaircut - r.jupiterHaircut) * 100; // signed, percentage points
+const err = (r: ValidationRow) => (r.predictedHaircut! - r.jupiterHaircut!) * 100; // signed, percentage points
 
-function table(title: string, key: (r: any) => string, keys: string[]) {
+function table(title: string, key: (r: ValidationRow) => string, keys: string[]) {
   let md = `### ${title}\n\n| group | n | median abs error (pts) | p90 abs error (pts) | bias (pts, + = we overstate haircut) |\n|---|---|---|---|---|\n`;
   for (const k of keys) {
     const g = scored.filter((r) => key(r) === k);
@@ -35,7 +50,6 @@ const intervals = scored.filter((r) => r.method === "R3_interval" && r.predicted
 const inside = intervals.filter((r) => r.jupiterHaircut >= Math.min(r.predictedLow, r.predictedHigh) - 1e-9 && r.jupiterHaircut <= Math.max(r.predictedLow, r.predictedHigh) + 1e-9);
 
 const refused = rows.filter((r) => r.refusal);
-const refusedWithRef = refused.filter((r) => r.jupiterOk || true);
 const goodRefusal = refused.filter((r) => !r.jupiterOk || (r.jupiterHaircut !== null && r.jupiterHaircut > 0.25));
 const bySize = (s: number) => rows.filter((r) => r.sizeUsd === s);
 

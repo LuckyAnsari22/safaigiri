@@ -44,7 +44,7 @@ export function SpotTheTrap() {
           const r = res?.[slot];
           const win = better === slot;
           return (
-            <button key={idx} className={`trap-card${pick === slot ? " picked" : ""}${r ? (win ? " win" : " lose") : ""}`} onClick={() => choose(slot)} disabled={pick !== null} aria-label={`Token ${slot ? "B" : "A"}`}>
+            <button key={idx} className={`trap-card${pick === slot ? " picked" : ""}${r ? (win ? " win" : " lose") : ""}`} onClick={() => choose(slot)} disabled={pick !== null}>
               <span className="trap-face front"><b>{slot ? "B" : "A"}</b><span className="trap-n mono">{usd(SIZE)}</span></span>
               <span className="trap-face back">
                 {r ? <><b>{r.symbol}</b>{r.refused ? <span className="trap-n mono">no buyer</span> : <span className="trap-n mono">{r.exit ? usd(r.exit) : "n/a"}</span>}<span className="mono">{r.refused ? "refused at this size" : `${((r.haircut ?? 0) * 100).toFixed(1)}% lost on the way out`}</span></> : <span className="mono">asking the pool…</span>}

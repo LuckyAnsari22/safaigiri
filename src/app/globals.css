@@ -568,7 +568,7 @@ a.hud-go, a.hud-go:hover { color: var(--ink); border-bottom: 2.5px solid var(--i
 .beats { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 30px 0 10px; padding: 0; }
 .beats li { padding: 16px 18px 18px; background: var(--card); border: 3px solid var(--ink); border-radius: 22px; box-shadow: var(--hard-s); }
 .beats li:nth-child(1) { background: var(--lime); transform: rotate(-1deg); } .beats li:nth-child(2) { background: var(--mint); transform: rotate(1deg); } .beats li:nth-child(3) { background: #d9f99d; transform: rotate(-0.8deg); } .beats li:nth-child(4) { background: #fff; transform: rotate(1deg); }
-.beats h3 { margin: 4px 0 6px; font-size: 18px; }
+.beats h2 { margin: 4px 0 6px; font-size: 18px; }
 .beats p { margin: 0; font-size: 15px; font-weight: 600; }
 .beat-n { font-family: var(--font-display); font-weight: 800; font-size: 28px; }
 .demo-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 44px 0 8px; flex-wrap: wrap; }
