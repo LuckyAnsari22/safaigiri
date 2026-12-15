@@ -23,7 +23,7 @@ export function VideoDeck() {
   const [picked, setPicked] = useState(false);
 
   useEffect(() => {
-    if (!game || picked || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!game || picked) return;
     const t = setInterval(() => setI((x) => (x + 1) % CLIPS.length), 7000);
     return () => clearInterval(t);
   }, [game, picked]);

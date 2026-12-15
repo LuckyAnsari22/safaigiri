@@ -62,13 +62,13 @@ type Cap = "checking" | "ok" | "no";
 function useCapability(): Cap {
   const [cap, setCap] = useState<Cap>("checking");
   useEffect(() => {
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const calm = { addEventListener(_t: string, _f: () => void) {}, removeEventListener(_t: string, _f: () => void) {} }; // eslint-disable-line @typescript-eslint/no-unused-vars
     const decide = () => {
       const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
       let gl = false;
       try { const c = document.createElement("canvas"); gl = !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { gl = false; }
       const weak = (nav.deviceMemory !== undefined && nav.deviceMemory <= 2) || (nav.hardwareConcurrency !== undefined && nav.hardwareConcurrency <= 2);
-      setCap(!calm.matches && gl && !weak && !nav.connection?.saveData ? "ok" : "no");
+      setCap(gl && !weak && !nav.connection?.saveData ? "ok" : "no");
     };
     decide();
     calm.addEventListener("change", decide);

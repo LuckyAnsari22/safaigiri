@@ -72,7 +72,7 @@ table.plain td { border-bottom: 1px dashed var(--rule); padding: 6px 8px 6px 0; 
 
 .wallet-adapter-button { font-family: var(--font-ui) !important; border-radius: 2px !important; background: var(--ink) !important; color: var(--paper) !important; height: 40px !important; }
 
-@media (prefers-reduced-motion: no-preference) {
+@media all {
   .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.8s ease-out forwards; }
   @keyframes draw { to { stroke-dashoffset: 0; } }
 }
@@ -80,7 +80,7 @@ table.plain td { border-bottom: 1px dashed var(--rule); padding: 6px 8px 6px 0; 
 
 /* Loading skeletons that match the final layout */
 .skeleton { background: linear-gradient(90deg, #ece6d6 25%, #f3eee0 50%, #ece6d6 75%); background-size: 200% 100%; border-radius: 2px; }
-@media (prefers-reduced-motion: no-preference) { .skeleton { animation: shimmer 1.4s infinite linear; } @keyframes shimmer { to { background-position: -200% 0; } } }
+@media all { .skeleton { animation: shimmer 1.4s infinite linear; } @keyframes shimmer { to { background-position: -200% 0; } } }
 .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--paper); padding: 8px 12px; z-index: 10; }
 .skip:focus { left: 8px; }
 @media (max-width: 520px) { h1 { font-size: 26px; } .big { font-size: 30px; } .btn { min-height: 44px; } }
@@ -173,7 +173,7 @@ input[type="range"].instrument::-moz-range-thumb { width: 22px; height: 30px; ba
 /* Hold-to-confirm ring helper + review reveal */
 .reveal-row { opacity: 1; }
 
-@media (prefers-reduced-motion: no-preference) {
+@media all {
   html[data-mode="game"] .logo-mark .mark-body { animation: mark-in 0.7s ease-out both; }
   html[data-mode="game"] .logo-mark .mark-curve { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.9s 0.5s ease-out forwards; }
   html[data-mode="game"] .logo-mark .mark-dot { transform-box: fill-box; transform-origin: center; animation: pop 0.4s 1.3s ease-out both; }
@@ -250,7 +250,7 @@ html[data-mode="quiet"] .draw { stroke-dasharray: none; stroke-dashoffset: 0; }
 .scraps { position: absolute; inset: 0; pointer-events: none; }
 .scraps i { position: absolute; top: -10px; left: calc(var(--k) * 8.3%); width: 8px; height: 12px; opacity: 0; background: #fffdf7; border: 1.5px solid var(--ink); }
 .scraps i:nth-child(3n) { background: #FFC933; } .scraps i:nth-child(3n+1) { background: #FF4F8B; } .scraps i:nth-child(3n+2) { background: #7BD62E; }
-@media (prefers-reduced-motion: no-preference) {
+@media all {
   @keyframes stamp-in { 0% { transform: rotate(-4deg) scale(1.6); opacity: 0; } 70% { transform: rotate(-4deg) scale(0.96); opacity: 1; } 100% { transform: rotate(-4deg) scale(1); opacity: 1; } }
   @keyframes scrap { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(190px) rotate(calc(var(--k) * 70deg)); opacity: 0; } }
   html[data-mode="game"] .success-stamp { animation: stamp-in 0.35s ease-out both; }
@@ -267,7 +267,7 @@ html[data-mode="quiet"] .draw { stroke-dasharray: none; stroke-dashoffset: 0; }
   --dur-instant: 80ms; --dur-fast: 150ms; --dur-base: 250ms; --dur-slow: 400ms; --dur-hero: 700ms; --dur-count: 900ms;
   --stagger: 45ms;
 }
-@media (prefers-reduced-motion: reduce) {
+@media not all {
   :root { --dur-instant: 0.01ms; --dur-fast: 0.01ms; --dur-base: 0.01ms; --dur-slow: 0.01ms; --dur-hero: 0.01ms; --dur-count: 0.01ms; --stagger: 0ms; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0.01ms !important; }
 }
@@ -599,7 +599,7 @@ a.hud-go, a.hud-go:hover { color: var(--ink); border-bottom: 2.5px solid var(--i
 .script .mono { font-weight: 800; }
 
 /* ===== motion ===== */
-@media (prefers-reduced-motion: no-preference) {
+@media all {
   html[data-mode="game"] .live-dot { animation: ping 1.4s ease-out infinite; }
   @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.9); } 100% { box-shadow: 0 0 0 12px rgba(255, 255, 255, 0); } }
   html[data-mode="game"] .logo-word { animation: bob 3s var(--spring) infinite; } @keyframes bob { 50% { transform: translateY(-3px) rotate(-1deg); } }
@@ -699,7 +699,7 @@ html[data-mode="quiet"] body { padding-bottom: 0; }
 .grade-s { background: #6ee79a; } .grade-a { background: #c8f53c; } .grade-b { background: #4ade80; } .grade-d { background: #ffb36b; } .grade-rekt { background: #ff6b4a; } .grade-rekt b { font-size: 44px; padding: 8px 0; }
 .xray-note { font-size: 12px; grid-column: 1 / -1; margin: 0; }
 @media (max-width: 640px) { .xray { grid-template-columns: 1fr; } .shields { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: no-preference) {
+@media all {
   html[data-mode="game"] .shield { animation: shield-in 0.5s var(--spring) backwards; animation-delay: calc(var(--i) * 140ms + 0.2s); } @keyframes shield-in { from { opacity: 0; transform: scale(0.6) rotate(-6deg); } }
   html[data-mode="game"] .sh-warn { animation: shield-in 0.5s var(--spring) backwards, shake 3s 1.2s infinite; animation-delay: calc(var(--i) * 140ms + 0.2s), 1.2s; } @keyframes shake { 0%, 92%, 100% { transform: none; } 94% { transform: translateX(-3px) rotate(-1deg); } 97% { transform: translateX(3px) rotate(1deg); } }
   html[data-mode="game"] .grade b { animation: wiggle 2.8s ease-in-out infinite; }
@@ -740,3 +740,5 @@ html[data-bg3d="1"] body { background: none; }
 .scene-video { aspect-ratio: 16 / 9; }
 details > summary { list-style-position: inside; }
 @media (max-width: 880px) { .front { grid-template-columns: 1fr; } }
+.scene-video{position:relative}
+.sv-pause{position:absolute;right:10px;bottom:10px;z-index:3;border:3px solid #052e16;background:#ecfdf5;color:#052e16;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer;box-shadow:3px 3px 0 #052e16}

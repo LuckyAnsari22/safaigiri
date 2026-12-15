@@ -37,7 +37,7 @@ export default function Preloader() {
   const finish = useCallback(() => { sessionStorage.setItem("safaigiri.booted", "1"); setPhase((p) => (p === "on" ? "out" : p)); setTimeout(() => setPhase("off"), 450); }, []);
 
   useEffect(() => {
-    if (!game || sessionStorage.getItem("safaigiri.booted") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!game || sessionStorage.getItem("safaigiri.booted")) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time opening film, decided on the client
     setPhase("on");
     let dead = false;
