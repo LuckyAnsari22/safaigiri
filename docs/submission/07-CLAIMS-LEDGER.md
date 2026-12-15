@@ -2,7 +2,7 @@
 
 The listing disqualifies "fabricated results" and "mock-ups without a working build". Judges run the repo. Every sentence in the video must be on the left side of this table.
 
-## Safe to say (built, tested, live at https://safaigiri.vercel.app)
+## Safe to say (built, tested, live at https://safaigiri-39gdbm934-lucky-ansaris-projects.vercel.app)
 
 | Claim | Proof |
 |---|---|

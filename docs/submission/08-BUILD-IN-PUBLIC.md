@@ -7,13 +7,13 @@ The listing says: share progress on X and tag **@coingecko_api** and **@supertea
 > Your Solana wallet shows a spot price. It does not show what a chosen sale size might return.
 > Safaigiri estimates from pool data, shows the evidence, and refuses when it cannot estimate safely.
 > Estimates are not quotes or guaranteed fills.
-> Live: https://safaigiri.vercel.app
+> Live: https://safaigiri-39gdbm934-lucky-ansaris-projects.vercel.app
 > Built on @coingecko_api Analyst endpoints for the @superteam Long Tail hackathon.
 
 ## Post 2 (the reply, the pipeline)
 
 > How it works: CoinGecko's megafilter surfaces active Solana pools → pool, price, holder, creator and trade data feed our size-dependent exit estimate.
-> Hype on the left, reality on the right: https://safaigiri.vercel.app/scout
+> Hype on the left, reality on the right: https://safaigiri-39gdbm934-lucky-ansaris-projects.vercel.app/scout
 > Tokenized Solana assets use the same estimate; read current values on the live page.
 
 ## Post 3 (the receipt)

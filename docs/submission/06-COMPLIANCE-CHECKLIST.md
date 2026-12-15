@@ -12,7 +12,7 @@ Status as of 15 Dec 2026 (re-run the commands before submitting).
 | README: setup, "How Coingecko API is used", "How Solana is used" | PASS | `README.md` |
 | README: 2–4 screenshots/GIFs | PASS | `docs/screens/` (4 images, retaken 15 Dec from the live site) |
 | README: what was built from 1 Dec | PASS | "Built during the hackathon" |
-| Live demo link | PASS | https://safaigiri.vercel.app |
+| Live demo link | PASS | https://safaigiri-39gdbm934-lucky-ansaris-projects.vercel.app |
 | Demo video ≤ 3:00, public link | TODO (you) | see `03-RECORDING-RUNBOOK.md` |
 | No mock-ups presented as real | PASS for app | sample wallet is labelled SIMULATED; fixtures are labelled `source: fixture`; video not yet verified |
 | Attribution follows the guide (approved wording, linked, near the data, no partnership claims) | PASS in app | `Attribution.tsx`; verify attribution remains visible in the final video |

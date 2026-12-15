@@ -2,6 +2,8 @@
 
 **Title:** *The Wallet Says $300. The Pool Says Otherwise.*
 
+**Submission build:** https://safaigiri-39gdbm934-lucky-ansaris-projects.vercel.app
+
 **Core reveal:** Same token, two intended sale sizes. The smaller size gets an estimate; the larger one gets a refusal. The model is useful because it knows when the data stops being enough.
 
 **Style:** Start with the result, not a greeting. Cut on the change in sale size. Use restrained sound: one low click on the estimate, silence on the refusal. Keep labels and source status on screen. No fake numbers, cursor circling, or dramatic market claims.
@@ -53,7 +55,7 @@ If the API is down, use a clearly labelled snapshot or skip this shot. Never cal
 > "We compared a frozen-rules sample with Jupiter's indicative quotes: median absolute error was zero point one percentage points at one thousand dollars and half a point at ten thousand. We publish the misses and refusal rate too. These are snapshot estimates, not executed trades or a promise of future accuracy."
 
 ### 2:34–2:50 | Close with the user problem
-**Show:** Return to the app with **Data by Coingecko API** visible. Finish on the repo name and preview/live URL for two seconds.
+**Show:** Return to the chosen preview with **Data by Coingecko API** visible. Finish on the repo name and `safaigiri-39gdbm934-lucky-ansaris-projects.vercel.app` for two seconds.
 
 **Say:**
 > "For a Solana trader, the question is simple: can this pool support my exit size? Safaigiri shows the evidence, estimates what it can, and refuses to bluff. A price tag is not a buyer."
@@ -67,6 +69,7 @@ Leave a clean final frame with the app URL and public repository. Do not add a n
 - Record one clean take of the main sequence and one backup. Use screen capture at 1080p, readable zoom, notifications off, mic close, and captions for narration.
 - Make the reveal legible on a phone-sized player: large estimate/refusal captions, no tiny API text, no rapid scrolling.
 - Keep the source label and CoinGecko attribution visible whenever market data is shown.
+- Record from the exact submission build above; don't switch to `safaigiri.vercel.app` mid-video.
 - Use a wallet only with authorization. Mainnet is not required; do not sign a transaction solely for the video.
 - Upload so judges can view without signing in, test the video link in a private window, and verify duration is under three minutes.
 

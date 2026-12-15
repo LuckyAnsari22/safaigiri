@@ -4,7 +4,7 @@ Do this in order. Total prep: 20 minutes. Recording: 2–3 takes.
 
 ## A. Pre-flight (5 min)
 
-1. Open https://safaigiri.vercel.app in a **fresh Chrome profile or incognito** window at 1920×1080, zoom 100%.
+1. Open https://safaigiri-39gdbm934-lucky-ansaris-projects.vercel.app in a **fresh Chrome profile or incognito** window at 1920×1080, zoom 100%.
 2. Confirm data is live, not recorded: open `/api/exit/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN?size=5000` and check `"source":"live"`. If it says `"fixture"`, CoinGecko is rate-limiting or down: wait a minute and retry. Do not record on fixtures.
 3. Open each URL once to warm the server cache (first load is the slowest):
    - `/scout` (click both scans once, then reload)

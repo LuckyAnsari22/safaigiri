@@ -8,7 +8,7 @@
 |---|---|
 | Project name | **Safaigiri** (सफ़ाईगिरी) |
 | One-liner | A price tag is not a buyer: Safaigiri estimates what a Solana token might return at a chosen sale size, then helps you review and clean up wallet dust. |
-| Live demo | https://safaigiri.vercel.app |
+| Live demo | https://safaigiri-39gdbm934-lucky-ansaris-projects.vercel.app |
 | GitHub (public) | https://github.com/LuckyAnsari22/safaigiri |
 | Demo video (≤3 min) | **`<paste public link>`** |
 | Team | Lucky Ansari (GitHub: LuckyAnsari22), X: **`<your @handle>`**. Solo team. *(If a teammate joins before you submit, add their name and X handle here and in the README.)* |

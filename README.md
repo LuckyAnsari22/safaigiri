@@ -10,10 +10,10 @@ Built for the Long Tail hackathon (Trading & Financial Markets track). Team: Luc
 
 | | |
 |---|---|
-| Live demo | https://safaigiri.vercel.app |
+| Live demo | https://safaigiri-39gdbm934-lucky-ansaris-projects.vercel.app |
 | Demo video (required, ≤3 min) | _Outstanding: add the public recording link before submitting_ |
-| Hype vs reality scout (megafilter) | https://safaigiri.vercel.app/scout |
-| 3-minute demo cases | https://safaigiri.vercel.app/demo |
+| Hype vs reality scout (megafilter) | https://safaigiri-39gdbm934-lucky-ansaris-projects.vercel.app/scout |
+| 3-minute demo cases | https://safaigiri-39gdbm934-lucky-ansaris-projects.vercel.app/demo |
 | Submission pack (script, form answers, claims) | [`docs/submission/`](docs/submission/README.md) |
 | Mainnet proof | see [Mainnet proof](#mainnet-proof) |
 
